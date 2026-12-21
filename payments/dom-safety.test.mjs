@@ -31,7 +31,9 @@ const context = vm.createContext({
     SNDAModeC: {deactivate() {}}, getSelectedStateObj: () => state,
     US_STATES_LEGAL_DB: [state], stateGridSearchInput: {value: ''},
     exhibitBSearchInput: {value: ''}, renderFiftyStatePills() {},
-    renderExhibitBTable() {}, updateLiveCryptographicHash() {}
+    renderExhibitBTable() {}, updateSealDigest() {}, digestRevision:0,
+    computeSha256:async()=>'', userNameInput:{value:''},userEmailInput:{value:''},userOrgInput:{value:''},
+    intelligenceEntities:[],window:{}
 });
 vm.runInContext(extract('showStatusMessage') + '\n' + extract('syncJurisdictionUI'), context);
 for (const type of ['info', 'success', 'warning', 'error']) {
@@ -42,10 +44,21 @@ for (const type of ['info', 'success', 'warning', 'error']) {
     assert.equal(box.children[1].textContent, payload, 'Status message must remain text');
     assert.equal(box.innerHTML, '', 'Status message must not be parsed as markup');
 }
-vm.runInContext('syncJurisdictionUI()', context);
-assert.equal(elements.get('governingLawDomicile').textContent, payload);
-assert.ok(!elements.get('dynamicGoverningLawBox').innerHTML.includes(payload));
-context.userDomicileSelect.value = '';
-vm.runInContext('syncJurisdictionUI()', context);
-assert.equal(elements.get('governingLawDomicile').textContent, '[SELECTED HOME FORUM / ALL 50 U.S. STATES]');
-console.log('Passed: status and domicile values remain text, including hostile markup and empty fallback.');
+vm.runInContext(readFileSync(new URL('../mode-c.js',import.meta.url),'utf8'),context);
+context.SNDAModeC = {...context.window.SNDAModeC,deactivate(){}};
+const hashStart=html.indexOf('async function updateLiveCryptographicHash(');
+vm.runInContext(['domesticDetails','selectedProviders','domesticText','generateOmnibusContractText',
+    'generateSingleStateContractText'].map(extract).join('\n')+'\n'+
+    html.slice(hashStart,html.indexOf('\n        }',hashStart)+10),context);
+for (const mode of ['omnibus','state']) {
+    context.contractMode=mode;
+    for (const value of [payload,'']) {
+        context.userDomicileSelect.value=value;
+        vm.runInContext('syncJurisdictionUI()',context);
+        await context.updateLiveCryptographicHash();
+        const preview=elements.get('domesticText');
+        assert.ok(preview.textContent.includes('Domicile: '+(value || '[STATE IF APPLICABLE]')));
+        assert.equal(preview.innerHTML,'');
+    }
+}
+console.log('Passed: status and domicile values remain text in both domestic previews.');
