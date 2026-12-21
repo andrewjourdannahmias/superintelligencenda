@@ -65,28 +65,28 @@
                 "id": "alphabet-google",
                 "parent": "Alphabet Inc. / Google LLC / Google DeepMind / Kaggle",
                 "jurisdiction": "Delaware / California, USA",
-                "models": "PAST: BERT, T5, LaMDA, PaLM / PaLM 2, Bard, Chinchilla, Gemini 1.0 / 1.5 / 2.0 / 2.5 / 3.0 / 3.1 (Nano, Flash, Pro, Ultra), Gemma 1 / 2 / 3 • PRESENT: Gemini Nano Banana 3, Gemini Transcribe 1, Gemini Transcribe Live 1, Gemini Omni 1.2 Flash, Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Hydrogen, Gemini 3.8 Flash, Gemini 3.5 Flash-Lite, Gemma 4 (31B Dense & 26B MoE), Veo, Imagen, AlphaFold, Project Astra & Mariner, Kaggle Models, datasets and notebooks (third-party resources attributed to their creators) • DEPRECATED: Gemini Omni 1.1 Flash (requests routed to 1.2 Flash from 2026-12-10), Lyria RealTime (lyria-realtime-exp, shutdown scheduled for 2026-12-15) • FUTURE: Gemini 5+, Gemma 5+, and all future Alphabet/DeepMind public AGI/ASI models",
+                "models": "PAST: BERT, T5, LaMDA, PaLM / PaLM 2, Bard, Chinchilla, Gemini 1.0 / 1.5 / 2.0 / 2.5 / 3.0 / 3.1 (Nano, Flash, Pro, Ultra), Gemma 1 / 2 / 3 • PRESENT: MedGemma 2, EmbeddingGemma, Gemma 4 E2B, E4B and 12B, Gemini Nano Banana 3, Gemini Transcribe 1, Gemini Transcribe Live 1, Gemini Omni 1.2 Flash, Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Hydrogen, Gemini 3.8 Flash, Gemini 3.5 Flash-Lite, Gemma 4 (31B Dense & 26B MoE), Veo, Imagen, AlphaFold, Project Astra & Mariner, Kaggle Models, datasets and notebooks (third-party resources attributed to their creators) • DEPRECATED: Gemini Omni 1.1 Flash (requests routed to 1.2 Flash from 2026-12-10), Lyria RealTime (lyria-realtime-exp, shutdown scheduled for 2026-12-15) • FUTURE: Gemini 5+, Gemma 5+, and all future Alphabet/DeepMind public AGI/ASI models",
                 "checked": true
             },
             {
                 "id": "openai",
                 "parent": "OpenAI, Inc. / OpenAI OpCo, LLC",
                 "jurisdiction": "Delaware / California, USA",
-                "models": "PAST: GPT-1, GPT-2, GPT-3, GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4o / 4o-mini, GPT-4.5, GPT-5 / 5.5 / 5.6 (Sol/Terra/Luna), o1 / o3 / o4-mini, Codex, DALL-E 1–3, Whisper • PRESENT: GPT-6.3 Astra, GPT-6.2 Astra, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Sora, Operator & Deep Research Agents • FUTURE: GPT-7+, o-Series Next-Gen Reasoning, and all future OpenAI public superintelligences",
+                "models": "PAST: GPT-1, GPT-2, GPT-3, GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4o / 4o-mini, GPT-4.5, GPT-5 / 5.5 / 5.6 (Sol/Terra/Luna), o1 / o3 / o4-mini, Codex, DALL-E 1–3, Whisper • PRESENT: GPT-Ada (invitation-only preview through OpenAI Voyager), GPT-Live-1.2, GPT-6.3 Astra, GPT-6.2 Astra, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Sora, Operator & Deep Research Agents • FUTURE: GPT-7+, o-Series Next-Gen Reasoning, and all future OpenAI public superintelligences",
                 "checked": true
             },
             {
                 "id": "anthropic",
                 "parent": "Anthropic PBC",
                 "jurisdiction": "Delaware / California, USA (Public Benefit Corp.)",
-                "models": "PAST: Claude 1.0–1.3, Claude Instant, Claude 2.0 / 2.1, Claude 3 / 3.5 / 3.7 / 4.0 / 4.5 (Haiku, Sonnet, Opus) • PRESENT: Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Code & Computer Use • FUTURE: Claude 6+ and all future Anthropic public & constitutional superintelligence models",
+                "models": "PAST: Claude 1.0–1.3, Claude Instant, Claude 2.0 / 2.1, Claude 3 / 3.5 / 3.7 / 4.0 / 4.5 (Haiku, Sonnet, Opus) • PRESENT: Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Code & Computer Use • FUTURE: Claude 6+ and all future Anthropic public & constitutional superintelligence models",
                 "checked": true
             },
             {
                 "id": "meta",
                 "parent": "Meta Platforms, Inc. / Meta Superintelligence Labs (FAIR)",
                 "jurisdiction": "Delaware / California, USA",
-                "models": "PAST: OPT, Galactica, LLaMA 1, Llama 2, Code Llama, Llama 3 / 3.1 / 3.2 / 3.3 (8B–405B), SAM 1–2 • PRESENT: Muse Wonder (Full), Muse Spark 1.2 & 1.1, Muse Code, Llama 4 (Scout, Maverick, Behemoth), Movie Gen • FUTURE: Llama 5+, Muse Next-Gen, and all future Meta open-weight & public superintelligence models",
+                "models": "PAST: OPT, Galactica, LLaMA 1, Llama 2, Code Llama, Llama 3 / 3.1 / 3.2 / 3.3 (8B–405B), SAM 1–2 • PRESENT: Muse Glimmer 1.5 30B, MobileLLM-R2-2.5B, Muse Wonder (Full), Muse Spark 1.2 & 1.1, Muse Code, Llama 4 (Scout, Maverick, Behemoth), Movie Gen • FUTURE: Llama 5+, Muse Next-Gen, and all future Meta open-weight & public superintelligence models",
                 "checked": true
             },
             {
@@ -107,28 +107,28 @@
                 "id": "alibaba-qwen",
                 "parent": "Alibaba Cloud (Qwen / Tongyi Lab / ModelScope)",
                 "jurisdiction": "Global Cloud / MoE Foundation Endpoints",
-                "models": "PAST: Qwen 1.0, Qwen 1.5, Qwen 2 / 2.5 (7B–72B / Coder / Math / VL), QwQ-32B, Qwen 3.0–3.5 • PRESENT: Qwen 3.8-Max (2.4T MoE), Qwen 3.8-Flash, Qwen 3.7-Max, Qwen 3.6-Plus, Wan Video, ModelScope model hub and development platform (third-party models attributed to their developers) • FUTURE: Qwen 4+ and all future Alibaba public & open-weight superintelligence models",
+                "models": "PAST: Qwen 1.0, Qwen 1.5, Qwen 2 / 2.5 (7B–72B / Coder / Math / VL), QwQ-32B, Qwen 3.0–3.5 • PRESENT: Qwen4-35B-A3B, Qwen3-TTS, Qwen3Guard, Qwen 3.8-Max (2.4T MoE), Qwen 3.8-Flash, Qwen 3.7-Max, Qwen 3.6-Plus, Wan Video, ModelScope model hub and development platform (third-party models attributed to their developers) • FUTURE: Qwen 4+ and all future Alibaba public & open-weight superintelligence models",
                 "checked": true
             },
             {
                 "id": "mistral",
                 "parent": "Mistral AI SAS",
                 "jurisdiction": "Paris, France / U.S. Cloud Endpoints",
-                "models": "PAST: Mistral 7B, Mixtral 8x7B / 8x22B, Mistral Small 1–3, Mistral Medium, Mistral Large 1 / 2 / 3, Mathstral, Mamba-Codestral • PRESENT: Mistral Large 4 (GA), Mistral Small 4, Ministral 3, Codestral, Pixtral, Le Chat • FUTURE: Mistral Large 5+ and all future Mistral open-weight & public superintelligence models",
+                "models": "PAST: Mistral 7B, Mixtral 8x7B / 8x22B, Mistral Small 1–3, Mistral Medium, Mistral Large 1 / 2 / 3, Mathstral, Mamba-Codestral • PRESENT: Mistral 5 Nano and Mistral 5 Flash (public previews), Voxtral 3.1 (public previews: Mini Transcribe, Mini Transcribe Realtime, Small Transcribe and Mini TTS), Mistral Large 4 (GA), Mistral Small 4, Ministral 3, Codestral, Pixtral, Le Chat • FUTURE: Mistral Large 5+ and all future Mistral open-weight & public superintelligence models",
                 "checked": true
             },
             {
                 "id": "moonshot-kimi",
                 "parent": "Moonshot AI (Kimi)",
                 "jurisdiction": "Global Long-Context & Code Endpoints",
-                "models": "PAST: Moonshot v1 (8k/32k/128k), Kimi k1, Kimi k1.5, Kimi k2 / k2.5 • PRESENT: Kimi K3, Kimi K2.7 Code, Kimi K2.6 • FUTURE: Kimi K4+ and all future Moonshot public superintelligence models",
+                "models": "PAST: Moonshot v1 (8k/32k/128k), Kimi k1, Kimi k1.5, Kimi k2 / k2.5 • PRESENT: Kimi K3.1 Pro, Kimi K3, Kimi K2.7 Code, Kimi K2.6 • FUTURE: Kimi K4+ and all future Moonshot public superintelligence models",
                 "checked": true
             },
             {
                 "id": "microsoft",
                 "parent": "Microsoft Corporation (Microsoft AI / Azure / GitHub / GitHub Copilot)",
                 "jurisdiction": "Washington, USA",
-                "models": "PAST: Turing-NLG, Megatron-Turing, Kosmos-1/2, Orca 1/2, WizardLM, Phi-1 / Phi-2 / Phi-3 / Phi-3.5, Bing Prometheus, GitHub Models (retired July 30, 2026) • PRESENT: MAI-Thinking-1, MAI-Code-1.1-Flash, MAI-Image-2.6, Microsoft Copilot, Phi-4, GitHub repositories and GitHub Copilot • FUTURE: MAI-2+, Phi-5+, and all future Microsoft public & enterprise superintelligence models",
+                "models": "PAST: Turing-NLG, Megatron-Turing, Kosmos-1/2, Orca 1/2, WizardLM, Phi-1 / Phi-2 / Phi-3 / Phi-3.5, Bing Prometheus, GitHub Models (retired July 30, 2026) • PRESENT: Sico-GUI 4B and 9B, RAD-DINO, MAI-Thinking-1, MAI-Code-1.1-Flash, MAI-Image-2.6, Microsoft Copilot, Phi-4, GitHub repositories and GitHub Copilot • FUTURE: MAI-2+, Phi-5+, and all future Microsoft public & enterprise superintelligence models",
                 "checked": true
             },
             {
@@ -149,7 +149,7 @@
                 "id": "nvidia",
                 "parent": "NVIDIA Corporation",
                 "jurisdiction": "Delaware / California, USA",
-                "models": "PAST: Megatron-LM, NeMo Megatron, ChipNeMo, Nemotron-3, Nemotron-4 (15B/340B), Llama-3.1-Nemotron • PRESENT: Nemotron 3.5 Lightning (30B-A3B), Cosmos World Foundation Models, NVIDIA NIM Public Endpoints • FUTURE: Nemotron 5+, Cosmos Next-Gen, and all future NVIDIA public superintelligence models",
+                "models": "PAST: Megatron-LM, NeMo Megatron, ChipNeMo, Nemotron-3, Nemotron-4 (15B/340B), Llama-3.1-Nemotron • PRESENT: Nemotron Labs Cascade 3 30B-A3B, Nemotron 3.5 ASR Streaming 0.6B, Nemotron 3.5 Lightning (30B-A3B), Cosmos World Foundation Models, NVIDIA NIM Public Endpoints • FUTURE: Nemotron 5+, Cosmos Next-Gen, and all future NVIDIA public superintelligence models",
                 "checked": true
             },
             {
@@ -191,14 +191,14 @@
                 "id": "cohere",
                 "parent": "Cohere",
                 "jurisdiction": "Canada / Global",
-                "models": "PAST: Generate, Command, Coral and Command R / R+ • PRESENT: Command, Aya, embedding and reranking model families • FUTURE: all future Cohere releases, successor models and related AI services",
+                "models": "PAST: Generate, Command, Coral and Command R / R+ • PRESENT: Cohere Transcribe 2.0, Command, Aya, embedding and reranking model families • FUTURE: all future Cohere releases, successor models and related AI services",
                 "checked": true
             },
             {
                 "id": "ibm",
                 "parent": "IBM Corporation",
                 "jurisdiction": "United States / Global",
-                "models": "PAST: Watson and Granite 1–3 model generations • PRESENT: IBM Granite models, watsonx and IBM AI services • FUTURE: all future IBM / Granite / watsonx releases, successor models and related AI services",
+                "models": "PAST: Watson and Granite 1–3 model generations • PRESENT: Granite Docling v2 500M and 2B, IBM Granite models, watsonx and IBM AI services • FUTURE: all future IBM / Granite / watsonx releases, successor models and related AI services",
                 "checked": true
             },
             {
@@ -226,7 +226,7 @@
                 "id": "tencent",
                 "parent": "Tencent",
                 "jurisdiction": "China / Global",
-                "models": "PAST: earlier Hunyuan Standard and Pro models • PRESENT: Hunyuan language, image, video and multimodal model families • FUTURE: all future Tencent / Hunyuan releases, successor models and related AI services",
+                "models": "PAST: earlier Hunyuan Standard and Pro models • PRESENT: Hy-Embodied Apexio 1.0, Hy-MT3 30B-A3B, Hunyuan language, image, video and multimodal model families • FUTURE: all future Tencent / Hunyuan releases, successor models and related AI services",
                 "checked": true
             },
             {
@@ -247,7 +247,7 @@
                 "id": "thinking-machines",
                 "parent": "Thinking Machines Lab",
                 "jurisdiction": "United States / Global",
-                "models": "PAST: previously disclosed research systems and model releases • PRESENT: Thinking Machines Lab publicly offered AI services and disclosed research models • FUTURE: all future Thinking Machines Lab releases, successor models and related AI services",
+                "models": "PAST: previously disclosed research systems and model releases • PRESENT: Inkling 2 Mini, Thinking Machines Lab publicly offered AI services and disclosed research models • FUTURE: all future Thinking Machines Lab releases, successor models and related AI services",
                 "checked": true
             },
             {
@@ -394,7 +394,7 @@
                 "id": "cloudflare",
                 "parent": "Cloudflare, Inc.",
                 "jurisdiction": "Global",
-                "models": "Provider jurisdiction: Global • PAST: earlier Cloudflare AI and machine learning services • PRESENT: Workers AI, AI Gateway, Vectorize, AI Search, Agents SDK, and AI applications and storage using Workers and R2. Third-party models remain attributed to their developers. • FUTURE: successor Cloudflare AI models, inference platforms, agent services and related infrastructure",
+                "models": "Provider jurisdiction: Global • PAST: earlier Cloudflare AI and machine learning services • PRESENT: Workers AI (hosting DeepSeek V4.1 Flash 1214, with 1017 scheduled to route to 1214 on 2026-12-28), AI Gateway, Vectorize, AI Search, Agents SDK, and AI applications and storage using Workers and R2. Third-party models remain attributed to their developers. • FUTURE: successor Cloudflare AI models, inference platforms, agent services and related infrastructure",
                 "checked": true
             },
             {
@@ -408,7 +408,7 @@
                 "id": "hugging-face",
                 "parent": "Hugging Face",
                 "jurisdiction": "Global",
-                "models": "PAST: earlier Hugging Face models and hosted-model services • PRESENT: HuggingChat, model hubs and hosted inference; third-party models remain attributed to their developers • FUTURE: all future Hugging Face model and hosting releases, successor models and related AI services",
+                "models": "PAST: earlier Hugging Face models and hosted-model services • PRESENT: Pollen Robotics (robotics systems), HuggingChat, model hubs and hosted inference; third-party models remain attributed to their developers • FUTURE: all future Hugging Face model and hosting releases, successor models and related AI services",
                 "checked": true
             },
             {
@@ -541,7 +541,7 @@
                 "id": "lg-exaone",
                 "parent": "LG / LG AI Research",
                 "jurisdiction": "South Korea / Global",
-                "models": "PAST: earlier EXAONE model generations • PRESENT: EXAONE model family and LG AI services • FUTURE: all future LG / EXAONE releases, successor models and related AI services",
+                "models": "PAST: earlier EXAONE model generations • PRESENT: EXAONE 4.5 33B, EXAONE model family and LG AI services • FUTURE: all future LG / EXAONE releases, successor models and related AI services",
                 "checked": true
             },
             {
