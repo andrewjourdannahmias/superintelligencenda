@@ -130,7 +130,7 @@
         .intl-fields input,.intl-fields select {width:100%;background:#020617;color:#f8fafc;border:1px solid #475569;border-radius:.7rem;padding:.7rem;font-size:16px;}
         .intl-fields input:focus,.intl-fields select:focus {outline:2px solid #38bdf8;outline-offset:2px;}
         #modeCardInternational[data-active="true"] {border-color:#38bdf8;background:#082f49;box-shadow:0 0 24px #0ea5e91a;}
-        #domesticText, #intlContractText {font-family:Georgia,serif;font-size:16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;}
+        #domesticText, #intlContractText {font-size:16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;}
         #exhibitCRows td {vertical-align:top;padding:.8rem;border-bottom:1px solid #cbd5e1;font-size:14px;}
         .intl-table {width:100%;min-width:600px;text-align:left;border-collapse:collapse;}
         @media(max-width:640px){.intl-fields{grid-template-columns:1fr;}}
@@ -490,7 +490,7 @@
                 <article id="contractDocument" class="legal-paper rounded-2xl p-6 sm:p-10 md:pl-14 md:pr-10 relative overflow-hidden">
                     
                     <div id="domesticContract">
-                        <pre id="domesticText"></pre>
+                        <pre id="domesticText" class="font-serif"></pre>
                         <div class="no-print">
                         <p>Current text SHA-256 <span id="contractSealHash"></span> · Service key suffix <span id="sealAckId"></span></p>
 
@@ -554,7 +554,7 @@
                             <p id="intlDigest" class="font-mono text-xs break-all" aria-live="polite">Available after verified payment</p>
                             <button id="intlDownloadBtn" disabled aria-disabled="true" data-paid-export="true" type="button" class="mt-3 px-4 py-2 rounded-lg bg-sky-950 text-white text-sm"><i id="intlDownloadBtnLockIcon" class="fa-solid fa-lock"></i> Download Mode C (.TXT) <span class="paid-lock-label">Locked</span></button>
                         </div>
-                        <pre id="intlContractText"></pre>
+                        <pre id="intlContractText" class="font-serif"></pre>
                         <div class="mt-8 border-t-2 border-slate-800 pt-5 no-print">
                             <h3 class="font-bold text-xl">Explore Exhibit C · 18 regimes</h3>
                             <p class="text-sm mt-2">Reference schedule, subject to local applicability. These are not 18 simultaneous governing laws.</p>
