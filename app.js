@@ -557,6 +557,20 @@
                 "jurisdiction": "Global",
                 "models": "PAST: earlier proprietary Character.AI conversational models • PRESENT: Character.AI proprietary and hosted conversational-model services • FUTURE: all future Character.AI releases, successor models and related AI services",
                 "checked": true
+            },
+            {
+                "id": "liquid-ai",
+                "parent": "Liquid AI",
+                "jurisdiction": "United States / Global",
+                "models": "PAST: earlier Liquid AI LFM models • PRESENT: LFM3-Omni-2B • FUTURE: all future Liquid AI LFM releases and successor models",
+                "checked": true
+            },
+            {
+                "id": "xiaomi",
+                "parent": "Xiaomi",
+                "jurisdiction": "China / Global",
+                "models": "PAST: earlier Xiaomi MiMo models • PRESENT: MiMo-V2.6-Distill-Qwen-9B • FUTURE: all future Xiaomi MiMo releases and successor models",
+                "checked": true
             }
         ];
 
