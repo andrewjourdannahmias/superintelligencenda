@@ -261,3 +261,22 @@ for (const text of expected) {
         'shortens the time for enforcement','arbitration outside Idaho'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const il = mode.states.find(state=>state.code==='IL');
+assert.match(il.limitation,/State trade secrets only .*5 years.*1065\/7/);
+assert.match(il.venue,/2-101 and 5\/2-102/);
+for (const term of ['1065/2','1065/3','1065/5','1065/7','Reverse engineering','Continuing misappropriation is one claim',
+    'ten years','13-206','13-205','overriding public interest','Only if neither damages nor unjust enrichment',
+    'preponderance','up to twice the subsection (a) award','separate consideration','815 ILCS 333/3','printing and storage'])
+    assert.ok(il.rider.includes(term),term);
+const illinois = expected.find(text=>text.startsWith('STATE OF ILLINOIS (IL)'));
+assert.ok(illinois);
+for (const text of expected) {
+    const covered = text===expected[1] || text===illinois;
+    assert.equal(text.includes(il.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Illinois workplace disclosures','including covered nonemployees','concerted activity about work-related issues',
+        '96/1-20','96/1-45','allegations made by others','protected testimony','112/10(b)','740 ILCS 174/10','96/1-25',
+        'no waiver, mandatory arbitration or shortened filing period','litigate those claims outside Illinois'])
+        assert.equal(articles.includes(term),covered,term);
+}
