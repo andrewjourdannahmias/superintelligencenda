@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.13';
+    const version = '2.14';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -384,7 +384,21 @@
                     'Electronic execution. Check scope and consent under 815 ILCS 333/3 and 333/5. Electronic form alone does not defeat validity (§ 7). Allow immediate printing and storage of the final record (§ 8). Document attribution, accessible retention, electronic agents and receipt (§§ 9, 12, 14 and 15).'
                 ].join('\n')
             },
-            { code: 'IN', name: 'Indiana', statute: 'Indiana Uniform Trade Secrets Act, Ind. Code §§ 24-2-3-1 to 24-2-3-8', eSignStatute: 'Indiana UETA, Ind. Code §§ 26-2-8-101 to 26-2-8-302', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'IN', name: 'Indiana',
+                statute: 'Indiana Uniform Trade Secrets Act, Ind. Code §§ 24-2-3-1 to 24-2-3-8',
+                eSignStatute: 'Indiana Uniform Electronic Transactions Act, Ind. Code §§ 26-2-8-101 to 26-2-8-302',
+                limitation: 'State trade secrets only • 3 years from actual or constructive discovery (§ 24-2-3-7)',
+                venue: 'Indiana Trial Rule 75(A) • check preferred venue, individual residences and relevant offices',
+                rider: [
+                    'Indiana law, if applicable',
+                    'Scope. Under § 24-2-3-2, document reasonable secrecy efforts and actual or potential independent economic value because those who could benefit do not generally know the information and cannot readily ascertain it by proper means. Assess knowledge and circumstances for improper acquisition or unauthorized disclosure or use. Section 24-2-3-1(c) preserves contract and criminal law. Check displacement of overlapping civil theories even if trade-secret status fails (HDNet v. North American Boxing Council).',
+                    'Deadlines. Section 24-2-3-7 allows three years from discovery of misappropriation or when reasonable diligence should have revealed it. Continuing misappropriation is one claim. From accrual, modern written contracts other than for payment of money generally have ten years (§ 34-11-2-11). Check six-year periods for written payment obligations and unwritten contracts (§§ 34-11-2-9 and 34-11-2-7), employment exceptions (§ 34-11-2-1), tolling and federal claims under 18 U.S.C. § 1836(d) separately.',
+                    'Relief. Section 24-2-3-3 permits injunctions for actual or threatened misappropriation and, exceptionally, a limited royalty if prohibiting future use would be unreasonable. Section 24-2-3-4(a) allows actual loss plus nonduplicative unjust enrichment. Only when neither damages nor unjust enrichment can be proved may the court order a reasonable royalty under subsection (b), limited to the period use could have been prohibited. For willful and malicious misappropriation, the court may add exemplary damages up to twice the subsection (a) award under subsection (c).',
+                    'Procedure. Section 24-2-3-5 permits reasonable prevailing-party fees for bad-faith claims, bad faith in seeking or resisting termination of an injunction, or willful and malicious misappropriation. Request reasonable judicial protection of alleged secrets under § 24-2-3-6 before filing. Confirm jurisdiction, preferred venue and transfer deadlines separately.',
+                    'Electronic execution. Check scope and agreement to transact electronically (§§ 26-2-8-103 and 26-2-8-104). Electronic form alone does not defeat validity (§ 26-2-8-106). Verify retention at receipt and printing and download capability (§ 26-2-8-107). Document attribution, accessible retention, automation and receipt (§§ 26-2-8-108, 26-2-8-111, 26-2-8-113 and 26-2-8-114).'
+                ].join('\n')
+            },
             { code: 'IA', name: 'Iowa', statute: 'Iowa Uniform Trade Secrets Act, Iowa Code §§ 550.1 to 550.8', eSignStatute: 'Iowa UETA, Iowa Code §§ 554D.101 to 554D.125', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'KS', name: 'Kansas', statute: 'Kansas Uniform Trade Secrets Act, Kan. Stat. Ann. §§ 60-3320 to 60-3330', eSignStatute: 'Kansas UETA, K.S.A. §§ 16-1601 to 16-1620', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'KY', name: 'Kentucky', statute: 'Kentucky Uniform Trade Secrets Act, Ky. Rev. Stat. §§ 365.880 to 365.900', eSignStatute: 'Kentucky UETA, KRS §§ 369.101 to 369.120', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -469,6 +483,11 @@
                 articles[8][1] += '\nIllinois workplace disclosures. Where the Illinois Workplace Transparency Act applies, current, prospective and former employees, including covered nonemployees, may report alleged unlawful conduct to federal, state or local officials for investigation, make truthful disclosures about alleged unlawful employment practices and engage in concerted activity about work-related issues. Nothing here limits protected testimony, including requested or required testimony at proceedings or depositions (820 ILCS 96/1-20, 1-25 and 1-40). No prior approval or notice under this agreement is required for these protected activities. Preserve lawful confidentiality duties concerning allegations made by others in the limited circumstances of 820 ILCS 96/1-45, including specified investigation, personnel and privilege duties.';
                 articles[8][1] += '\nIllinois compensation and whistleblowing. Employees may discuss or disclose their own compensation and exercise protected rights to inquire about and compare pay (820 ILCS 112/10(b)). This grants no access to confidential payroll records. Nothing here prevents protected internal or external disclosures, threats to disclose or good-faith refusals to participate in unlawful activity, or permits retaliation. Preserve attorney-client privilege (740 ILCS 174/10, 15, 20 and 35).';
                 articles[14][1] += ' For covered unlawful employment practice claims under 820 ILCS 96/1-25, this agreement imposes no waiver, mandatory arbitration or shortened filing period. It does not require an Illinois employee to litigate those claims outside Illinois or under another jurisdiction’s law.';
+            }
+            if (!st || st.code === 'IN') {
+                articles[8][1] += '\nIndiana public records. Where Indiana law applies, a confidentiality label alone creates no exemption. Public agencies must protect qualifying trade secrets subject to statutory and court-ordered discovery exceptions, separate disclosable material and provide required access (Ind. Code §§ 5-14-3-4(a)(4) and 5-14-3-6).';
+                articles[8][1] += '\nIndiana protected reports. Nothing here restricts protected written reports of legal violations or misuse of public resources or authorizes retaliation. Covered state employees may report to a supervisor or the inspector general (§ 4-15-10-4). For employees of private employers under public contract, § 22-5-3-3 addresses reports about performance of that contract. Its employer-first rule allows reporting to specified officials or agencies when the employee believes the employer is responsible. This agreement adds no reporting prerequisite or limit on other protected channels.';
+                articles[17][1] += '\nIndiana electronic delivery. Where Ind. Code § 26-2-8-107 applies, use a system that allows recipients to print and download electronic records. Each recipient must be able to retain the agreement upon receipt.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

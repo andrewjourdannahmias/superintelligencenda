@@ -280,3 +280,23 @@ for (const text of expected) {
         'no waiver, mandatory arbitration or shortened filing period','litigate those claims outside Illinois'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const indianaState = mode.states.find(state=>state.code==='IN');
+assert.match(indianaState.limitation,/State trade secrets only .*3 years.*24-2-3-7/);
+assert.match(indianaState.venue,/Trial Rule 75\(A\)/);
+for (const term of ['24-2-3-1(c)','24-2-3-2','24-2-3-3','24-2-3-4(a)','24-2-3-5','24-2-3-6',
+    'Continuing misappropriation is one claim','ten years','six-year periods','34-11-2-11','34-11-2-9',
+    '34-11-2-7','34-11-2-1','neither damages nor unjust enrichment can be proved',
+    'up to twice the subsection (a) award under subsection (c)','26-2-8-107','26-2-8-114'])
+    assert.ok(indianaState.rider.includes(term),term);
+const indiana = expected.find(text=>text.startsWith('STATE OF INDIANA (IN)'));
+assert.ok(indiana);
+for (const text of expected) {
+    const covered = text===expected[1] || text===indiana;
+    assert.equal(text.includes(indianaState.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Indiana public records','5-14-3-4(a)(4)','5-14-3-6','Indiana protected reports',
+        '4-15-10-4','22-5-3-3','employer-first rule','Indiana electronic delivery',
+        '26-2-8-107','print and download electronic records'])
+        assert.equal(articles.includes(term),covered,term);
+}
