@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.1';
+    const version = '2.2';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -190,7 +190,23 @@
                     'Employment. This confidentiality agreement imposes no noncompete or ban on ordinary job skills. Review any separate restraint under §§ 8-1-190 and 8-1-191. Article IX preserves protected reporting.'
                 ].join('\n')
             },
-            { code: 'AK', name: 'Alaska', statute: 'Alaska Uniform Trade Secrets Act, Alaska Stat. §§ 45.50.910 to 45.50.945', eSignStatute: 'Alaska UETA, Alaska Stat. §§ 09.80.010 to 09.80.195', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'AK', name: 'Alaska',
+                statute: 'Alaska Uniform Trade Secrets Act, AS 45.50.910–45.50.945',
+                eSignStatute: 'Alaska Uniform Electronic Transactions Act, AS 09.80.010–09.80.195',
+                limitation: 'State trade secrets only • 3 years from actual or constructive discovery (AS 45.50.925)',
+                venue: 'Alaska Civil Rule 3 • check where the claim arose and personal service',
+                rider: [
+                    'Alaska law, if applicable',
+                    'Scope. AS 45.50.940 requires independent actual or potential economic value from secrecy, information not generally known or readily ascertainable by proper means by those who could benefit, and reasonable secrecy measures. Misappropriation can include acquisition with notice of improper means or unauthorized use or disclosure under specified conditions.',
+                    'Time limits. AS 45.50.925 generally allows three years from discovery or when reasonable diligence should have revealed the misappropriation. Continuing misappropriation is one claim. Under AS 09.10.053, contract claims generally have three years from breach. Check inquiry notice, tolling, exceptions and any waiver separately. A federal claim has its own rule under 18 U.S.C. § 1836(d).',
+                    'Other claims. AS 45.50.930 displaces conflicting state civil rules on trade-secret misappropriation. Identify any independent contractual duty and assess overlap before relying on a separate remedy.',
+                    'Relief. AS 45.50.910 permits injunctions for actual or threatened misappropriation. Under AS 45.50.915, actual loss and unjust enrichment must not overlap. For willful and malicious misappropriation, a court may award exemplary damages up to twice the damages under subsection (a). AS 45.50.920 requires reasonable steps to preserve alleged secrets in litigation. Sealing is one option.',
+                    'Court procedure. Review Alaska Civil Rule 3 for venue and Rule 82 for prevailing-party attorney fees, subject to applicable exceptions. Confirm jurisdiction separately.',
+                    'Electronic execution. Review AS 09.80.010 exclusions and both parties’ agreement to transact electronically under AS 09.80.020. Electronic form alone does not defeat validity. Document attribution and authority and keep accurate, accessible final records (AS 09.80.040, 09.80.060 and 09.80.090).',
+                    'Protected reports. Article IX preserves lawful disclosures. For covered public employees, check AS 39.90.100 and AS 39.90.110 for protections, reporting procedures and exceptions.'
+                ].join('\n')
+            },
             { code: 'AZ', name: 'Arizona', statute: 'Arizona Uniform Trade Secrets Act, Ariz. Rev. Stat. §§ 44-401 to 44-407', eSignStatute: 'Arizona Electronic Transactions Act, A.R.S. §§ 44-7001 to 44-7052', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'AR', name: 'Arkansas', statute: 'Arkansas Trade Secrets Act, Ark. Code Ann. §§ 4-75-601 to 4-75-607', eSignStatute: 'Arkansas UETA, Ark. Code Ann. §§ 25-32-101 to 25-32-121', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'CA', name: 'California', statute: 'California Uniform Trade Secrets Act (CUTSA), Cal. Civ. Code §§ 3426 to 3426.11', eSignStatute: 'California UETA, Cal. Civ. Code §§ 1633.1 to 1633.17', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },

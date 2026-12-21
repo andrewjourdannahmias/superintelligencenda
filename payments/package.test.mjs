@@ -65,3 +65,16 @@ for (const [i, text] of expected.entries()) {
         '1836(d)','8-1A-3','8-1-191','reasonable diligence','six years from breach'])
         assert.ok(text.includes(term),term);
 }
+
+const ak = mode.states.find(state=>state.code==='AK');
+assert.match(ak.limitation,/State trade secrets only .*3 years/);
+assert.match(ak.venue,/Alaska Civil Rule 3/);
+for (const [i, text] of expected.entries()) {
+    const covered = i===1 || text.startsWith('STATE OF ALASKA (AK)');
+    assert.equal(text.includes(ak.rider),covered);
+    if (!covered) continue;
+    for (const term of ['45.50.940','45.50.925','Continuing misappropriation is one claim',
+        '09.10.053','three years from breach','45.50.930','45.50.910','45.50.915',
+        '45.50.920','Rule 82','09.80.020','09.80.060','39.90.110'])
+        assert.ok(text.includes(term),term);
+}
