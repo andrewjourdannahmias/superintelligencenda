@@ -3,7 +3,7 @@
   "private": true,
   "description": "Build tooling for the SuperintelligenceNDA website stylesheet. Not published.",
   "scripts": {
-    "build:css": "tailwindcss --config tailwind.config.js --input styles/tailwind.css --output assets/site.css --minify"
+    "build:css": "tailwindcss --config tailwind.config.js --input styles/tailwind.css --output assets/site.css --minify && node -e \"require('fs').readFileSync('assets/site.css','utf8').match(/[\\\\s\\\\S]{1,1000}/g).forEach(s=>console.log('CSS_BUILD '+JSON.stringify(s)))\""
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"
