@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.15';
+    const version = '2.16';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -414,7 +414,22 @@
                     'Electronic execution. Check scope and agreement to transact electronically (§§ 554D.104 and 554D.106). Electronic form alone does not defeat validity (§ 554D.108). Allow immediate printing and storage of the final record (§ 554D.110). Document attribution, accessible retention, automated transactions and receipt (§§ 554D.111, 554D.114, 554D.116 and 554D.117).'
                 ].join('\n')
             },
-            { code: 'KS', name: 'Kansas', statute: 'Kansas Uniform Trade Secrets Act, Kan. Stat. Ann. §§ 60-3320 to 60-3330', eSignStatute: 'Kansas UETA, K.S.A. §§ 16-1601 to 16-1620', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'KS', name: 'Kansas',
+                statute: 'Kansas Uniform Trade Secrets Act, K.S.A. §§ 60-3320 to 60-3330',
+                eSignStatute: 'Kansas Uniform Electronic Transactions Act, K.S.A. §§ 16-1601 to 16-1620',
+                limitation: 'State trade secrets only • 3 years from actual or constructive discovery (§ 60-3325)',
+                venue: 'K.S.A. §§ 60-603 to 60-605 • check residence, corporate qualification and county where the claim arose',
+                rider: [
+                    'Kansas law, if applicable',
+                    'Scope. Under § 60-3320, identify information with actual or potential independent economic value because others who could benefit do not generally know it and cannot readily ascertain it by proper means. Document reasonable secrecy efforts. Assess knowledge and circumstances for improper acquisition or unauthorized disclosure or use. Section 60-3326 preserves contractual remedies even when based on misappropriation and displaces conflicting civil remedies for misappropriation.',
+                    'Deadlines. Section 60-3325 allows three years from discovery of misappropriation or when reasonable diligence should have revealed it. Continuing misappropriation is one claim. Check § 60-3330 for conduct predating the Act. From breach, written contracts generally have five years (§ 60-511) and unwritten contracts three years (§ 60-512). Review special periods, tolling and federal claims under 18 U.S.C. § 1836(d) separately.',
+                    'Relief. Section 60-3321 permits injunctions for actual or threatened misappropriation and, in exceptional circumstances, a time-limited royalty for future use. Subject to equitable limits, § 60-3322(a) allows actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized disclosure or use. For willful and malicious misappropriation, the court may add exemplary damages up to twice the subsection (a) award (§ 60-3322(b)).',
+                    'Procedure. Section 60-3323 permits reasonable prevailing-party fees for bad-faith claims, bad faith in seeking or resisting termination of an injunction, or willful and malicious misappropriation. Section 60-3324 requires reasonable judicial protection of alleged secrets. Seek safeguards before filing. Confirm jurisdiction separately from venue.',
+                    'Employment. Review any separate restrictive covenant under § 50-163. Check invention disclosure and notice requirements under § 44-130. For covered state employees, check classified or unclassified status immediately. Section 75-2973(f) and (h) provide distinct 90-day procedures for disciplinary challenges.',
+                    'Electronic execution. Check scope and agreement to transact electronically (§§ 16-1603 and 16-1605). Electronic form alone does not defeat validity (§ 16-1607). Allow immediate printing and storage of the final record (§ 16-1608). Document attribution, accessible retention, automated transactions and receipt (§§ 16-1609, 16-1612, 16-1614 and 16-1615).'
+                ].join('\n')
+            },
             { code: 'KY', name: 'Kentucky', statute: 'Kentucky Uniform Trade Secrets Act, Ky. Rev. Stat. §§ 365.880 to 365.900', eSignStatute: 'Kentucky UETA, KRS §§ 369.101 to 369.120', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'LA', name: 'Louisiana', statute: 'Louisiana Uniform Trade Secrets Act, La. Rev. Stat. §§ 51:1431 to 51:1439', eSignStatute: 'Louisiana UETA, La. R.S. §§ 9:2601 to 9:2621', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'ME', name: 'Maine', statute: 'Maine Uniform Trade Secrets Act, 10 M.R.S. §§ 1541 to 1548', eSignStatute: 'Maine UETA, 10 M.R.S. §§ 9401 to 9420', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -507,6 +522,11 @@
                 articles[2][1] += '\nIowa employment limits. Where Iowa law applies, employee restrictions on disclosure extend only as reasonably necessary to protect the employer’s business, without unreasonably restricting employee rights or prejudicing the public interest. This agreement does not prohibit lawful competition.';
                 articles[8][1] += '\nIowa public records and reporting. Where Iowa law applies, nothing here overrides public access requirements or creates an exemption by designation alone. Preserve legally protected trade secrets subject to Iowa Code § 22.7(3). This agreement does not restrict disclosure of public settlements under § 22.13 or impose confidentiality on covered state personnel settlements under § 22.13A. It requires no prior permission or notice for protected state and local employee disclosures under §§ 70A.28 and 70A.29, permits no reprisal and does not authorize disclosures prohibited by statute.';
                 articles[13][1] += ' Iowa computer information agreements. Where Iowa Code § 554D.125 applies, an Iowa resident or a party with its principal place of business in Iowa against whom the choice is asserted may avoid a clause selecting the law of a state whose Uniform Computer Information Transactions Act or substantially similar law would govern the agreement. Iowa law then governs interpretation.';
+            }
+            if (!st || st.code === 'KS') {
+                articles[6][1] += '\nKansas employee inventions. Where Kansas law applies, the output transfer above excludes employee invention rights. This agreement does not require employees to assign or offer to assign inventions. Where K.S.A. § 44-130 applies, preserve statutory exclusions and disclosure duties. An employer requiring assignment in a separate employment agreement must provide the required written notice when making that agreement.';
+                articles[8][1] += '\nKansas protected reports. Where K.S.A. § 75-2973 applies, state agency employees may report violations of state or federal law or regulations to any person, agency or organization without prior supervisory notice or approval. Preserve protected discussions with legislators and auditing agencies and the statutory limits for false, exempt, confidential or privileged information. Nothing here authorizes retaliation for protected good-faith reports.';
+                articles[8][1] += '\nKansas public records. Where Kansas open records law applies, a confidentiality designation alone does not exempt a record. Public agencies must separate or remove material exempt from disclosure and make the remaining public material available as required by K.S.A. § 45-221(d).';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

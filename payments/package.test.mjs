@@ -322,3 +322,22 @@ for (const text of expected) {
         '554D.125','principal place of business in Iowa','Iowa law then governs interpretation'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const ks = mode.states.find(state=>state.code==='KS');
+assert.match(ks.limitation,/State trade secrets only .*3 years.*60-3325/);
+assert.match(ks.venue,/60-603 to 60-605/);
+for (const term of ['60-3320','60-3321','60-3322(b)','60-3323','60-3324','60-3325','60-3326','60-3330',
+    'Continuing misappropriation is one claim','five years','unwritten contracts three years','60-511','60-512',
+    'up to twice the subsection (a) award','90-day procedures','50-163','16-1608','16-1615'])
+    assert.ok(ks.rider.includes(term),term);
+const kansas = expected.find(text=>text.startsWith('STATE OF KANSAS (KS)'));
+assert.ok(kansas);
+for (const text of expected) {
+    const covered = text===expected[1] || text===kansas;
+    assert.equal(text.includes(ks.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Kansas employee inventions','output transfer above excludes employee invention rights','44-130','written notice when making that agreement',
+        'Kansas protected reports','75-2973','without prior supervisory notice or approval',
+        'Kansas public records','45-221(d)'])
+        assert.equal(articles.includes(term),covered,term);
+}
