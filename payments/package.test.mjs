@@ -106,3 +106,22 @@ const arkansasDocs = expected.filter(text=>text.includes(ar.rider));
 assert.equal(arkansasDocs.length,2);
 assert.equal(arkansasDocs[0],expected[1]);
 assert.match(arkansasDocs[1],/^STATE OF ARKANSAS \(AR\)/);
+
+const ca = mode.states.find(state=>state.code==='CA');
+assert.match(ca.limitation,/State trade secrets only .*3 years/);
+assert.match(ca.venue,/395 and 395\.5/);
+for (const term of ['3426.1','3426.2','3426.3','3426.4','3426.5','3426.6','3426.7',
+    'Continuing misappropriation is one claim','four years','two years','2019.210',
+    'reasonable particularity','1633.8','save and print immediately','12964.5','16600'])
+    assert.ok(ca.rider.includes(term),term);
+const california = expected.find(text=>text.startsWith('STATE OF CALIFORNIA (CA)'));
+assert.ok(california);
+for (const text of expected) {
+    const covered = text===expected[1] || text===california;
+    assert.equal(text.includes(ca.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['California workplace protections','workplace harassment, discrimination',
+        'wages and working conditions','general skills and experience','Labor Code § 2870',
+        '§ 2872','Labor Code § 925'])
+        assert.equal(articles.includes(term),covered,term);
+}

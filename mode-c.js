@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.4';
+    const version = '2.5';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -241,7 +241,22 @@
                     'Protected reporting. Preserve Article IX. For covered public employees, review § 21-1-603 for good-faith reports to an appropriate authority and the applicable notice conditions.'
                 ].join('\n')
             },
-            { code: 'CA', name: 'California', statute: 'California Uniform Trade Secrets Act (CUTSA), Cal. Civ. Code §§ 3426 to 3426.11', eSignStatute: 'California UETA, Cal. Civ. Code §§ 1633.1 to 1633.17', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'CA', name: 'California',
+                statute: 'California Uniform Trade Secrets Act (CUTSA), Cal. Civ. Code §§ 3426 to 3426.11',
+                eSignStatute: 'California UETA, Cal. Civ. Code §§ 1633.1 to 1633.17',
+                limitation: 'State trade secrets only • 3 years from actual or constructive discovery (§ 3426.6)',
+                venue: 'Cal. Code Civ. Proc. §§ 395 and 395.5 • check parties and performance. See Labor Code § 925 for employees.',
+                rider: [
+                    'California law, if applicable',
+                    'Scope. Civil Code § 3426.1 requires actual or potential independent economic value from secrecy and reasonable secrecy measures. Identify what is not generally known to the public or to others who could benefit. Independent derivation or reverse engineering alone is not improper means. Assess unauthorized acquisition, use and disclosure separately. Section 3426.7 preserves contractual remedies even when based on misappropriation.',
+                    'Deadlines. Section 3426.6 allows three years from discovery of misappropriation or when reasonable diligence should have revealed it. Continuing misappropriation is one claim. Contract actions generally run from breach, with four years for written instruments and two years for oral agreements (Code Civ. Proc. §§ 337 and 339). Check exceptions, tolling and any federal claim under 18 U.S.C. § 1836(d) separately.',
+                    'Relief. Civil Code § 3426.2 permits injunctions for actual or threatened misappropriation. Under § 3426.3 avoid duplicating actual loss and unjust enrichment. If neither is provable, the court may order a time-limited reasonable royalty. For willful and malicious misappropriation, the court may award exemplary damages up to twice the award under subdivision (a) or (b). Section 3426.4 permits prevailing-party fees and costs for specified bad faith or willful and malicious misappropriation.',
+                    'Court procedure. In California state court, identify the alleged secret with reasonable particularity before discovery about it (Code Civ. Proc. § 2019.210). Seek appropriate protections under Civil Code § 3426.5. Check venue under Code Civ. Proc. §§ 395 and 395.5 and jurisdiction separately.',
+                    'Electronic execution. Review Civil Code §§ 1633.3 and 1633.5 for scope and electronic consent. Electronic form alone does not defeat validity (§ 1633.7). Give each party a final copy they can save and print immediately (§ 1633.8). Document signer authority, attribution, retention and any electronic-agent interactions (§§ 1633.9, 1633.12 and 1633.14).',
+                    'Employment. Review Business and Professions Code § 16600, Government Code § 12964.5 and Labor Code §§ 232, 232.5 and 1102.5. Separate review is needed for employment, separation or settlement terms, including Code Civ. Proc. § 1001 where applicable.'
+                ].join('\n')
+            },
             { code: 'CO', name: 'Colorado', statute: 'Colorado Uniform Trade Secrets Act, Colo. Rev. Stat. §§ 7-74-101 to 7-74-110', eSignStatute: 'Colorado UETA, C.R.S. §§ 24-71.3-101 to 24-71.3-121', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'CT', name: 'Connecticut', statute: 'Connecticut Uniform Trade Secrets Act, Conn. Gen. Stat. §§ 35-50 to 35-58', eSignStatute: 'Connecticut UETA, Conn. Gen. Stat. §§ 1-266 to 1-286', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'DE', name: 'Delaware', statute: 'Delaware Uniform Trade Secrets Act, 6 Del. C. §§ 2001 to 2009', eSignStatute: 'Delaware UETA, 6 Del. C. §§ 12A-101 to 12A-117', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -296,6 +311,11 @@
             articles[12][1] += ' Under 18 U.S.C. § 1836(b)(3), a court may award exemplary damages for willful and malicious misappropriation up to twice the damages awarded under subparagraph (B). Fees require statutory grounds. Missing required employee notice may bar employer recovery of both enhancements.';
             articles[13] = ['XIV. Governing law', 'The parties propose the substantive law of ' + (st ? st.name : '[ONE AGREED U.S. STATE]') + ', subject to mandatory law and applicable federal law. Exhibit B is informational only. Domicile does not select a forum or combine state remedies.'];
             articles[14] = ['XV. Dispute resolution', 'The parties propose [AGREED COURT AND LOCATION] subject to jurisdiction and lawful venue. A competent court decides relief. Verify claim-specific filing periods, accrual, tolling and mandatory exceptions separately for contract and misappropriation claims.'];
+            if (!st || st.code === 'CA') {
+                articles[6][1] += ' Where California law applies, this instrument requires no employee invention assignment. Any separate agreement must respect Labor Code § 2870 and provide the written notice required by § 2872 when applicable.';
+                articles[8][1] += '\nCalifornia workplace protections. Where California law applies, you may discuss or disclose workplace harassment, discrimination and any other conduct you have reason to believe is unlawful. This agreement preserves lawful discussion of wages and working conditions and protected internal and external reporting without prior permission or notice. It does not restrict lawful work, competition or use of general skills and experience. Confidentiality obligations remain only to the extent consistent with these protections.';
+                articles[14][1] += ' No forum or choice-of-law term requires a covered employee to litigate or arbitrate outside California or surrender California protections in violation of Labor Code § 925.';
+            }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;
             return [
