@@ -4,9 +4,7 @@ Production API: https://api.superintelligencenda.com
 Website: https://www.superintelligencenda.com
 
 ## Purchase flow
-1. Start checkout on the website. The browser submits the current master document and all 50 state document templates as one saved text bundle.
-
-Mode C review proposal: new snapshots prepend the standalone international agreement (52 templates total). Its own export rechecks the same paid credentials endpoint. The backend, product, price, webhook validation and existing saved snapshots are unchanged. Localhost previews cannot start checkout. This proposal has not been deployed.
+1. The browser sends a versioned draft to POST /v1/orders. The Worker imports ../mode-c.js and generates C, A and B (AL–WY). It returns 52 ordered hashes alongside the checkout credentials. A client mismatch stops the redirect. Existing orders remain readable. The previous {bundle} order-creation payload is incompatible. Deploy both components together in staging before production.
 2. The API stores an order and returns an unpredictable access token. The browser saves it locally before opening the live Stripe Payment Link with client_reference_id.
 3. A signed live Stripe webhook verifies payment for the configured bundle link. Unpaid, wrong-link, forged and stale events do not unlock documents.
 4. Stripe redirects to the website. The browser polls the order and automatically downloads the saved bundle as a PDF after payment verification. Separate Download PDF and Download TXT buttons remain available. The page also exposes manual download and private API-configuration controls.
@@ -63,10 +61,11 @@ The paid-order controls offer Download PDF and Download TXT. The default automat
 
 A generated 51-document sample was checked as a valid multi-page PDF, with readable extracted text and section symbols. No live purchase was made for this test.
 
-## Individual matrix entries
-The matrix now has 62 separately selectable providers and research organizations. The earlier grouped rows were split, and Salesforce, Databricks/Mosaic AI, Snowflake, Samsung, NAVER, LG AI Research, Reka and Character.AI were added. Pika, Ideogram and the research collaborations previously named only inside model descriptions have individual entries. The count represents entries, not 62 independent corporate parents.
+## Verifying new TXT packages
 
-Each new entry retains past/present/future scope. Existing paid snapshots remain unchanged; new orders capture the updated selection. The all-selected 51-document test bundle was approximately 1.18 MB and produced a 293-page PDF. The API now permits document text up to 1,500,000 UTF-8 bytes and request bodies up to 1,800,000 bytes, below D1's 2,000,000-byte row limit. Oversized documents are rejected. Local payment/access and capacity checks passed. A production capacity request encountered a Cloudflare browser challenge, so production order creation was not confirmed in that check; no security settings were relaxed and no card was charged.
+Use the saved TXT as UTF-8 with LF endings. Line 3 identifies the SHA-256 of line 4, excluding its newline. Line 4 is JSON containing the model index, generation time, version, unsigned status and an ordered record per document. Starting immediately after the last byte of that line, skip two LF bytes and hash exactly the record's byte count. Repeat for all 52 records. Exclude the appended payment receipt. The PDF is a presentation copy. Use the TXT to verify bytes. A digest cannot demonstrate identity, assent or authority. Retain any later executed file with its own separate digest and signing evidence.
+
+Run node payments/package.test.mjs to compare the browser and server outputs including multi-byte text, all selected providers, the 1,500,000-byte ceiling and the manifest. No signing service or live transaction is involved.
 
 ## Registry seal
 
