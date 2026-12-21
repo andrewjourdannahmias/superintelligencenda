@@ -78,3 +78,17 @@ for (const [i, text] of expected.entries()) {
         '45.50.920','Rule 82','09.80.020','09.80.060','39.90.110'])
         assert.ok(text.includes(term),term);
 }
+
+const az = mode.states.find(state=>state.code==='AZ');
+assert.match(az.limitation,/State trade secrets only .*3 years/);
+assert.match(az.venue,/12-401/);
+assert.match(az.eSignStatute,/44-7001 to 44-7061/);
+for (const [i, text] of expected.entries()) {
+    const covered = i===1 || text.startsWith('STATE OF ARIZONA (AZ)');
+    assert.equal(text.includes(az.rider),covered);
+    if (!covered) continue;
+    for (const term of ['44-401','44-402','44-403','44-404','44-405','44-406','44-407',
+        'Continuing misappropriation is one claim','12-541(3)','one year','12-548',
+        '44-7008','save and print immediately','44-7009','44-7014','23-1501(A)(3)(c)(ii)'])
+        assert.ok(az.rider.includes(term),term);
+}

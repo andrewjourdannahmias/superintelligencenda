@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.2';
+    const version = '2.3';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -207,7 +207,23 @@
                     'Protected reports. Article IX preserves lawful disclosures. For covered public employees, check AS 39.90.100 and AS 39.90.110 for protections, reporting procedures and exceptions.'
                 ].join('\n')
             },
-            { code: 'AZ', name: 'Arizona', statute: 'Arizona Uniform Trade Secrets Act, Ariz. Rev. Stat. §§ 44-401 to 44-407', eSignStatute: 'Arizona Electronic Transactions Act, A.R.S. §§ 44-7001 to 44-7052', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'AZ', name: 'Arizona',
+                statute: 'Arizona Uniform Trade Secrets Act, A.R.S. §§ 44-401 to 44-407',
+                eSignStatute: 'Arizona Electronic Transactions Act, A.R.S. §§ 44-7001 to 44-7061',
+                limitation: 'State trade secrets only • 3 years from actual or constructive discovery (§ 44-406)',
+                venue: 'A.R.S. § 12-401 • check residence, performance and corporate exceptions',
+                rider: [
+                    'Arizona law, if applicable',
+                    'Scope. Under § 44-401, a trade secret must derive actual or potential independent economic value from being neither generally known nor readily ascertainable by proper means to those who can benefit. Reasonable secrecy measures are required. Assess acquisition by improper means and unauthorized use or disclosure separately.',
+                    'Contract protection. Section 44-407 preserves contractual remedies even when the conduct involves trade-secret misappropriation. Other confidential information may remain protected by an agreed duty. Identify that duty, the breach and the basis for relief.',
+                    'Time limits. Section 44-406 allows three years from discovery of misappropriation or when reasonable diligence should have revealed it. Continuing misappropriation is one claim. Analyze federal claims separately under 18 U.S.C. § 1836(d). For contract claims, check the obligation, place of execution and accrual. Section 12-541(3) can allow only one year for an employment-contract breach. Review §§ 12-544(3), 12-548 and 12-550 before relying on a longer period.',
+                    'Relief. Section 44-402 permits injunctions for actual or threatened misappropriation. Under § 44-403, avoid double counting actual loss and unjust enrichment. A reasonable royalty may be an alternative. For willful and malicious misappropriation a court may award exemplary damages up to twice the subsection A award. Section 44-404 permits prevailing-party fees on specified bad-faith grounds or for willful and malicious misappropriation. Section 44-405 requires reasonable protection of alleged secrets in court. Sealing is one option.',
+                    'Venue. Check defendant residence and applicable exceptions under § 12-401, including written place of performance and corporate venue. Confirm jurisdiction separately.',
+                    'Electronic execution. Check scope and consent under §§ 44-7003 and 44-7005. Electronic form alone does not defeat validity (§ 44-7007). Confirm whose act or electronic agent is involved (§§ 44-7009 and 44-7014). A registry listing alone proves no participation. Give each party a final copy they can save and print immediately (§ 44-7008). A locked preview is not delivery. Retain accurate, accessible final records (§ 44-7012).',
+                    'Protected reports. Preserve Article IX and review § 23-1501(A)(3)(c)(ii) for qualifying employee reports of Arizona constitutional or statutory violations.'
+                ].join('\n')
+            },
             { code: 'AR', name: 'Arkansas', statute: 'Arkansas Trade Secrets Act, Ark. Code Ann. §§ 4-75-601 to 4-75-607', eSignStatute: 'Arkansas UETA, Ark. Code Ann. §§ 25-32-101 to 25-32-121', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'CA', name: 'California', statute: 'California Uniform Trade Secrets Act (CUTSA), Cal. Civ. Code §§ 3426 to 3426.11', eSignStatute: 'California UETA, Cal. Civ. Code §§ 1633.1 to 1633.17', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'CO', name: 'Colorado', statute: 'Colorado Uniform Trade Secrets Act, Colo. Rev. Stat. §§ 7-74-101 to 7-74-110', eSignStatute: 'Colorado UETA, C.R.S. §§ 24-71.3-101 to 24-71.3-121', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
