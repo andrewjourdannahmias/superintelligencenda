@@ -300,3 +300,25 @@ for (const text of expected) {
         '26-2-8-107','print and download electronic records'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const ia = mode.states.find(state=>state.code==='IA');
+assert.match(ia.limitation,/State trade secrets only .*3 years.*550\.8/);
+assert.match(ia.venue,/616\.7, 616\.14 and 616\.17/);
+assert.match(ia.eSignStatute,/554D\.101 to 554D\.124/);
+assert.doesNotMatch(ia.eSignStatute,/554D\.125/);
+for (const term of ['550.2','550.3','550.4(2)','550.5','550.6','550.7','550.8',
+    'express or implied owner consent','complete defense for that disclosure',
+    'Continuing misappropriation is one claim','ten years','five years','614.1(5)(a)','614.1(4)',
+    'up to twice the subsection 1 award','554D.110','554D.117'])
+    assert.ok(ia.rider.includes(term),term);
+const iowa = expected.find(text=>text.startsWith('STATE OF IOWA (IA)'));
+assert.ok(iowa);
+for (const text of expected) {
+    const covered = text===expected[1] || text===iowa;
+    assert.equal(text.includes(ia.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Iowa employment limits','prejudicing the public interest','Iowa public records and reporting',
+        '22.7(3)','22.13A','70A.28 and 70A.29','Iowa computer information agreements',
+        '554D.125','principal place of business in Iowa','Iowa law then governs interpretation'])
+        assert.equal(articles.includes(term),covered,term);
+}

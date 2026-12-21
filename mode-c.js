@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.14';
+    const version = '2.15';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -399,7 +399,21 @@
                     'Electronic execution. Check scope and agreement to transact electronically (§§ 26-2-8-103 and 26-2-8-104). Electronic form alone does not defeat validity (§ 26-2-8-106). Verify retention at receipt and printing and download capability (§ 26-2-8-107). Document attribution, accessible retention, automation and receipt (§§ 26-2-8-108, 26-2-8-111, 26-2-8-113 and 26-2-8-114).'
                 ].join('\n')
             },
-            { code: 'IA', name: 'Iowa', statute: 'Iowa Uniform Trade Secrets Act, Iowa Code §§ 550.1 to 550.8', eSignStatute: 'Iowa UETA, Iowa Code §§ 554D.101 to 554D.125', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'IA', name: 'Iowa',
+                statute: 'Iowa Uniform Trade Secrets Act, Iowa Code §§ 550.1 to 550.8',
+                eSignStatute: 'Iowa Uniform Electronic Transactions Act, Iowa Code ch. 554D, subch. I (§§ 554D.101 to 554D.124)',
+                limitation: 'State trade secrets only • 3 years from actual or constructive discovery (§ 550.8)',
+                venue: 'Iowa Code §§ 616.7, 616.14 and 616.17 • check specified performance, related office and defendant residence',
+                rider: [
+                    'Iowa law, if applicable',
+                    'Scope. Under § 550.2, document reasonable secrecy efforts and actual or potential independent economic value from information being neither generally known nor readily ascertainable by proper means to those who could benefit. Check actual knowledge or reason to know for acquisition, disclosure and use. Under § 550.5, express or implied owner consent to the disclosure is a complete defense for that disclosure in a chapter 550 action for injunction or damages. Record the exact scope of consent. Evaluate contractual duties and training permissions separately.',
+                    'Deadlines. Section 550.8 allows three years from discovery of misappropriation or when reasonable diligence should have revealed it. Continuing misappropriation is one claim. From accrual, written contracts generally have ten years (§ 614.1(5)(a)) and unwritten contracts five years (§ 614.1(4)). Assess exceptions, tolling and federal claims under 18 U.S.C. § 1836(d) separately.',
+                    'Relief. Under § 550.3 the owner may ask the district court to enjoin actual or threatened misappropriation. In exceptional circumstances the court may condition future use on a time-limited royalty. Subject to equitable limits, § 550.4(1) permits actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized disclosure or use. For willful and malicious misappropriation, the court may add exemplary damages up to twice the subsection 1 award (§ 550.4(2)).',
+                    'Procedure. Section 550.6 permits actual and reasonable prevailing-party attorney fees for bad-faith claims, bad faith in seeking or resisting termination of an injunction, or willful and malicious misappropriation. Section 550.7 requires reasonable judicial protection of alleged secrets. Request safeguards before filing and check jurisdiction separately from venue.',
+                    'Electronic execution. Check scope and agreement to transact electronically (§§ 554D.104 and 554D.106). Electronic form alone does not defeat validity (§ 554D.108). Allow immediate printing and storage of the final record (§ 554D.110). Document attribution, accessible retention, automated transactions and receipt (§§ 554D.111, 554D.114, 554D.116 and 554D.117).'
+                ].join('\n')
+            },
             { code: 'KS', name: 'Kansas', statute: 'Kansas Uniform Trade Secrets Act, Kan. Stat. Ann. §§ 60-3320 to 60-3330', eSignStatute: 'Kansas UETA, K.S.A. §§ 16-1601 to 16-1620', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'KY', name: 'Kentucky', statute: 'Kentucky Uniform Trade Secrets Act, Ky. Rev. Stat. §§ 365.880 to 365.900', eSignStatute: 'Kentucky UETA, KRS §§ 369.101 to 369.120', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'LA', name: 'Louisiana', statute: 'Louisiana Uniform Trade Secrets Act, La. Rev. Stat. §§ 51:1431 to 51:1439', eSignStatute: 'Louisiana UETA, La. R.S. §§ 9:2601 to 9:2621', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -488,6 +502,11 @@
                 articles[8][1] += '\nIndiana public records. Where Indiana law applies, a confidentiality label alone creates no exemption. Public agencies must protect qualifying trade secrets subject to statutory and court-ordered discovery exceptions, separate disclosable material and provide required access (Ind. Code §§ 5-14-3-4(a)(4) and 5-14-3-6).';
                 articles[8][1] += '\nIndiana protected reports. Nothing here restricts protected written reports of legal violations or misuse of public resources or authorizes retaliation. Covered state employees may report to a supervisor or the inspector general (§ 4-15-10-4). For employees of private employers under public contract, § 22-5-3-3 addresses reports about performance of that contract. Its employer-first rule allows reporting to specified officials or agencies when the employee believes the employer is responsible. This agreement adds no reporting prerequisite or limit on other protected channels.';
                 articles[17][1] += '\nIndiana electronic delivery. Where Ind. Code § 26-2-8-107 applies, use a system that allows recipients to print and download electronic records. Each recipient must be able to retain the agreement upon receipt.';
+            }
+            if (!st || st.code === 'IA') {
+                articles[2][1] += '\nIowa employment limits. Where Iowa law applies, employee restrictions on disclosure extend only as reasonably necessary to protect the employer’s business, without unreasonably restricting employee rights or prejudicing the public interest. This agreement does not prohibit lawful competition.';
+                articles[8][1] += '\nIowa public records and reporting. Where Iowa law applies, nothing here overrides public access requirements or creates an exemption by designation alone. Preserve legally protected trade secrets subject to Iowa Code § 22.7(3). This agreement does not restrict disclosure of public settlements under § 22.13 or impose confidentiality on covered state personnel settlements under § 22.13A. It requires no prior permission or notice for protected state and local employee disclosures under §§ 70A.28 and 70A.29, permits no reprisal and does not authorize disclosures prohibited by statute.';
+                articles[13][1] += ' Iowa computer information agreements. Where Iowa Code § 554D.125 applies, an Iowa resident or a party with its principal place of business in Iowa against whom the choice is asserted may avoid a clause selecting the law of a state whose Uniform Computer Information Transactions Act or substantially similar law would govern the agreement. Iowa law then governs interpretation.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;
