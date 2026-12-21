@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.9';
+    const version = '2.10';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -320,7 +320,22 @@
                     'Electronic execution. Verify scope and consent under § 668.50(3) and (5). Electronic form alone does not defeat validity under subsection (7). Allow immediate printing and storage of the final record under subsection (8). Document attribution, accessible retention, automated transactions and receipt under subsections (9), (12), (14) and (15).'
                 ].join('\n')
             },
-            { code: 'GA', name: 'Georgia', statute: 'Georgia Trade Secrets Act of 1990, O.C.G.A. §§ 10-1-760 to 10-1-767', eSignStatute: 'Georgia UETA, O.C.G.A. §§ 10-12-1 to 10-12-20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'GA', name: 'Georgia',
+                statute: 'Georgia Trade Secrets Act of 1990, O.C.G.A. §§ 10-1-760 to 10-1-767',
+                eSignStatute: 'Georgia Uniform Electronic Transactions Act, O.C.G.A. §§ 10-12-1 to 10-12-20',
+                limitation: 'State trade secrets only • 5 years from actual or constructive discovery (§ 10-1-766)',
+                venue: 'Ga. Const. Art. VI, Sec. II, Para. VI • check defendant residence, exceptions and corporate venue (§ 14-2-510)',
+                rider: [
+                    'Georgia law, if applicable',
+                    'Scope. Under § 10-1-761, identify nonpublic information with actual or potential economic value because those who could benefit do not generally know it and cannot readily ascertain it by proper means. Document reasonable secrecy efforts. Distinguish improper acquisition from unauthorized disclosure or use. Independent development and reverse engineering of a secret acquired without misappropriation are not improper means under this statute.',
+                    'Overlapping claims. Section 10-1-767 preserves contractual duties and remedies even when based on misappropriation. Check displacement of conflicting noncontractual remedies based on the same allegations (Robins v. Supermarket Equipment Sales).',
+                    'Deadlines. Section 10-1-766 allows five years from discovery of misappropriation or when reasonable diligence should have revealed it. Continuing misappropriation by one person is one claim against that person. Assess each downstream recipient separately. Simple written contracts generally have six years from when due and payable (§ 9-3-24). Check § 9-3-25, exceptions, tolling and federal claims under 18 U.S.C. § 1836(d) separately.',
+                    'Relief. Section 10-1-762 permits injunctions for actual or threatened misappropriation. Section 10-1-763 allows actual loss plus nonduplicative unjust enrichment. Only if neither damages nor unjust enrichment is proved by a preponderance of the evidence may the court measure damages by a reasonable royalty for unauthorized disclosure or use, limited to the period use could have been prohibited. For willful and malicious misappropriation the court may add exemplary damages up to twice the subsection (a) award.',
+                    'Procedure. Section 10-1-764 permits reasonable prevailing-party fees for bad-faith claims, bad faith in seeking or resisting termination of an injunction, or willful and malicious misappropriation. Section 10-1-765 requires reasonable judicial safeguards for alleged secrets. Request protection before filing and check jurisdiction separately from venue.',
+                    'Electronic execution. Check scope and agreement to transact electronically (§§ 10-12-3 and 10-12-5). Electronic form alone does not defeat validity (§ 10-12-7). Allow immediate printing and storage of the final record (§ 10-12-8). Document attribution, accessible retention, automated transactions and receipt (§§ 10-12-9, 10-12-12, 10-12-14 and 10-12-15).'
+                ].join('\n')
+            },
             { code: 'HI', name: 'Hawaii', statute: 'Hawaii Uniform Trade Secrets Act, Haw. Rev. Stat. §§ 482B-1 to 482B-9', eSignStatute: 'Hawaii UETA, Haw. Rev. Stat. §§ 489E-1 to 489E-19', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'ID', name: 'Idaho', statute: 'Idaho Trade Secrets Act, Idaho Code §§ 48-801 to 48-807', eSignStatute: 'Idaho UETA, Idaho Code §§ 28-50-101 to 28-50-120', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'IL', name: 'Illinois', statute: 'Illinois Trade Secrets Act (ITSA), 765 ILCS 1065/1 to 1065/9', eSignStatute: 'Illinois UETA, 815 ILCS 333/1 to 333/20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -390,6 +405,10 @@
             if (!st || st.code === 'FL') {
                 articles[8][1] += '\nFlorida public hazards and reporting. Where Florida law applies, no term may be used to conceal a public hazard, information about it or information useful to the public in preventing resulting injury (§ 69.081). Trade secrets unrelated to public hazards remain protected under chapter 688. This agreement requires no prior permission for protected disclosures, cooperation with investigations, objections or refusals to participate in unlawful conduct. It neither authorizes retaliation nor changes statutory requirements for relief (§§ 448.101–448.103).';
                 articles[14][1] += ' Where Florida law applies, no term shortens the statutory time to bring an action arising from this agreement (§ 95.03).';
+            }
+            if (!st || st.code === 'GA') {
+                articles[8][1] += '\nGeorgia disclosures. Where Georgia law applies, anyone may disclose an act of childhood sexual abuse as defined in O.C.G.A. § 9-3-33.1(a) and (b), or related facts, to any other person without notice or permission under this agreement. No party may use this agreement to prevent or penalize that disclosure (Trey’s Law, § 9-11-63). Nothing here restricts protected public employee reports to supervisors or government agencies, objections or refusals to participate, or permits retaliation. Preserve privileges and confidentiality duties recognized by law under § 45-1-4(d)(4).';
+                articles[10][1] += '\nGeorgia confidentiality limits. Where O.C.G.A. §§ 13-8-51 through 13-8-53 apply, confidentiality duties apply only while the information retains its applicable confidential or trade-secret status. This does not extend any agreed period or restrict lawful competition.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

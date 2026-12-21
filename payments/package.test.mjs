@@ -201,3 +201,22 @@ for (const text of expected) {
         '448.101–448.103','no term shortens the statutory time','95.03'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const ga = mode.states.find(state=>state.code==='GA');
+assert.match(ga.limitation,/State trade secrets only .*5 years.*10-1-766/);
+assert.match(ga.venue,/14-2-510/);
+for (const term of ['10-1-761','10-1-762','10-1-763','10-1-764','10-1-765','10-1-766','10-1-767',
+    'reverse engineering','one claim against that person','each downstream recipient separately',
+    'six years','9-3-24','9-3-25','Only if neither damages nor unjust enrichment',
+    'preponderance','up to twice the subsection (a) award','10-12-8','10-12-14'])
+    assert.ok(ga.rider.includes(term),term);
+const georgia = expected.find(text=>text.startsWith('STATE OF GEORGIA (GA)'));
+assert.ok(georgia);
+for (const text of expected) {
+    const covered = text===expected[1] || text===georgia;
+    assert.equal(text.includes(ga.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Georgia disclosures','9-11-63','9-3-33.1','related facts, to any other person',
+        '45-1-4(d)(4)','Georgia confidentiality limits','13-8-53','does not extend any agreed period'])
+        assert.equal(articles.includes(term),covered,term);
+}

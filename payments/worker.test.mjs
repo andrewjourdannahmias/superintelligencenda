@@ -6,7 +6,7 @@ var db = {prepare(sql){return {values:[],bind(...v){this.values=v;return this;},
 var env = {DB:db,TOKEN_SECRET:'test-token-secret',STRIPE_WEBHOOK_SECRET:'whsec_test_only'};
 var handler=mod.default;
 var base='https://api.superintelligencenda.com';
-var orderResponse=await handler.fetch(new Request(base+'/v1/orders',{method:'POST',headers:{Origin:'https://www.superintelligencenda.com','Content-Type':'application/json','cf-connecting-ip':'192.0.2.1'},body:JSON.stringify({draft:{mode:'omnibus',version:'2.9',us:{name:'Example',org:'',email:'test@example.org',domicile:'Florida',receiver:'',purpose:'',effective:''},international:{},providers:[{parent:'Demo',models:'Model'}]}})}),env);
+var orderResponse=await handler.fetch(new Request(base+'/v1/orders',{method:'POST',headers:{Origin:'https://www.superintelligencenda.com','Content-Type':'application/json','cf-connecting-ip':'192.0.2.1'},body:JSON.stringify({draft:{mode:'omnibus',version:'2.10',us:{name:'Example',org:'',email:'test@example.org',domicile:'Florida',receiver:'',purpose:'',effective:''},international:{},providers:[{parent:'Demo',models:'Model'}]}})}),env);
 assert.equal(orderResponse.status,201);var order=await orderResponse.json();assert.equal(order.hashes.length,52);
 var headers={Authorization:'Bearer '+order.access_token};
 assert.equal((await handler.fetch(new Request(base+'/v1/orders/'+order.order_id+'/bundle',{headers}),env)).status,402);
