@@ -125,3 +125,22 @@ for (const text of expected) {
         '§ 2872','Labor Code § 925'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const co = mode.states.find(state=>state.code==='CO');
+assert.match(co.limitation,/State trade secrets only .*3 years/);
+assert.match(co.venue,/98\(c\)/);
+for (const term of ['7-74-102','7-74-103','7-74-104','7-74-105','7-74-106','7-74-107','7-74-108',
+    'Continuing misappropriation is one claim','13-80-108(6)','13-80-103.5','24-71.3-108',
+    'up to the amount awarded under subsection (1)','24-34-407','8-2-113(3)(b)'])
+    assert.ok(co.rider.includes(term),term);
+assert.doesNotMatch(co.rider,/twice|double damages/i);
+const colorado = expected.find(text=>text.startsWith('STATE OF COLORADO (CO)'));
+assert.ok(colorado);
+for (const text of expected) {
+    const covered = text===expected[1] || text===colorado;
+    assert.equal(text.includes(co.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Colorado worker protections','general training','readily ascertainable by the public',
+        'Colorado workplace disclosures','prospective employees','wage discussions','8-2-113(6)'])
+        assert.equal(articles.includes(term),covered,term);
+}

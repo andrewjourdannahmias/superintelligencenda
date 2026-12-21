@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.5';
+    const version = '2.6';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -257,7 +257,22 @@
                     'Employment. Review Business and Professions Code § 16600, Government Code § 12964.5 and Labor Code §§ 232, 232.5 and 1102.5. Separate review is needed for employment, separation or settlement terms, including Code Civ. Proc. § 1001 where applicable.'
                 ].join('\n')
             },
-            { code: 'CO', name: 'Colorado', statute: 'Colorado Uniform Trade Secrets Act, Colo. Rev. Stat. §§ 7-74-101 to 7-74-110', eSignStatute: 'Colorado UETA, C.R.S. §§ 24-71.3-101 to 24-71.3-121', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'CO', name: 'Colorado',
+                statute: 'Colorado Uniform Trade Secrets Act, C.R.S. §§ 7-74-101 to 7-74-110',
+                eSignStatute: 'Colorado Uniform Electronic Transactions Act, C.R.S. §§ 24-71.3-101 to 24-71.3-121',
+                limitation: 'State trade secrets only • 3 years from actual or constructive discovery (§ 7-74-107)',
+                venue: 'C.R.C.P. 98(c) • check residence, agreed performance and consumer exceptions',
+                rider: [
+                    'Colorado law, if applicable',
+                    'Scope. Under § 7-74-102, identify the secret and valuable business or professional information and the measures the owner took to limit access to selected people for limited purposes. Distinguish improper acquisition from unauthorized disclosure or use. Section 7-74-108 preserves contractual remedies even when based on misappropriation.',
+                    'Deadlines. Section 7-74-107 allows three years from discovery of misappropriation or when reasonable diligence should have revealed it. Continuing misappropriation is one claim. Contract actions generally have three years from actual or reasonably diligent discovery of breach (§§ 13-80-101 and 13-80-108(6)). Check § 13-80-103.5 exceptions, tolling and federal claims under 18 U.S.C. § 1836(d) separately.',
+                    'Relief. Section 7-74-103 permits injunctions for actual or threatened misappropriation. Under § 7-74-104, avoid double counting actual loss and unjust enrichment. A reasonable royalty may be an alternative. For fraud, malice or willful and wanton disregard of the injured party’s rights and feelings, a court or jury may add exemplary damages up to the amount awarded under subsection (1). This Colorado cap is separate from the federal rule in Article XIII.',
+                    'Court procedure. Section 7-74-105 permits reasonable prevailing-party fees for specified bad faith or willful and malicious misappropriation. Section 7-74-106 requires reasonable protection of alleged secrets in court. Sealing is one option. Check venue under C.R.C.P. 98(c) and jurisdiction separately.',
+                    'Electronic execution. Review §§ 24-71.3-103 and 24-71.3-105 for scope and electronic consent. Electronic form alone does not defeat validity (§ 24-71.3-107). Give each party a final copy they can save and print immediately (§ 24-71.3-108). Document attribution, accessible retention and any electronic-agent interactions (§§ 24-71.3-109, 24-71.3-112 and 24-71.3-114).',
+                    'Workplace use. Review §§ 8-2-113(3)(b), 8-5-102 and 24-34-407. This template excludes restrictions on discussion of alleged discriminatory or unfair employment practices. Do not add such a restriction without reviewing all statutory conditions, including a separate compliance addendum signed by all parties.'
+                ].join('\n')
+            },
             { code: 'CT', name: 'Connecticut', statute: 'Connecticut Uniform Trade Secrets Act, Conn. Gen. Stat. §§ 35-50 to 35-58', eSignStatute: 'Connecticut UETA, Conn. Gen. Stat. §§ 1-266 to 1-286', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'DE', name: 'Delaware', statute: 'Delaware Uniform Trade Secrets Act, 6 Del. C. §§ 2001 to 2009', eSignStatute: 'Delaware UETA, 6 Del. C. §§ 12A-101 to 12A-117', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'FL', name: 'Florida', statute: 'Florida Uniform Trade Secrets Act (FUTSA), Fla. Stat. §§ 688.001 to 688.009', eSignStatute: 'Florida UETA, Fla. Stat. § 668.50', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -315,6 +330,11 @@
                 articles[6][1] += ' Where California law applies, this instrument requires no employee invention assignment. Any separate agreement must respect Labor Code § 2870 and provide the written notice required by § 2872 when applicable.';
                 articles[8][1] += '\nCalifornia workplace protections. Where California law applies, you may discuss or disclose workplace harassment, discrimination and any other conduct you have reason to believe is unlawful. This agreement preserves lawful discussion of wages and working conditions and protected internal and external reporting without prior permission or notice. It does not restrict lawful work, competition or use of general skills and experience. Confidentiality obligations remain only to the extent consistent with these protections.';
                 articles[14][1] += ' No forum or choice-of-law term requires a covered employee to litigate or arbitrate outside California or surrender California protections in violation of Labor Code § 925.';
+            }
+            if (!st || st.code === 'CO') {
+                articles[2][1] += '\nColorado worker protections. Where Colorado law applies, worker confidentiality duties extend only to reasonable protections relevant to the employer’s business. Workers may disclose information arising from general training, knowledge, skills or experience gained on or off the job, information readily ascertainable by the public and information they have a protected right to disclose. This agreement does not restrict lawful competition.';
+                articles[8][1] += '\nColorado workplace disclosures. Where Colorado law applies, nothing in this agreement limits employees or prospective employees from discussing or disclosing, orally or in writing, any alleged discriminatory or unfair employment practice or its underlying facts. No permission or advance notice is required. These disclosures do not constitute disparagement or breach. Lawfully protected wage discussions and reports to government agencies remain unrestricted.';
+                articles[14][1] += ' Any dispute about enforceability of a covenant not to compete remains subject to the mandatory forum and governing-law protections of C.R.S. § 8-2-113(6) where applicable.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;
