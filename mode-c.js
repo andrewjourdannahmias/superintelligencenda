@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.7';
+    const version = '2.8';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -289,7 +289,21 @@
                     'Electronic execution. Check scope and agreement to transact electronically (§§ 1-268 and 1-270). Electronic form alone does not defeat validity (§ 1-272). Allow immediate printing and storage of the final record (§ 1-273). Document attribution, retention and automated transactions (§§ 1-274, 1-277 and 1-279). If the sender knows a consumer did not receive a readable record, address the nonwaivable presumption of failed delivery (§ 1-284).'
                 ].join('\n')
             },
-            { code: 'DE', name: 'Delaware', statute: 'Delaware Uniform Trade Secrets Act, 6 Del. C. §§ 2001 to 2009', eSignStatute: 'Delaware UETA, 6 Del. C. §§ 12A-101 to 12A-117', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'DE', name: 'Delaware',
+                statute: 'Delaware Uniform Trade Secrets Act, 6 Del. C. §§ 2001 to 2009',
+                eSignStatute: 'Delaware Uniform Electronic Transactions Act, 6 Del. C. §§ 12A-101 to 12A-117',
+                limitation: 'State trade secrets only • 3 years from actual or constructive discovery (6 Del. C. § 2006)',
+                venue: 'Check court jurisdiction, county and cost consequences (10 Del. C. §§ 341, 342 and 5102)',
+                rider: [
+                    'Delaware law, if applicable',
+                    'Scope. Under 6 Del. C. § 2001, document reasonable secrecy efforts and actual or potential independent economic value from information being neither generally known nor readily ascertainable by proper means to those who could profit from it. Check knowledge and circumstances for improper acquisition or unauthorized disclosure or use. Section 2007 preserves contractual remedies even when based on misappropriation but displaces conflicting civil remedies for misappropriation.',
+                    'Deadlines. Section 2006 allows three years from discovery of misappropriation or when reasonable diligence should have revealed it. Continuing misappropriation is one claim. Assess 18 U.S.C. § 1836(d) separately. Ordinary contract claims generally run three years from breach. Under 10 Del. C. § 8106(c), a qualifying written agreement involving at least $100,000 may specify a period subject to a 20-year ceiling from accrual. No extension is made here. Check tolling, exceptions and the borrowing rule for out-of-state claims (§ 8121).',
+                    'Relief. Under 6 Del. C. § 2002, courts may enjoin actual or threatened misappropriation and in exceptional circumstances condition future use on a time-limited reasonable royalty. Section 2003(a) permits actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized disclosure or use, subject to equitable limits. For wilful and malicious misappropriation, the court may add exemplary damages up to twice the subsection (a) award (§ 2003(b)).',
+                    'Procedure. Section 2004 permits reasonable prevailing-party fees for bad-faith claims, bad faith in seeking or resisting termination of an injunction, or wilful and malicious misappropriation. Section 2005 requires reasonable judicial protection of alleged secrets. Seek safeguards before filing. Check whether another Delaware court provides an adequate remedy before choosing Chancery.',
+                    'Electronic execution. Check statutory exclusions, including entity-law matters, and agreement to transact electronically (6 Del. C. §§ 12A-103 and 12A-105). Electronic form alone does not defeat validity (§ 12A-107). Allow immediate printing and storage of the final record (§ 12A-108). Document attribution, retention, automated transactions and receipt (§§ 12A-109, 12A-112, 12A-114 and 12A-115). Review §§ 1-301 and 2708 for any exclusive forum choice under § 12A-117.'
+                ].join('\n')
+            },
             { code: 'FL', name: 'Florida', statute: 'Florida Uniform Trade Secrets Act (FUTSA), Fla. Stat. §§ 688.001 to 688.009', eSignStatute: 'Florida UETA, Fla. Stat. § 668.50', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'GA', name: 'Georgia', statute: 'Georgia Trade Secrets Act of 1990, O.C.G.A. §§ 10-1-760 to 10-1-767', eSignStatute: 'Georgia UETA, O.C.G.A. §§ 10-12-1 to 10-12-20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'HI', name: 'Hawaii', statute: 'Hawaii Uniform Trade Secrets Act, Haw. Rev. Stat. §§ 482B-1 to 482B-9', eSignStatute: 'Hawaii UETA, Haw. Rev. Stat. §§ 489E-1 to 489E-19', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -353,6 +367,10 @@
             }
             if (!st || st.code === 'CT') {
                 articles[8][1] += '\nConnecticut employee protections. Where Connecticut law applies, employees may ask about coworkers’ wages and disclose or discuss their own wages or wages voluntarily shared by coworkers of the same employer. No employee must share pay information under this agreement. Nothing here requires a waiver or permits retaliation (§ 31-40z). No prior notice or permission is required for protected reports of actual or suspected violations to a public body, directly or through a representative, or for participation requested by a public body in investigations, hearings, inquiries or court actions (§ 31-51m).';
+            }
+            if (!st || st.code === 'DE') {
+                articles[8][1] += '\nDelaware employee protections. Where Delaware law applies, employees may ask about, discuss or disclose their own or another employee’s wages without waiver or retaliation. This agreement requires no wage disclosure (19 Del. C. § 711(j)). Nothing here requires advance permission or notice for protected reports to employers, supervisors or public bodies. Covered workers, including independent contractors under § 1702, retain protections against retaliation for covered reports and imminent reports, participation or requests to participate in proceedings, and refusal to commit or assist violations (19 Del. C. §§ 1702 and 1703).';
+                articles[14][1] += ' Where 6 Del. C. § 12A-117 applies, a judicial forum is exclusive only if the parties expressly say so. An unreasonable and unjust forum choice cannot be enforced in a consumer contract.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

@@ -162,3 +162,22 @@ for (const text of expected) {
         'wages voluntarily shared','31-40z','through a representative','31-51m'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const de = mode.states.find(state=>state.code==='DE');
+assert.match(de.limitation,/State trade secrets only .*3 years.*2006/);
+assert.match(de.venue,/341, 342 and 5102/);
+for (const term of ['2001','2002','2003(b)','2004','2005','2006','2007','preserves contractual remedies',
+    'Continuing misappropriation is one claim','three years from breach','8106(c)','$100,000',
+    '20-year ceiling from accrual','No extension is made here','8121','up to twice the subsection (a) award',
+    '12A-108','12A-117','1-301 and 2708'])
+    assert.ok(de.rider.includes(term),term);
+const delaware = expected.find(text=>text.startsWith('STATE OF DELAWARE (DE)'));
+assert.ok(delaware);
+for (const text of expected) {
+    const covered = text===expected[1] || text===delaware;
+    assert.equal(text.includes(de.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Delaware employee protections','711(j)','1702 and 1703','independent contractors under § 1702','imminent reports',
+        '12A-117','exclusive only if the parties expressly say so','unreasonable and unjust forum choice'])
+        assert.equal(articles.includes(term),covered,term);
+}
