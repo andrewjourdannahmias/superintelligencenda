@@ -144,3 +144,21 @@ for (const text of expected) {
         'Colorado workplace disclosures','prospective employees','wage discussions','8-2-113(6)'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const ct = mode.states.find(state=>state.code==='CT');
+assert.match(ct.limitation,/State trade secrets only .*3 years.*35-56/);
+assert.match(ct.venue,/51-345/);
+for (const term of ['35-51','35-52','35-53(b)','35-54','35-55','35-56','35-57','Dur-A-Flex',
+    'Continuing misappropriation is one claim','six years from accrual','52-576','52-581',
+    'up to twice the subsection (a) award','1-273','1-284','nonwaivable presumption'])
+    assert.ok(ct.rider.includes(term),term);
+const connecticut = expected.find(text=>text.startsWith('STATE OF CONNECTICUT (CT)'));
+assert.ok(connecticut);
+for (const text of expected) {
+    const covered = text===expected[1] || text===connecticut;
+    assert.equal(text.includes(ct.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Connecticut employee protections','ask about coworkers’ wages',
+        'wages voluntarily shared','31-40z','through a representative','31-51m'])
+        assert.equal(articles.includes(term),covered,term);
+}

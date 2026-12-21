@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.6';
+    const version = '2.7';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -273,7 +273,22 @@
                     'Workplace use. Review §§ 8-2-113(3)(b), 8-5-102 and 24-34-407. This template excludes restrictions on discussion of alleged discriminatory or unfair employment practices. Do not add such a restriction without reviewing all statutory conditions, including a separate compliance addendum signed by all parties.'
                 ].join('\n')
             },
-            { code: 'CT', name: 'Connecticut', statute: 'Connecticut Uniform Trade Secrets Act, Conn. Gen. Stat. §§ 35-50 to 35-58', eSignStatute: 'Connecticut UETA, Conn. Gen. Stat. §§ 1-266 to 1-286', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'CT', name: 'Connecticut',
+                statute: 'Connecticut Uniform Trade Secrets Act, Conn. Gen. Stat. §§ 35-50 to 35-58',
+                eSignStatute: 'Connecticut Uniform Electronic Transactions Act, Conn. Gen. Stat. §§ 1-266 to 1-286',
+                limitation: 'State trade secrets only • 3 years from actual or constructive discovery (§ 35-56)',
+                venue: 'Conn. Gen. Stat. § 51-345 • check judicial district, residency, party type and exceptions',
+                rider: [
+                    'Connecticut law, if applicable',
+                    'Scope. Under § 35-51, identify information with actual or potential independent economic value because others who could benefit do not generally know it and cannot readily ascertain it by proper means. Document reasonable secrecy measures and the facts supporting improper acquisition or unauthorized use or disclosure.',
+                    'Overlapping claims. Unless otherwise agreed, § 35-57 supersedes conflicting state civil law on misappropriation. It preserves independent contract and other civil claims and legally required disclosures. Review noncontractual claims even if the information falls short of a trade secret (Dur-A-Flex, Inc. v. Dy).',
+                    'Deadlines. Under § 35-56, count three years from discovery of misappropriation or when reasonable diligence should have revealed it. Continuing misappropriation is one claim. Written contract claims generally have six years from accrual (§ 52-576). Check oral executory contracts (§ 52-581), exceptions, tolling and federal claims under 18 U.S.C. § 1836(d) separately.',
+                    'Relief. Section 35-52 permits injunctions for actual or threatened misappropriation. If barring future use would be unreasonable, a court may condition that use on a time-limited reasonable royalty. Section 35-53(a) allows actual loss plus unjust enrichment without double counting. For wilful and malicious misappropriation, the court may add punitive damages up to twice the subsection (a) award and reasonable prevailing-party fees (§ 35-53(b)).',
+                    'Procedure. Section 35-54 also permits reasonable prevailing-party fees for bad-faith claims or bad faith in seeking or resisting termination of an injunction. Section 35-55 requires reasonable judicial protection of alleged secrets. Request appropriate safeguards before filing. Verify jurisdiction separately from venue.',
+                    'Electronic execution. Check scope and agreement to transact electronically (§§ 1-268 and 1-270). Electronic form alone does not defeat validity (§ 1-272). Allow immediate printing and storage of the final record (§ 1-273). Document attribution, retention and automated transactions (§§ 1-274, 1-277 and 1-279). If the sender knows a consumer did not receive a readable record, address the nonwaivable presumption of failed delivery (§ 1-284).'
+                ].join('\n')
+            },
             { code: 'DE', name: 'Delaware', statute: 'Delaware Uniform Trade Secrets Act, 6 Del. C. §§ 2001 to 2009', eSignStatute: 'Delaware UETA, 6 Del. C. §§ 12A-101 to 12A-117', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'FL', name: 'Florida', statute: 'Florida Uniform Trade Secrets Act (FUTSA), Fla. Stat. §§ 688.001 to 688.009', eSignStatute: 'Florida UETA, Fla. Stat. § 668.50', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'GA', name: 'Georgia', statute: 'Georgia Trade Secrets Act of 1990, O.C.G.A. §§ 10-1-760 to 10-1-767', eSignStatute: 'Georgia UETA, O.C.G.A. §§ 10-12-1 to 10-12-20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -335,6 +350,9 @@
                 articles[2][1] += '\nColorado worker protections. Where Colorado law applies, worker confidentiality duties extend only to reasonable protections relevant to the employer’s business. Workers may disclose information arising from general training, knowledge, skills or experience gained on or off the job, information readily ascertainable by the public and information they have a protected right to disclose. This agreement does not restrict lawful competition.';
                 articles[8][1] += '\nColorado workplace disclosures. Where Colorado law applies, nothing in this agreement limits employees or prospective employees from discussing or disclosing, orally or in writing, any alleged discriminatory or unfair employment practice or its underlying facts. No permission or advance notice is required. These disclosures do not constitute disparagement or breach. Lawfully protected wage discussions and reports to government agencies remain unrestricted.';
                 articles[14][1] += ' Any dispute about enforceability of a covenant not to compete remains subject to the mandatory forum and governing-law protections of C.R.S. § 8-2-113(6) where applicable.';
+            }
+            if (!st || st.code === 'CT') {
+                articles[8][1] += '\nConnecticut employee protections. Where Connecticut law applies, employees may ask about coworkers’ wages and disclose or discuss their own wages or wages voluntarily shared by coworkers of the same employer. No employee must share pay information under this agreement. Nothing here requires a waiver or permits retaliation (§ 31-40z). No prior notice or permission is required for protected reports of actual or suspected violations to a public body, directly or through a representative, or for participation requested by a public body in investigations, hearings, inquiries or court actions (§ 31-51m).';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;
