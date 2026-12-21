@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.8';
+    const version = '2.9';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -304,7 +304,22 @@
                     'Electronic execution. Check statutory exclusions, including entity-law matters, and agreement to transact electronically (6 Del. C. §§ 12A-103 and 12A-105). Electronic form alone does not defeat validity (§ 12A-107). Allow immediate printing and storage of the final record (§ 12A-108). Document attribution, retention, automated transactions and receipt (§§ 12A-109, 12A-112, 12A-114 and 12A-115). Review §§ 1-301 and 2708 for any exclusive forum choice under § 12A-117.'
                 ].join('\n')
             },
-            { code: 'FL', name: 'Florida', statute: 'Florida Uniform Trade Secrets Act (FUTSA), Fla. Stat. §§ 688.001 to 688.009', eSignStatute: 'Florida UETA, Fla. Stat. § 668.50', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'FL', name: 'Florida',
+                statute: 'Florida Uniform Trade Secrets Act (FUTSA), Fla. Stat. §§ 688.001 to 688.009',
+                eSignStatute: 'Florida Uniform Electronic Transaction Act, Fla. Stat. § 668.50',
+                limitation: 'State trade secrets only • 3 years from actual or constructive discovery (§ 688.007)',
+                venue: 'Fla. Stat. §§ 47.011 and 47.051 • check county, nonresident and corporate rules',
+                rider: [
+                    'Florida law, if applicable',
+                    'Scope. Under § 688.002, identify information with actual or potential independent economic value because those who could benefit do not generally know it and cannot readily ascertain it by proper means. Document reasonable secrecy efforts and the knowledge and circumstances of improper acquisition or unauthorized disclosure or use. Section 688.008 preserves contractual remedies even when based on misappropriation and displaces conflicting civil remedies for misappropriation.',
+                    'Deadlines. Section 688.007 allows three years from discovery of misappropriation or when reasonable diligence should have revealed it. Continuing misappropriation is one claim. Claims founded on a written contract generally have five years from accrual when the last element occurs (§§ 95.11(2)(b) and 95.031(1)). Section 95.03 voids terms shortening statutory filing periods for actions arising from the contract. Check exceptions, tolling and federal claims under 18 U.S.C. § 1836(d) separately.',
+                    'Relief. Section 688.003 permits injunctions for actual or threatened misappropriation and, exceptionally, a time-limited royalty for future use. Subject to equitable limits, § 688.004(1) allows actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized disclosure or use. For willful and malicious misappropriation, a court may add exemplary damages up to twice the subsection (1) award (§ 688.004(2)).',
+                    'Procedure. Section 688.005 permits reasonable prevailing-party fees for bad-faith claims, bad faith in seeking or resisting termination of an injunction, or willful and malicious misappropriation. Request reasonable judicial safeguards under § 688.006 subject to § 69.081. Check jurisdiction separately from venue.',
+                    'Workers. Review § 542.335 and any applicable CHOICE Act provisions (§§ 542.43–542.45) before adding employment restraints. For private-sector retaliation claims, check coverage, reporting route, proof and deadlines under §§ 448.101–448.103. Section 448.102(1) has specific written notice, correction opportunity and sworn writing requirements. Under § 448.102(3), the employee must show that the challenged activity, policy or practice would violate the law if carried out. Belief alone is insufficient. Neither completion nor a prior adjudication is required (Gessner v. Southern Co.).',
+                    'Electronic execution. Verify scope and consent under § 668.50(3) and (5). Electronic form alone does not defeat validity under subsection (7). Allow immediate printing and storage of the final record under subsection (8). Document attribution, accessible retention, automated transactions and receipt under subsections (9), (12), (14) and (15).'
+                ].join('\n')
+            },
             { code: 'GA', name: 'Georgia', statute: 'Georgia Trade Secrets Act of 1990, O.C.G.A. §§ 10-1-760 to 10-1-767', eSignStatute: 'Georgia UETA, O.C.G.A. §§ 10-12-1 to 10-12-20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'HI', name: 'Hawaii', statute: 'Hawaii Uniform Trade Secrets Act, Haw. Rev. Stat. §§ 482B-1 to 482B-9', eSignStatute: 'Hawaii UETA, Haw. Rev. Stat. §§ 489E-1 to 489E-19', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'ID', name: 'Idaho', statute: 'Idaho Trade Secrets Act, Idaho Code §§ 48-801 to 48-807', eSignStatute: 'Idaho UETA, Idaho Code §§ 28-50-101 to 28-50-120', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -371,6 +386,10 @@
             if (!st || st.code === 'DE') {
                 articles[8][1] += '\nDelaware employee protections. Where Delaware law applies, employees may ask about, discuss or disclose their own or another employee’s wages without waiver or retaliation. This agreement requires no wage disclosure (19 Del. C. § 711(j)). Nothing here requires advance permission or notice for protected reports to employers, supervisors or public bodies. Covered workers, including independent contractors under § 1702, retain protections against retaliation for covered reports and imminent reports, participation or requests to participate in proceedings, and refusal to commit or assist violations (19 Del. C. §§ 1702 and 1703).';
                 articles[14][1] += ' Where 6 Del. C. § 12A-117 applies, a judicial forum is exclusive only if the parties expressly say so. An unreasonable and unjust forum choice cannot be enforced in a consumer contract.';
+            }
+            if (!st || st.code === 'FL') {
+                articles[8][1] += '\nFlorida public hazards and reporting. Where Florida law applies, no term may be used to conceal a public hazard, information about it or information useful to the public in preventing resulting injury (§ 69.081). Trade secrets unrelated to public hazards remain protected under chapter 688. This agreement requires no prior permission for protected disclosures, cooperation with investigations, objections or refusals to participate in unlawful conduct. It neither authorizes retaliation nor changes statutory requirements for relief (§§ 448.101–448.103).';
+                articles[14][1] += ' Where Florida law applies, no term shortens the statutory time to bring an action arising from this agreement (§ 95.03).';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

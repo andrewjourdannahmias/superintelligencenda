@@ -181,3 +181,23 @@ for (const text of expected) {
         '12A-117','exclusive only if the parties expressly say so','unreasonable and unjust forum choice'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const fl = mode.states.find(state=>state.code==='FL');
+assert.match(fl.limitation,/State trade secrets only .*3 years.*688\.007/);
+assert.match(fl.venue,/47\.011 and 47\.051/);
+for (const term of ['688.002','688.003','688.004(2)','688.005','688.006','688.007','688.008',
+    'Continuing misappropriation is one claim','five years from accrual','95.11(2)(b)','95.031(1)',
+    'up to twice the subsection (1) award','542.335','542.45','448.102(1)','448.102(3)',
+    'would violate the law if carried out','Neither completion nor a prior adjudication','668.50','printing and storage'])
+    assert.ok(fl.rider.includes(term),term);
+assert.doesNotMatch(fl.rider,/actual violation must be established/i);
+const florida = expected.find(text=>text.startsWith('STATE OF FLORIDA (FL)'));
+assert.ok(florida);
+for (const text of expected) {
+    const covered = text===expected[1] || text===florida;
+    assert.equal(text.includes(fl.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Florida public hazards and reporting','69.081','Trade secrets unrelated to public hazards',
+        '448.101–448.103','no term shortens the statutory time','95.03'])
+        assert.equal(articles.includes(term),covered,term);
+}
