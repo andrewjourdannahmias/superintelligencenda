@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.11';
+    const version = '2.12';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -352,7 +352,22 @@
                     'Electronic execution. Check scope and consent to transact electronically (§§ 489E-3 and 489E-5). Electronic form alone does not defeat validity (§ 489E-7). Allow immediate printing and storage of the final record (§ 489E-8). Document attribution, accessible retention, automated transactions and receipt (§§ 489E-9, 489E-12, 489E-14 and 489E-15).'
                 ].join('\n')
             },
-            { code: 'ID', name: 'Idaho', statute: 'Idaho Trade Secrets Act, Idaho Code §§ 48-801 to 48-807', eSignStatute: 'Idaho UETA, Idaho Code §§ 28-50-101 to 28-50-120', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'ID', name: 'Idaho',
+                statute: 'Idaho Trade Secrets Act, Idaho Code §§ 48-801 to 48-807',
+                eSignStatute: 'Idaho Uniform Electronic Transactions Act, Idaho Code §§ 28-50-101 to 28-50-120',
+                limitation: 'State trade secrets only • 3 years from actual or constructive discovery (§ 48-805)',
+                venue: 'Idaho Code § 5-404 • check county where claim arose, defendant residence and Idaho corporation rules',
+                rider: [
+                    'Idaho law, if applicable',
+                    'Scope. Under § 48-801(5), document reasonable secrecy efforts and actual or potential independent economic value from information being neither generally known nor readily ascertainable by proper means to those who could benefit. For the computer program definition in § 48-801(4), check functionality, input capability and a prominent copyright notice or proprietary or confidential marking within or on the media. Marking alone does not establish secrecy.',
+                    'Claims. Distinguish improper acquisition from unauthorized disclosure or use. Section 48-806 preserves contractual remedies even when based on misappropriation and displaces conflicting civil remedies for misappropriation. Review any separate direct competition restriction under §§ 44-2701 to 44-2704.',
+                    'Deadlines. Section 48-805 allows three years from discovery of misappropriation or when reasonable diligence should have revealed it. Continuing misappropriation is one claim. From breach, generally allow five years for written contracts (§ 5-216) and four years for contracts not founded on a writing (§ 5-217). Check exceptions, tolling and federal claims under 18 U.S.C. § 1836(d) separately.',
+                    'Relief. Section 48-802 permits injunctions for actual or threatened misappropriation and, exceptionally, a time-limited royalty for future use. Subject to equitable limits, § 48-803(1) permits actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized disclosure or use. For willful and malicious misappropriation, the court may add exemplary damages up to twice the subsection (1) award (§ 48-803(2)). Check § 6-1604 separately.',
+                    'Procedure. Request reasonable judicial safeguards for alleged secrets under § 48-804 before filing. Assess prevailing-party fees separately under § 12-120(3) for qualifying commercial transactions. Check jurisdiction and special venue rules. Covered public employees generally have 180 days from the alleged violation to sue under § 6-2105.',
+                    'Electronic execution. Check scope and consent to transact electronically (§§ 28-50-103 and 28-50-105). Electronic form alone does not defeat validity (§ 28-50-107). Allow immediate printing and storage of the final record (§ 28-50-108). Document attribution, accessible retention, automated transactions and receipt (§§ 28-50-109, 28-50-112, 28-50-114 and 28-50-115).'
+                ].join('\n')
+            },
             { code: 'IL', name: 'Illinois', statute: 'Illinois Trade Secrets Act (ITSA), 765 ILCS 1065/1 to 1065/9', eSignStatute: 'Illinois UETA, 815 ILCS 333/1 to 333/20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'IN', name: 'Indiana', statute: 'Indiana Uniform Trade Secrets Act, Ind. Code §§ 24-2-3-1 to 24-2-3-8', eSignStatute: 'Indiana UETA, Ind. Code §§ 26-2-8-101 to 26-2-8-302', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'IA', name: 'Iowa', statute: 'Iowa Uniform Trade Secrets Act, Iowa Code §§ 550.1 to 550.8', eSignStatute: 'Iowa UETA, Iowa Code §§ 554D.101 to 554D.125', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -429,6 +444,11 @@
                 articles[2][1] += '\nHawaii employment limits. Where Hawaii law applies, this agreement imposes no noncompete or employee nonsolicitation restriction. Any restriction on competitive use of an employer’s or principal’s trade secrets applies only for a reasonably necessary period without undue hardship to the employee or agent (HRS § 480-4(c)(4) and (d)).';
                 articles[8][1] += '\nHawaii workplace disclosures. Where Hawaii law applies, employees may disclose or discuss sexual harassment or sexual assault in the workplace, at work-related events, between employees or between an employer and an employee without retaliation. Preserve the exceptions in HRS § 378-2.2(c) for specified investigation duties, requests during ongoing human resources investigations and § 624-25.5 proceedings. Employees may disclose their own wages, discuss or ask about other employees’ wages and help others exercise their rights without discrimination or retaliation (§ 378-2.3(b)).';
                 articles[8][1] += '\nThis agreement requires no advance permission for protected oral or written reports or imminent reports to an employer or public body, directly or through a representative, about actual or suspected violations of law or covered government contracts. It permits no retaliation for these activities or requests by a public body to participate in proceedings. Preserve statutory and common-law confidentiality and collective bargaining rights (§§ 378-62 and 378-66).';
+            }
+            if (!st || st.code === 'ID') {
+                articles[8][1] += '\nIdaho public records. Where Idaho law applies, this agreement does not prevent required public access or make records exempt by designation alone. Public agencies must separate exempt material, including qualifying trade secrets, from nonexempt material and provide the access required by Idaho Code §§ 74-107(1) and 74-112.';
+                articles[8][1] += '\nIdaho public employees. Where Idaho Code §§ 6-2103 and 6-2104 apply, nothing here unreasonably restricts documentation of public waste or suspected violations, limits protected good-faith reports or participation in inquiries, or permits retaliation. This includes protected objections or refusals to follow directives reasonably believed unlawful. Preserve collective bargaining rights and confidentiality of communications protected by statute or common law (§ 6-2108).';
+                articles[14][1] += ' Where Idaho Code § 29-110 applies, no term restricts enforcement of contractual rights in Idaho tribunals, shortens the time for enforcement or requires arbitration outside Idaho.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

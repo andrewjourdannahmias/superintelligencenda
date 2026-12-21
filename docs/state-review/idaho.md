@@ -1,0 +1,40 @@
+# Idaho statutory source review
+
+December 21, 2026 • Template 2.12 • Master and Idaho agreements
+
+Articles IX and XV apply conditionally. Exhibit B is informational. Inclusion in the master does not choose Idaho law or create an arbitration agreement. Confirm subsequent amendments, transaction facts, jurisdiction and mandatory law with independent counsel before release.
+
+## Trade secrets, software and public records
+
+- [Idaho Trade Secrets Act, §§ 48-801 through 48-807](https://legislature.idaho.gov/statutesrules/idstat/Title48/T48CH8/). Under [§ 48-801(5)](https://legislature.idaho.gov/statutesrules/idstat/Title48/T48CH8/SECT48-801/), identify each alleged secret, who could benefit, why secrecy gives it economic value, barriers to lawful ascertainment and reasonable protection measures. Document authorized uses, access restrictions and logs. Check knowledge and circumstances for acquisition, disclosure and use separately.
+- For the specific computer program definition in § 48-801(4), check logical operations, the format and ability to input the information directly or indirectly, and a prominent copyright notice or proprietary or confidential marking within or on the media. Preserve the marked version actually supplied. Assess datasets, prompts and other information independently. A marking alone cannot establish trade-secret status.
+- [Section 48-806](https://law.justia.com/codes/idaho/title-48/chapter-8/section-48-806/) preserves contract remedies even for misappropriation, independent civil remedies and criminal remedies. Identify the contractual promise and check displacement of conflicting tort and restitution claims.
+- For public submissions, [§ 74-107(1)](https://legislature.idaho.gov/statutesrules/idstat/Title74/T74CH1/SECT74-107/) exempts qualifying trade secrets, including those in procurement responses. Under [§ 74-112](https://legislature.idaho.gov/statutesrules/idstat/Title74/T74CH1/SECT74-112/), a public agency must separate exempt material and provide access to nonexempt material on request. Identify specific passages and document the basis for exemption. The NDA cannot determine an agency’s disclosure obligations.
+
+## Relief and fees
+
+- [Section 48-802](https://legislature.idaho.gov/statutesrules/idstat/Title48/T48CH8/SECT48-802/) permits injunctions for actual or threatened misappropriation. Apply to terminate when secrecy ends, subject to a reasonable extension to remove residual commercial advantage. Exceptionally, a court may condition future use on a royalty only for the period prohibition was available.
+- [Section 48-803](https://legislature.idaho.gov/statutesrules/idstat/title48/t48ch8/sect48-803/) permits actual loss and only additional unjust enrichment, or an alternative reasonable royalty for unauthorized disclosure or use. Consider whether a material, prejudicial change of position before actual or constructive knowledge makes recovery inequitable. Neither royalty rule grants permission to train a model.
+- For willful and malicious misappropriation the discretionary exemplary addition under § 48-803(2) cannot exceed twice the subsection (1) award. Have counsel assess any applicable pleading, proof and judgment limits under [§ 6-1604](https://legislature.idaho.gov/statutesrules/idstat/Title6/T6CH16/SECT6-1604/) separately.
+- [Section 48-804](https://law.justia.com/codes/idaho/title-48/chapter-8/section-48-804/) requires reasonable judicial protection of alleged secrets. Seek safeguards before filing. Sealing is discretionary. The Idaho trade-secret chapter contains no standalone fee provision. Check whether [§ 12-120(3)](https://legislature.idaho.gov/statutesrules/idstat/Title12/T12CH1/SECT12-120/) requires reasonable prevailing-party fees for a qualifying commercial transaction. Personal and household transactions fall outside that definition.
+
+## Deadlines and forum
+
+| Basis | General rule to check |
+| --- | --- |
+| [§ 48-805](https://legislature.idaho.gov/statutesrules/idstat/Title48/T48CH8/SECT48-805/) | Three years from discovery or when reasonable diligence should have revealed misappropriation. Continuing misappropriation counts as a single claim. |
+| [§ 5-216](https://legislature.idaho.gov/statutesrules/idstat/Title5/T5CH2/SECT5-216/) and [§ 5-217](https://legislature.idaho.gov/statutesrules/idstat/Title5/T5CH2/SECT5-217/) | Generally five years for obligations founded on a written instrument and four otherwise. Identify the breach date under [Gregory v. Stallings (Idaho 2020)](https://law.justia.com/cases/idaho/supreme-court-civil/2020/46818.html). Check the § 5-216 exception for actions in the name or for the benefit of the state, special periods and tolling. |
+| [18 USC § 1836(d)](https://www.law.cornell.edu/uscode/text/18/1836) | Apply the federal three-year discovery period and single continuing claim rule separately. |
+
+- [Section 5-404](https://legislature.idaho.gov/statutesrules/idstat/Title5/T5CH4/SECT5-404/) was replaced [effective July 1, 2026](https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/S1369.pdf). Subject to exceptions, use the county where the claim arose or any defendant resides at commencement. For an Idaho corporation, use its principal place of business or the county where the cause arose. Review the nonresident provision, special venue rules and transfer separately.
+- [Section 29-110(1)](https://legislature.idaho.gov/statutesrules/idstat/Title29/T29CH1/SECT29-110/) protects enforcement in Idaho tribunals and the statutory time to enforce contractual rights. In [Off-Spec Solutions v. Transportation Investors (Idaho 2021)](https://law.justia.com/cases/idaho/supreme-court-civil/2021/47940.html), the court rejected the out-of-state forum requirement while retaining arbitration in Idaho under California law. Check choice of law and any controlling federal law separately before adding dispute terms.
+
+## Employment and protected reporting
+
+- [Section 44-2701](https://legislature.idaho.gov/statutesrules/idstat/Title44/T44CH27/SECT44-2701/) and [§ 44-2704](https://legislature.idaho.gov/statutesrules/idstat/Title44/T44CH27/SECT44-2704/) address direct competition restraints on key employees and independent contractors. Review any such covenant independently. The 18-month presumption does not set the duration of an NDA. This update adds no noncompete.
+- Check [covered public employers and employees](https://legislature.idaho.gov/statutesrules/idstat/Title6/T6CH21/SECT6-2103/). Under [§ 6-2104](https://legislature.idaho.gov/statutesrules/idstat/Title6/T6CH21/SECT6-2104/), preserve good-faith oral or written reports of public waste or suspected violations, including authorized representatives, participation in inquiries and reasonable objections or refusals concerning unlawful directives. Check factual basis and timing and manner that allow a reasonable opportunity to correct. Avoid unreasonable restrictions on documentation. Preserve collective bargaining rights and legally protected communications under [§ 6-2108](https://law.justia.com/codes/idaho/title-6/chapter-21/section-6-2108/).
+- [Section 6-2105](https://legislature.idaho.gov/statutesrules/idstat/Title6/T6CH21/SECT6-2105/) provides 180 days from the alleged violation. Check district court venue where the violation occurred, the complainant resides or the respondent resides or has its principal place of business. Preserve separate federal reporting and immunity protections.
+
+## Electronic records
+
+[Idaho UETA](https://legislature.idaho.gov/statutesrules/idstat/Title28/T28CH50/) addresses scope, consent and recognition in §§ 28-50-103, 105 and 107. Under [§ 28-50-108(c)](https://legislature.idaho.gov/statutesrules/idstat/Title28/T28CH50/SECT28-50-108/), a sender who prevents printing or storage cannot enforce the record against that recipient. Keep the locked preview separate from execution. Verify immediate access to a printable, storable final copy for every party. Document attribution, accurate and accessible retention, automation and receipt under §§ 28-50-109, 112, 114 and 115. Payment alone does not establish assent.

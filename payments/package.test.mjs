@@ -241,3 +241,23 @@ for (const text of expected) {
         'covered government contracts','378-62 and 378-66'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const idahoState = mode.states.find(state=>state.code==='ID');
+assert.match(idahoState.limitation,/State trade secrets only .*3 years.*48-805/);
+assert.match(idahoState.venue,/5-404/);
+for (const term of ['48-801(4)','prominent copyright notice','48-802','48-803(2)','48-804','48-805','48-806',
+    'Continuing misappropriation is one claim','five years for written contracts','four years for contracts',
+    '5-216','5-217','up to twice the subsection (1) award','12-120(3)','180 days','6-2105',
+    '28-50-108','28-50-114','44-2704'])
+    assert.ok(idahoState.rider.includes(term),term);
+const idaho = expected.find(text=>text.startsWith('STATE OF IDAHO (ID)'));
+assert.ok(idaho);
+for (const text of expected) {
+    const covered = text===expected[1] || text===idaho;
+    assert.equal(text.includes(idahoState.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Idaho public records','74-107(1)','74-112','Idaho public employees',
+        '6-2104','6-2108','29-110','enforcement of contractual rights in Idaho tribunals',
+        'shortens the time for enforcement','arbitration outside Idaho'])
+        assert.equal(articles.includes(term),covered,term);
+}
