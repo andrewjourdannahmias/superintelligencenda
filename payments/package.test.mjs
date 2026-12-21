@@ -159,7 +159,7 @@ for (const text of expected) {
     assert.equal(text.includes(ct.rider),covered);
     const articles=text.split('EXHIBIT A —')[0];
     for (const term of ['Connecticut employee protections','ask about coworkers’ wages',
-        'wages voluntarily shared','31-40z','through a representative','31-51m'])
+        'wages voluntarily shared','31-40z','through a representative, or for participation requested by a public body','31-51m'])
         assert.equal(articles.includes(term),covered,term);
 }
 
@@ -177,7 +177,7 @@ for (const text of expected) {
     const covered = text===expected[1] || text===delaware;
     assert.equal(text.includes(de.rider),covered);
     const articles=text.split('EXHIBIT A —')[0];
-    for (const term of ['Delaware employee protections','711(j)','1702 and 1703','independent contractors under § 1702','imminent reports',
+    for (const term of ['Delaware employee protections','711(j)','1702 and 1703','independent contractors under § 1702','imminent reports, participation or requests to participate',
         '12A-117','exclusive only if the parties expressly say so','unreasonable and unjust forum choice'])
         assert.equal(articles.includes(term),covered,term);
 }
@@ -218,5 +218,26 @@ for (const text of expected) {
     const articles=text.split('EXHIBIT A —')[0];
     for (const term of ['Georgia disclosures','9-11-63','9-3-33.1','related facts, to any other person',
         '45-1-4(d)(4)','Georgia confidentiality limits','13-8-53','does not extend any agreed period'])
+        assert.equal(articles.includes(term),covered,term);
+}
+
+const hi = mode.states.find(state=>state.code==='HI');
+assert.match(hi.limitation,/State trade secrets only .*3 years.*482B-7/);
+assert.match(hi.venue,/603-36\(5\)/);
+for (const term of ['482B-2','482B-3','482B-4(b)','482B-5','482B-6','482B-7','482B-8',
+    'Continuing misappropriation is one claim','six years from accrual','657-1',
+    'up to twice the subsection (a) award','378-63','two years from the alleged violation',
+    '489E-8','489E-14'])
+    assert.ok(hi.rider.includes(term),term);
+const hawaii = expected.find(text=>text.startsWith('STATE OF HAWAII (HI)'));
+assert.ok(hawaii);
+for (const text of expected) {
+    const covered = text===expected[1] || text===hawaii;
+    assert.equal(text.includes(hi.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Hawaii employment limits','480-4(c)(4)','without undue hardship',
+        'Hawaii workplace disclosures','378-2.2(c)','624-25.5','378-2.3(b)',
+        'imminent reports to an employer or public body','through a representative, about actual or suspected violations',
+        'covered government contracts','378-62 and 378-66'])
         assert.equal(articles.includes(term),covered,term);
 }

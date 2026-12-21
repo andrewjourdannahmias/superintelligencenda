@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.10';
+    const version = '2.11';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -336,7 +336,22 @@
                     'Electronic execution. Check scope and agreement to transact electronically (§§ 10-12-3 and 10-12-5). Electronic form alone does not defeat validity (§ 10-12-7). Allow immediate printing and storage of the final record (§ 10-12-8). Document attribution, accessible retention, automated transactions and receipt (§§ 10-12-9, 10-12-12, 10-12-14 and 10-12-15).'
                 ].join('\n')
             },
-            { code: 'HI', name: 'Hawaii', statute: 'Hawaii Uniform Trade Secrets Act, Haw. Rev. Stat. §§ 482B-1 to 482B-9', eSignStatute: 'Hawaii UETA, Haw. Rev. Stat. §§ 489E-1 to 489E-19', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'HI', name: 'Hawaii',
+                statute: 'Hawaii Uniform Trade Secrets Act, Haw. Rev. Stat. §§ 482B-1 to 482B-9',
+                eSignStatute: 'Hawaii Uniform Electronic Transactions Act, Haw. Rev. Stat. §§ 489E-1 to 489E-19',
+                limitation: 'State trade secrets only • 3 years from actual or constructive discovery (§ 482B-7)',
+                venue: 'HRS § 603-36(5) • check circuit where claim arose, defendant domicile and multiple-defendant rule',
+                rider: [
+                    'Hawaii law, if applicable',
+                    'Scope. Under § 482B-2, document reasonable secrecy efforts and actual or potential independent economic value from information being neither generally known nor readily ascertainable by proper means to those who could benefit. Check knowledge and circumstances for improper acquisition or unauthorized use or disclosure. Section 482B-8 preserves contractual remedies even when based on misappropriation and displaces conflicting civil remedies for misappropriation.',
+                    'Deadlines. Section 482B-7 allows three years from discovery of misappropriation or when reasonable diligence should have revealed it. Continuing misappropriation is one claim. Ordinary contract claims generally have six years from accrual (§ 657-1). Check exceptions, tolling and federal claims under 18 U.S.C. § 1836(d) separately.',
+                    'Relief. Section 482B-3 permits injunctions for actual or threatened misappropriation and, exceptionally, a time-limited royalty for future use. Subject to equitable limits, § 482B-4(a) allows actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized disclosure or use. For wilful and malicious misappropriation, the court may add exemplary damages up to twice the subsection (a) award (§ 482B-4(b)).',
+                    'Procedure. Section 482B-5 permits reasonable prevailing-party fees for bad-faith claims, bad faith in seeking or resisting termination of an injunction, or wilful and malicious misappropriation. Section 482B-6 requires reasonable judicial protection of alleged secrets. Request safeguards before filing and check jurisdiction separately from venue.',
+                    'Employment. Review the technology business definition in § 480-4(d) before adding any employment restriction. Check § 378-2.2(c) for investigation and proceeding exceptions. Under § 378-63, a whistleblower retaliation action generally has two years from the alleged violation and its own venue rules.',
+                    'Electronic execution. Check scope and consent to transact electronically (§§ 489E-3 and 489E-5). Electronic form alone does not defeat validity (§ 489E-7). Allow immediate printing and storage of the final record (§ 489E-8). Document attribution, accessible retention, automated transactions and receipt (§§ 489E-9, 489E-12, 489E-14 and 489E-15).'
+                ].join('\n')
+            },
             { code: 'ID', name: 'Idaho', statute: 'Idaho Trade Secrets Act, Idaho Code §§ 48-801 to 48-807', eSignStatute: 'Idaho UETA, Idaho Code §§ 28-50-101 to 28-50-120', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'IL', name: 'Illinois', statute: 'Illinois Trade Secrets Act (ITSA), 765 ILCS 1065/1 to 1065/9', eSignStatute: 'Illinois UETA, 815 ILCS 333/1 to 333/20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'IN', name: 'Indiana', statute: 'Indiana Uniform Trade Secrets Act, Ind. Code §§ 24-2-3-1 to 24-2-3-8', eSignStatute: 'Indiana UETA, Ind. Code §§ 26-2-8-101 to 26-2-8-302', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -409,6 +424,11 @@
             if (!st || st.code === 'GA') {
                 articles[8][1] += '\nGeorgia disclosures. Where Georgia law applies, anyone may disclose an act of childhood sexual abuse as defined in O.C.G.A. § 9-3-33.1(a) and (b), or related facts, to any other person without notice or permission under this agreement. No party may use this agreement to prevent or penalize that disclosure (Trey’s Law, § 9-11-63). Nothing here restricts protected public employee reports to supervisors or government agencies, objections or refusals to participate, or permits retaliation. Preserve privileges and confidentiality duties recognized by law under § 45-1-4(d)(4).';
                 articles[10][1] += '\nGeorgia confidentiality limits. Where O.C.G.A. §§ 13-8-51 through 13-8-53 apply, confidentiality duties apply only while the information retains its applicable confidential or trade-secret status. This does not extend any agreed period or restrict lawful competition.';
+            }
+            if (!st || st.code === 'HI') {
+                articles[2][1] += '\nHawaii employment limits. Where Hawaii law applies, this agreement imposes no noncompete or employee nonsolicitation restriction. Any restriction on competitive use of an employer’s or principal’s trade secrets applies only for a reasonably necessary period without undue hardship to the employee or agent (HRS § 480-4(c)(4) and (d)).';
+                articles[8][1] += '\nHawaii workplace disclosures. Where Hawaii law applies, employees may disclose or discuss sexual harassment or sexual assault in the workplace, at work-related events, between employees or between an employer and an employee without retaliation. Preserve the exceptions in HRS § 378-2.2(c) for specified investigation duties, requests during ongoing human resources investigations and § 624-25.5 proceedings. Employees may disclose their own wages, discuss or ask about other employees’ wages and help others exercise their rights without discrimination or retaliation (§ 378-2.3(b)).';
+                articles[8][1] += '\nThis agreement requires no advance permission for protected oral or written reports or imminent reports to an employer or public body, directly or through a representative, about actual or suspected violations of law or covered government contracts. It permits no retaliation for these activities or requests by a public body to participate in proceedings. Preserve statutory and common-law confidentiality and collective bargaining rights (§§ 378-62 and 378-66).';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;
