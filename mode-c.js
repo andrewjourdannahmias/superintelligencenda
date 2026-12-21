@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.3';
+    const version = '2.4';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -224,7 +224,23 @@
                     'Protected reports. Preserve Article IX and review § 23-1501(A)(3)(c)(ii) for qualifying employee reports of Arizona constitutional or statutory violations.'
                 ].join('\n')
             },
-            { code: 'AR', name: 'Arkansas', statute: 'Arkansas Trade Secrets Act, Ark. Code Ann. §§ 4-75-601 to 4-75-607', eSignStatute: 'Arkansas UETA, Ark. Code Ann. §§ 25-32-101 to 25-32-121', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'AR', name: 'Arkansas',
+                statute: 'Arkansas Trade Secrets Act, Ark. Code Ann. §§ 4-75-601 to 4-75-607',
+                eSignStatute: 'Arkansas Uniform Electronic Transactions Act, Ark. Code Ann. §§ 25-32-101 to 25-32-122 (§ 25-32-121 reserved)',
+                limitation: 'State trade secrets only • 3 years from actual or constructive discovery (§ 4-75-603)',
+                venue: 'Ark. Code § 16-60-101 • check county of events, residence or principal office and exceptions',
+                rider: [
+                    'Arkansas law, if applicable',
+                    'Scope. Section 4-75-601 requires independent actual or potential economic value because information is neither generally known nor readily ascertainable by proper means to others who could benefit from it. Document reasonable secrecy measures. Assess improper acquisition separately from unauthorized disclosure or use.',
+                    'Overlapping claims. Section 4-75-602 displaces conflicting state civil remedies for trade-secret misappropriation. Identify the specific confidentiality promise and any independent breach. Review overlapping theories before seeking relief.',
+                    'Deadlines. Section 4-75-603 allows three years from discovery of misappropriation or when reasonable diligence should have revealed it. Continuing misappropriation is one claim. Do not assume each later use restarts the clock. Enforcement of written obligations generally has a five-year period from accrual (§ 16-56-111). Check exceptions, tolling and any federal claim under 18 U.S.C. § 1836(d) separately.',
+                    'Relief. Section 4-75-604 permits injunctions against actual or threatened misappropriation. Section 4-75-605 requires reasonable protection of alleged secrets during litigation. Sealing is one option. Section 4-75-606 permits recovery of actual loss and unjust enrichment without double counting. Under § 4-75-607 a court may award reasonable prevailing-party fees for a bad-faith claim, bad faith in seeking or opposing termination of an injunction, or willful and malicious misappropriation.',
+                    'Venue. Under § 16-60-101, check special venue rules, where substantial events occurred and relevant residence or principal office at the time. Confirm jurisdiction separately.',
+                    'Electronic execution. Review §§ 25-32-103 and 25-32-105 for scope and agreement to transact electronically. Electronic form alone does not defeat validity (§ 25-32-107). Give each party a final copy they can save and print immediately (§ 25-32-108). Verify attribution and authority, preserve accurate accessible records and assess actual electronic-agent interactions (§§ 25-32-109, 25-32-112 and 25-32-114). A registry entry alone does not show acceptance.',
+                    'Protected reporting. Preserve Article IX. For covered public employees, review § 21-1-603 for good-faith reports to an appropriate authority and the applicable notice conditions.'
+                ].join('\n')
+            },
             { code: 'CA', name: 'California', statute: 'California Uniform Trade Secrets Act (CUTSA), Cal. Civ. Code §§ 3426 to 3426.11', eSignStatute: 'California UETA, Cal. Civ. Code §§ 1633.1 to 1633.17', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'CO', name: 'Colorado', statute: 'Colorado Uniform Trade Secrets Act, Colo. Rev. Stat. §§ 7-74-101 to 7-74-110', eSignStatute: 'Colorado UETA, C.R.S. §§ 24-71.3-101 to 24-71.3-121', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'CT', name: 'Connecticut', statute: 'Connecticut Uniform Trade Secrets Act, Conn. Gen. Stat. §§ 35-50 to 35-58', eSignStatute: 'Connecticut UETA, Conn. Gen. Stat. §§ 1-266 to 1-286', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },

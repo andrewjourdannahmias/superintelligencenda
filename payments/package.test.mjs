@@ -92,3 +92,17 @@ for (const [i, text] of expected.entries()) {
         '44-7008','save and print immediately','44-7009','44-7014','23-1501(A)(3)(c)(ii)'])
         assert.ok(az.rider.includes(term),term);
 }
+
+const ar = mode.states.find(state=>state.code==='AR');
+assert.match(ar.limitation,/State trade secrets only .*3 years/);
+assert.match(ar.venue,/16-60-101/);
+assert.match(ar.eSignStatute,/25-32-101 to 25-32-122/);
+assert.doesNotMatch(ar.rider,/twice|exemplary damages|double damages/i);
+for (const term of ['4-75-601','4-75-602','4-75-603','4-75-604','4-75-605','4-75-606','4-75-607',
+    'Continuing misappropriation is one claim','16-56-111','five-year period','without double counting',
+    '25-32-108','save and print immediately','25-32-109','25-32-114','21-1-603'])
+    assert.ok(ar.rider.includes(term),term);
+const arkansasDocs = expected.filter(text=>text.includes(ar.rider));
+assert.equal(arkansasDocs.length,2);
+assert.equal(arkansasDocs[0],expected[1]);
+assert.match(arkansasDocs[1],/^STATE OF ARKANSAS \(AR\)/);
