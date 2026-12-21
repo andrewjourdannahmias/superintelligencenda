@@ -53,3 +53,15 @@ for(const [i,entry] of records.entries()){
 }
 assert.equal(offset,bytes.length);
 console.log('PASS: 52 exact templates plus manifest, all providers, '+bytes.length+' bytes');
+
+const al = mode.states.find(state=>state.code==='AL');
+assert.match(al.limitation,/State trade secrets only .*2 years/);
+assert.match(al.venue,/6-3-2 and 6-3-7/);
+for (const [i, text] of expected.entries()) {
+    const covered = i===1 || text.startsWith('STATE OF ALABAMA (AL)');
+    assert.equal(text.includes(al.rider),covered);
+    if (!covered) continue;
+    for (const term of ['8-27-2','8-27-3','8-27-4(a)(3)','8-27-5','8-27-6','6-2-34(9)',
+        '1836(d)','8-1A-3','8-1-191','reasonable diligence','six years from breach'])
+        assert.ok(text.includes(term),term);
+}

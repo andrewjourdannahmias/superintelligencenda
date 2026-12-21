@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.0';
+    const version = '2.1';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -173,7 +173,23 @@
     }
         // --- 1. COMPLETE 50-STATE TRADE SECRET, UETA E-SIGN & NDA STATUTORY DATABASE (ALABAMA THROUGH WYOMING) ---
         const US_STATES_LEGAL_DB = [
-            { code: 'AL', name: 'Alabama', statute: 'Alabama Trade Secrets Act, Ala. Code §§ 8-27-1 to 8-27-6', eSignStatute: 'Alabama UETA, Ala. Code §§ 8-1A-1 to 8-1A-20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Ala. Code § 8-27-4 addresses remedies. Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'AL', name: 'Alabama',
+                statute: 'Alabama Trade Secrets Act, Ala. Code §§ 8-27-1 to 8-27-6',
+                eSignStatute: 'Alabama UETA, Ala. Code §§ 8-1A-1 to 8-1A-20',
+                limitation: 'State trade secrets only • 2 years from actual or constructive discovery (§ 8-27-5)',
+                venue: 'Check defendant and claim under §§ 6-3-2 and 6-3-7',
+                rider: [
+                    'Alabama law, if applicable',
+                    'Trade secrets. Section 8-27-2 requires business use or intended use, a listed form such as software or a process, secrecy from the public and the relevant trade, no ready derivation from public sources, reasonable secrecy efforts and significant economic value. Marking an input confidential alone does not qualify it.',
+                    'Misappropriation. Section 8-27-3 addresses unprivileged use or disclosure under specified circumstances, including breach of confidence. Section 8-27-6 displaces inconsistent trade-secret common law.',
+                    'Remedies. Under § 8-27-4, a court may grant appropriate equitable relief for actual or threatened misappropriation. Actual loss and attributable gains cannot duplicate recovery. Prevailing-party fees require specified bad faith or willful and malicious misappropriation. Exemplary damages require willful and malicious conduct and are subject to § 8-27-4(a)(3).',
+                    'Deadlines. Section 8-27-5 allows two years from discovery of misappropriation or when reasonable diligence should have revealed it. Analyze an independent simple-contract claim separately, generally six years from breach under § 6-2-34(9). A qualifying federal DTSA claim has its own three-year discovery rule under 18 U.S.C. § 1836(d). Check accrual, exceptions and tolling promptly.',
+                    'Forum. For Alabama state venue, check individual defendants under § 6-3-2 and corporations under § 6-3-7. Confirm jurisdiction and any applicable forum agreement separately.',
+                    'Electronic records. Check § 8-1A-3 exclusions. Both parties must agree to transact electronically. For a covered transaction, electronic form alone does not defeat validity. Document each signer’s act and authority and retain accurate, accessible records (§§ 8-1A-5, 7, 9 and 12).',
+                    'Employment. This confidentiality agreement imposes no noncompete or ban on ordinary job skills. Review any separate restraint under §§ 8-1-190 and 8-1-191. Article IX preserves protected reporting.'
+                ].join('\n')
+            },
             { code: 'AK', name: 'Alaska', statute: 'Alaska Uniform Trade Secrets Act, Alaska Stat. §§ 45.50.910 to 45.50.945', eSignStatute: 'Alaska UETA, Alaska Stat. §§ 09.80.010 to 09.80.195', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'AZ', name: 'Arizona', statute: 'Arizona Uniform Trade Secrets Act, Ariz. Rev. Stat. §§ 44-401 to 44-407', eSignStatute: 'Arizona Electronic Transactions Act, A.R.S. §§ 44-7001 to 44-7052', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'AR', name: 'Arkansas', statute: 'Arkansas Trade Secrets Act, Ark. Code Ann. §§ 4-75-601 to 4-75-607', eSignStatute: 'Arkansas UETA, Ark. Code Ann. §§ 25-32-101 to 25-32-121', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
