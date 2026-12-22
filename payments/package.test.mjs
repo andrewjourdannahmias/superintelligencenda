@@ -668,3 +668,23 @@ for (const text of expected) {
         'sender inhibits storage or printing','66-327'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const nd = mode.states.find(state=>state.code==='ND');
+assert.match(nd.statute,/47-25.1-01 to 47-25.1-08/);
+assert.match(nd.eSignStatute,/9-16-01 to 9-16-19/);
+assert.match(nd.limitation,/3 years.*reasonable diligence.*one claim.*47-25.1-06/);
+assert.match(nd.venue,/28-04-04 and 28-04-05/);
+for (const term of ['47-25.1-07','six years','28-01-16(1)','9-08-05','180 days','300 days'])
+    assert.ok(nd.rider.includes(term),term);
+const northDakota = expected.find(text=>text.startsWith('STATE OF NORTH DAKOTA (ND)'));
+assert.ok(northDakota);
+for (const text of expected) {
+    const covered = text===expected[1] || text===northDakota;
+    assert.equal(text.includes(nd.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['North Dakota trade secrets','North Dakota mobility','9-08-06',
+        'North Dakota protected activity','34-01-20','44-04-18.4','North Dakota remedies',
+        'actual loss plus nonduplicative unjust enrichment','twice the § 47-25.1-03(1) award',
+        '9-08-04','North Dakota electronic records','9-16-08'])
+        assert.equal(articles.includes(term),covered,term);
+}

@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.33';
+    const version = '2.34';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -686,7 +686,19 @@
                     'Retaliation. Under §§ 95-242 and 95-243, employees generally have 180 days from the alleged violation to file a written complaint with the Commissioner of Labor and 90 days from issuance of a right-to-sue letter to sue. Check filing requirements and special venue.'
                 ].join('\n')
             },
-            { code: 'ND', name: 'North Dakota', statute: 'North Dakota Uniform Trade Secrets Act, N.D. Cent. Code §§ 47-25.1-01 to 47-25.1-08', eSignStatute: 'North Dakota UETA, N.D.C.C. §§ 9-16-01 to 9-16-19', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'ND', name: 'North Dakota',
+                statute: 'North Dakota Uniform Trade Secrets Act, N.D. Cent. Code §§ 47-25.1-01 to 47-25.1-08',
+                eSignStatute: 'North Dakota Electronic Transactions, N.D.C.C. §§ 9-16-01 to 9-16-19',
+                limitation: 'File within 3 years after actual discovery or when reasonable diligence would have revealed the misappropriation. Continuing misappropriation is one claim (§ 47-25.1-06).',
+                venue: 'Check special rules, including where a domestic corporation or LLC transacts business. Otherwise use a defendant’s county of residence at filing. If none resides in the state, check plaintiff residence or where the claim arose (§§ 28-04-04 and 28-04-05).',
+                rider: [
+                    'North Dakota law, if applicable',
+                    'Claims. Section 47-25.1-07 displaces conflicting state civil remedies for trade secret misappropriation but preserves contract remedies, independent civil claims and criminal remedies. Ordinary contract claims generally have six years from accrual, subject to §§ 28-01-15 and 41-02-104 (§ 28-01-16(1)).',
+                    'Enforcement. Section 9-08-05 generally voids contractual restrictions on ordinary judicial enforcement or the time to enforce rights. Check statutory authorization and controlling federal law before relying on a forum or arbitration clause.',
+                    'Retaliation. Under § 34-01-20(3) and (4), calendar 180 days for an employee civil action from the latest applicable event: violation, completion of department proceedings or completion of a qualifying grievance procedure. Exhaust required remedies and check whether statutory appeal forecloses this action. A complaint for optional department assistance is due within 300 days of the alleged wrongdoing. Do not wait for that deadline to assess suit.'
+                ].join('\n')
+            },
             { code: 'OH', name: 'Ohio', statute: 'Ohio Uniform Trade Secrets Act, Ohio Rev. Code §§ 1333.61 to 1333.69', eSignStatute: 'Ohio UETA, O.R.C. §§ 1306.01 to 1306.23', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'OK', name: 'Oklahoma', statute: 'Oklahoma Uniform Trade Secrets Act, 78 Okla. Stat. §§ 85 to 94', eSignStatute: 'Oklahoma UETA, 12A O.S. §§ 15-101 to 15-121', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'OR', name: 'Oregon', statute: 'Oregon Uniform Trade Secrets Act, Or. Rev. Stat. §§ 646.461 to 646.475', eSignStatute: 'Oregon UETA, ORS §§ 84.001 to 84.061', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -896,6 +908,14 @@
                 articles[8][1] += '\nNorth Carolina public records. Identify private trade secrets as confidential or trade secrets at initial submission to a public agency. Confirm private ownership, trade secret status and a qualifying reason for submission under § 132-1.2(1). A label alone is insufficient.';
                 articles[12][1] += '\nNorth Carolina remedies. The owner may sue under § 66-153. Section 66-154 allows preliminary relief for actual or threatened misuse and generally requires an injunction after a finding of misappropriation, subject to statutory exceptions. Check royalty alternatives and good-faith recipient limits. Actual damages use the greater of economic loss or unjust enrichment caused by misappropriation. Willful and malicious conduct may support punitive damages subject to Chapter 1D. The court may award reasonable fees to the prevailing party for such misappropriation or a bad-faith claim. Seek reasonable secrecy safeguards under § 66-156.';
                 articles[15][1] += '\nNorth Carolina electronic records. Confirm agreement to transact electronically, signing intent, attribution and any required consumer consent and disclosures. Provide each recipient an accurate, reproducible record they can save and print at receipt. If the sender inhibits storage or printing, the electronic record is unenforceable against that recipient (§§ 66-315, 66-317 to 66-319, 66-322 and 66-327).';
+            }
+            if (!st || st.code === 'ND') {
+                articles[2][1] += '\nNorth Dakota trade secrets. Under § 47-25.1-01, information must have actual or potential independent economic value because others who could benefit neither generally know it nor can readily ascertain it by proper means. Reasonable secrecy efforts are required. Assess improper acquisition, unauthorized use or disclosure, duties and what the recipient knew or had reason to know.';
+                articles[2][1] += '\nNorth Dakota mobility. These terms do not bar a lawful profession, trade or business. Section 9-08-06 generally voids restraints to that extent. No goodwill sale or ownership exception is presumed.';
+                articles[8][1] += '\nNorth Dakota protected activity. Preserve good-faith reports of actual or suspected legal violations by employees or their representatives to the employer, government or law enforcement. Section 34-01-20 protects employees against retaliation for such reports, requests by public officials or bodies to participate in inquiries, investigations or hearings, and refusal of an order believed unlawful on objective facts when the employee informs the employer of that reason.';
+                articles[8][1] += '\nNorth Dakota public records. Under § 44-04-18.4, check the statutory category, privileged nature and absence of prior public disclosure. Review permit, licensing and law enforcement exceptions before relying on confidentiality.';
+                articles[12][1] += '\nNorth Dakota remedies. Under §§ 47-25.1-02 to 47-25.1-05, a court may enjoin actual or threatened misappropriation and must reasonably safeguard alleged secrets in litigation. Subject to equitable limits, damages may include actual loss plus nonduplicative unjust enrichment, or an alternative reasonable royalty for unauthorized disclosure or use. For willful and malicious misappropriation, the court may award exemplary damages up to twice the § 47-25.1-03(1) award. Reasonable prevailing-party fees are discretionary for such misconduct, a bad-faith claim or bad faith in seeking or resisting injunction termination. Sections 9-08-03 and 9-08-04 void contractual penalties and generally bar preset damages unless actual damages would be impracticable or extremely difficult to determine.';
+                articles[15][1] += '\nNorth Dakota electronic records. Confirm coverage, agreement to transact electronically, intent and attribution. Give each recipient an accurate record they can save and print upon receipt and access later. A sender who inhibits saving or printing cannot enforce that electronic record against the recipient (§§ 9-16-02, 9-16-04, 9-16-06 to 9-16-08 and 9-16-11).';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';
