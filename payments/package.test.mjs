@@ -497,3 +497,23 @@ for (const text of expected) {
         'Mississippi electronic delivery','75-12-15'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const mo = mode.states.find(state=>state.code==='MO');
+assert.match(mo.limitation,/State trade secrets only .*5 years.*reasonable diligence.*417\.461/);
+assert.match(mo.venue,/first injury.*508\.010/);
+for (const term of ['417.453','417.455','417.457','417.459','417.461','417.463',
+    'Continuing misappropriation is one claim','five years','516.120','ten-year rule','516.110(1)',
+    '516.100','432.235.3'])
+    assert.ok(mo.rider.includes(term),term);
+const missouri = expected.find(text=>text.startsWith('STATE OF MISSOURI (MO)'));
+assert.ok(missouri);
+for (const text of expected) {
+    const covered = text===expected[1] || text===missouri;
+    assert.equal(text.includes(mo.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Missouri protected employees','285.575','Missouri public employees','105.055',
+        'Missouri public records','610.021(15)','610.024','Missouri punitive damages','417.457.2',
+        'reckless indifference to others’ rights','510.261','Missouri filing periods','431.030',
+        'Missouri electronic delivery','432.220 and 432.235'])
+        assert.equal(articles.includes(term),covered,term);
+}

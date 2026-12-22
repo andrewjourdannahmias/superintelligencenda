@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.24';
+    const version = '2.25';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -552,7 +552,20 @@
                     'Execution. Verify consent, recognition, attribution, retention and receipt under §§ 75-12-9, 75-12-13, 75-12-15, 75-12-17, 75-12-23 and 75-12-29. A sender blocking storage or printing cannot enforce the electronic record against that recipient (§ 75-12-15(c)).'
                 ].join('\n')
             },
-            { code: 'MO', name: 'Missouri', statute: 'Missouri Uniform Trade Secrets Act, Mo. Rev. Stat. §§ 417.450 to 417.467', eSignStatute: 'Missouri UETA, Mo. Rev. Stat. §§ 432.200 to 432.295', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'MO', name: 'Missouri',
+                statute: 'Missouri Uniform Trade Secrets Act, RSMo §§ 417.450 to 417.467',
+                eSignStatute: 'Missouri Uniform Electronic Transactions Act, RSMo §§ 432.200 to 432.295',
+                limitation: 'State trade secrets only • 5 years from discovery or when reasonable diligence should have revealed the misappropriation (RSMo § 417.461)',
+                venue: 'Check defendant residence and party configuration for non-tort suits. If any count alleges a tort, check first injury and special rules (RSMo § 508.010).',
+                rider: [
+                    'Missouri law, if applicable',
+                    'Scope. Under § 417.453, information requires reasonable secrecy efforts and independent actual or potential economic value because others who could benefit do not generally know and cannot readily ascertain it by proper means. Assess acquisition, disclosure or use, knowledge, consent and duties separately.',
+                    'Relief. Section 417.455 permits injunctions for actual or threatened misappropriation, affirmative protection and, exceptionally, a future-use royalty limited to the permissible prohibition period. Section 417.457 permits actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized disclosure or use, subject to the inequitable change-of-position exception. Section 417.459 requires reasonable judicial protection of alleged secrets.',
+                    'Deadlines. Continuing misappropriation is one claim (§ 417.461). Section 417.463 preserves contractual remedies even when based on misappropriation. Ordinary contract claims generally have five years (§ 516.120). The ten-year rule in § 516.110(1) concerns enforcement of a written promise to pay money or property. Under § 516.100 check when damage was sustained and capable of ascertainment. Verify exceptions separately.',
+                    'Execution. Check consent, recognition, attribution, retention and receipt under §§ 432.220, 432.230, 432.235, 432.240, 432.255 and 432.270. Sender interference with printing or storage makes the electronic record unenforceable against that recipient (§ 432.235.3).'
+                ].join('\n')
+            },
             { code: 'MT', name: 'Montana', statute: 'Montana Uniform Trade Secrets Act, Mont. Code Ann. §§ 30-14-401 to 30-14-409', eSignStatute: 'Montana UETA, MCA §§ 30-18-101 to 30-18-118', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NE', name: 'Nebraska', statute: 'Nebraska Trade Secrets Act, Neb. Rev. Stat. §§ 87-501 to 87-507', eSignStatute: 'Nebraska UETA, Neb. Rev. Stat. §§ 86-612 to 86-643', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NV', name: 'Nevada', statute: 'Nevada Uniform Trade Secrets Act, Nev. Rev. Stat. §§ 600A.010 to 600A.100', eSignStatute: 'Nevada UETA, NRS §§ 719.010 to 719.360', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -703,6 +716,14 @@
                 articles[12][1] += '\nMississippi exemplary damages. For willful and malicious misappropriation, § 75-26-7(2) permits a discretionary award without specifying a multiplier. The federal multiplier does not set the state award. All applicable limits and procedures remain in force.';
                 articles[14][1] += '\nMississippi filing periods. Where § 15-1-5 applies, no term alters any limitation period prescribed by Mississippi Code Title 15, Chapter 1.';
                 articles[15][1] += '\nMississippi electronic delivery. Where §§ 75-12-9 and 75-12-15 apply, obtain each party’s agreement to transact electronically and provide a final record each recipient can print and save when received. Preserve mandatory delivery and format requirements and each party’s choice for other transactions.';
+            }
+            if (!st || st.code === 'MO') {
+                articles[8][1] += '\nMissouri protected employees. Where RSMo § 285.575 applies, no covered employer may discharge an employee because of protected status arising from reporting employer illegality to proper authorities, reporting qualifying serious misconduct to the employer or refusing an unlawful directive. Preserve statutory recipient, role and coverage limits. This agreement adds no reporting precondition.';
+                articles[8][1] += '\nMissouri public employees. Where § 105.055 applies, preserve protected discussions of public operations, disclosures and testimony without interference or unlawful discipline. No advance notice to a supervisor or appointing authority is required for disclosures protected by subsection 3. Preserve subsection 4 limits, including those for known falsehoods, closed or legally confidential information and the employee’s own misconduct.';
+                articles[8][1] += '\nMissouri public records. Section 610.021(15) permits a public governmental body to close qualifying records concerning scientific or technological innovations in which the owner has a proprietary interest. This agreement alone does not close a record. Separate exempt material and provide access to nonexempt portions as required by § 610.024.';
+                articles[12][1] += '\nMissouri punitive damages. Under § 417.457.2, a court may award punitive damages for outrageous misappropriation motivated by evil intent or showing reckless indifference to others’ rights. No federal multiplier or federal fee provision applies automatically to this state claim. Preserve applicable proof and pleading requirements, including § 510.261 where applicable.';
+                articles[14][1] += '\nMissouri filing periods. Where § 431.030 applies, no term directly or indirectly shortens the time to bring suit.';
+                articles[15][1] += '\nMissouri electronic delivery. Where §§ 432.220 and 432.235 apply, obtain each party’s agreement to transact electronically and provide each recipient a final record it can save and print at receipt. Preserve mandatory delivery and format rules and the right to decline electronic handling of other transactions.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;
