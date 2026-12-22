@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.35';
+    const version = '2.36';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -713,7 +713,19 @@
                     'Retaliation. Section 4113.52(D) generally allows 180 days from discipline or retaliation to sue in common pleas court. Check the exclusion for appointing-authority action following a § 124.341(A) report.'
                 ].join('\n')
             },
-            { code: 'OK', name: 'Oklahoma', statute: 'Oklahoma Uniform Trade Secrets Act, 78 Okla. Stat. §§ 85 to 94', eSignStatute: 'Oklahoma UETA, 12A O.S. §§ 15-101 to 15-121', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'OK', name: 'Oklahoma',
+                statute: 'Oklahoma Uniform Trade Secrets Act, 78 Okla. Stat. §§ 85 to 94',
+                eSignStatute: 'Oklahoma Uniform Electronic Transactions Act, 12A O.S. §§ 15-101 to 15-120. See § 15-121 separately for certification authorities.',
+                limitation: 'File within 3 years after discovery or when reasonable diligence would have revealed the misappropriation. Continuing misappropriation is one claim (78 O.S. § 91).',
+                venue: 'Check domestic corporations and LLCs under 12 O.S. § 134, nonresidents and foreign corporations under § 137, then the residual residence and summons rules in § 139.',
+                rider: [
+                    'Oklahoma law, if applicable',
+                    'Claims. Under 78 O.S. § 92, conflicting state civil remedies for trade secret misappropriation are displaced. Contract remedies, other civil remedies independent of misappropriation and criminal remedies remain available where otherwise supported.',
+                    'Timing. Ordinary written contract claims generally have five years from accrual and unwritten contract claims three years (12 O.S. § 95(A)(1) and (2)). Check special statutes. Review limitations on ordinary judicial enforcement and shortened deadlines under 15 O.S. § 216 before relying on a dispute clause.',
+                    'Mobility. Check the narrow goodwill sale and partnership dissolution exceptions under 15 O.S. §§ 218 and 219. Section 219B separately addresses recruitment of employees and independent contractors. This agreement creates no recruitment restriction.'
+                ].join('\n')
+            },
             { code: 'OR', name: 'Oregon', statute: 'Oregon Uniform Trade Secrets Act, Or. Rev. Stat. §§ 646.461 to 646.475', eSignStatute: 'Oregon UETA, ORS §§ 84.001 to 84.061', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'PA', name: 'Pennsylvania', statute: 'Pennsylvania Uniform Trade Secrets Act (PUTSA), 12 Pa. C.S. §§ 5301 to 5308', eSignStatute: 'Pennsylvania Electronic Transactions Act, 73 P.S. §§ 2260.101 to 2260.5101', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'RI', name: 'Rhode Island', statute: 'Rhode Island Uniform Trade Secrets Act, R.I. Gen. Laws §§ 6-41-1 to 6-41-11', eSignStatute: 'Rhode Island UETA, R.I.G.L. §§ 42-127.1-1 to 42-127.1-20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -936,6 +948,13 @@
                 articles[8][1] += '\nOhio public records. Identify specific material claimed as a trade secret and substantiate its economic value and secrecy safeguards. An NDA label alone cannot establish an exception under §§ 149.43 and 1333.61(D). Release nonexempt portions as required by law.';
                 articles[12][1] += '\nOhio remedies. Under §§ 1333.62 to 1333.65, courts may enjoin actual or threatened misappropriation and must reasonably protect alleged secrets in litigation. Subject to equitable limits, recoverable damages may include actual loss and unjust enrichment not already counted, or an alternative equitable royalty for unauthorized disclosure or use. For willful and malicious misappropriation the court may award additional punitive or exemplary damages up to three times the § 1333.63(A) award. Reasonable prevailing-party fees are discretionary for that misconduct, a bad-faith claim or bad faith in seeking or opposing injunction termination.';
                 articles[15][1] += '\nOhio electronic records. Confirm scope, agreement to transact electronically, signing intent and attribution. Consent to one transaction does not waive the right to decline electronic means for others. Provide an accurate, complete record each recipient can save and print at receipt and access later. A sender who prevents the recipient from saving or printing the record cannot enforce it against that recipient (§§ 1306.04, 1306.06 to 1306.08 and 1306.11).';
+            }
+            if (!st || st.code === 'OK') {
+                articles[2][1] += '\nOklahoma trade secrets. Under 78 O.S. § 86, information must derive actual or potential independent economic value from being neither generally known nor readily ascertainable by proper means to others who could benefit. Reasonable efforts to maintain secrecy are required. Assess improper acquisition, unauthorized disclosure or use, duties and knowledge or reason to know.';
+                articles[2][1] += '\nOklahoma mobility. Confidentiality does not bar lawful competition. Under 15 O.S. §§ 217 and 219A, a former employee subject to a noncompete may pursue the same or similar business so long as the employee does not directly solicit sales of goods or services from the former employer’s established customers. This agreement adds no customer solicitation restriction.';
+                articles[8][1] += '\nOklahoma public records. Before submitting information to a public body, identify a statutory basis for withholding it. Under 51 O.S. § 24A.10(B) and (C), check the specific recipient, record category, purpose and any competitive harm or timing requirements. An NDA alone cannot guarantee confidentiality or prevent legally required disclosure.';
+                articles[12][1] += '\nOklahoma remedies. Under 78 O.S. §§ 87 to 90, courts may enjoin actual or threatened misappropriation and must reasonably safeguard alleged secrets in litigation. Subject to equitable limits, damages may include actual loss and unjust enrichment not already counted, or an alternative reasonable royalty for unauthorized disclosure or use. For willful and malicious misappropriation, the court may award additional exemplary damages up to twice the § 88(A) award. Reasonable prevailing-party fees are discretionary for that misconduct, a bad-faith claim or bad faith in seeking or resisting termination of an injunction.';
+                articles[15][1] += '\nOklahoma electronic records. Confirm coverage, agreement to transact electronically, intent to sign and attribution. Provide each recipient an accurate record they can save and print upon receipt and retrieve later. A sender who inhibits either saving or printing cannot enforce the electronic record against that recipient (12A O.S. §§ 15-105, 15-107 to 15-109 and 15-112).';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';
