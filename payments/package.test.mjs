@@ -380,3 +380,21 @@ for (const text of expected) {
         'art. 3471','Louisiana electronic delivery','9:2608'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const me = mode.states.find(state=>state.code==='ME');
+assert.match(me.limitation,/State trade secrets only .*4 years.*reasonable diligence.*1547/);
+assert.match(me.venue,/county.*14 M\.R\.S\. § 501/);
+for (const term of ['1542','1543','1544','1545','1546','1547','1548','twice the subsection 1 award',
+    'Continuing misappropriation is one claim','six years from accrual','14 M.R.S. § 752','9408(3)'])
+    assert.ok(me.rider.includes(term),term);
+const maine = expected.find(text=>text.startsWith('STATE OF MAINE (ME)'));
+assert.ok(maine);
+for (const text of expected) {
+    const covered = text===expected[1] || text===maine;
+    assert.equal(text.includes(me.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Maine employment mobility','599-A and 599-B','599-C','employees, interns and applicants',
+        'unlawful employment discrimination in the workplace or at work-related events','Maine protected activity','26 M.R.S. § 628','§ 833(2)','specific reason to believe internal reporting',
+        'Maine electronic delivery','9405 and 9408'])
+        assert.equal(articles.includes(term),covered,term);
+}

@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.18';
+    const version = '2.19';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -460,7 +460,22 @@
                     'Execution. Confirm scope, consent, recognition, attribution and retention under La. R.S. 9:2603, 9:2605, 9:2607–2609 and 9:2612. Sender interference with storage or printing makes the record unenforceable against the recipient under 9:2608(C).'
                 ].join('\n')
             },
-            { code: 'ME', name: 'Maine', statute: 'Maine Uniform Trade Secrets Act, 10 M.R.S. §§ 1541 to 1548', eSignStatute: 'Maine UETA, 10 M.R.S. §§ 9401 to 9420', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'ME', name: 'Maine',
+                statute: 'Maine Uniform Trade Secrets Act, 10 M.R.S. §§ 1541 to 1548',
+                eSignStatute: 'Maine Uniform Electronic Transactions Act, 10 M.R.S. §§ 9401 to 9420',
+                limitation: 'State trade secrets only • 4 years from discovery or when reasonable diligence should have revealed the misappropriation (10 M.R.S. § 1547)',
+                venue: 'Check county of residence or where the cause of action arose, subject to party-specific rules and exceptions (14 M.R.S. § 501).',
+                rider: [
+                    'Maine law, if applicable',
+                    'Scope. Under 10 M.R.S. § 1542, a trade secret requires reasonable secrecy efforts and actual or potential independent economic value because those who could benefit do not generally know and cannot readily ascertain it by proper means. Evaluate acquisition, disclosure or use, consent, duties and knowledge separately.',
+                    'Relief. Section 1543 permits orders against actual or threatened misappropriation and affirmative protection. In exceptional circumstances a court may condition future use on a reasonable royalty for no longer than use could have been prohibited.',
+                    'Damages. Section 1544 allows actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized use or disclosure, subject to the inequitable change-of-position exception. For willful and malicious misappropriation, the court may add exemplary damages up to twice the subsection 1 award.',
+                    'Fees and secrecy. Section 1545 permits reasonable prevailing-party attorney fees for a bad-faith claim, bad faith in seeking or opposing termination of an injunction, or willful and malicious misappropriation. Section 1546 requires reasonable judicial safeguards for alleged secrets.',
+                    'Deadlines. Continuing misappropriation is one claim (§ 1547). Section 1548 preserves contractual remedies even when based on misappropriation, express legal disclosure duties and the Maine Tort Claims Act. Ordinary contract actions generally have six years from accrual under 14 M.R.S. § 752. Check special periods separately.',
+                    'Execution. Verify consent, attribution, retention and receipt (10 M.R.S. §§ 9405, 9407–9409, 9412 and 9415). Sender interference with storage or printing makes the electronic record unenforceable against the recipient under § 9408(3).'
+                ].join('\n')
+            },
             { code: 'MD', name: 'Maryland', statute: 'Maryland Uniform Trade Secrets Act, Md. Code, Com. Law §§ 11-1201 to 11-1209', eSignStatute: 'Maryland UETA, Md. Code, Com. Law §§ 21-101 to 21-120', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MA', name: 'Massachusetts', statute: 'Massachusetts Uniform Trade Secrets Act (MUTSA), Mass. Gen. Laws ch. 93, §§ 42 to 42G', eSignStatute: 'Massachusetts UETA, M.G.L. c. 110G, §§ 1 to 18', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MI', name: 'Michigan', statute: 'Michigan Uniform Trade Secrets Act, Mich. Comp. Laws §§ 445.1901 to 445.1910', eSignStatute: 'Michigan UETA, MCL §§ 450.831 to 450.849', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -571,6 +586,12 @@
                 articles[13][1] += '\nLouisiana employment choices. Where La. R.S. 23:921(A)(2) applies, neither the law proposed here nor the forum in Article XV binds the employee unless the employee expressly, knowingly and voluntarily agrees to and ratifies the respective choice after the incident at issue. Signing in advance is insufficient.';
                 articles[14][1] += '\nLouisiana forum and prescription. The proposed forum is subject to Article XIV. Where Louisiana law applies, this agreement does not exclude or extend prescription or make its requirements more onerous (La. Civ. Code art. 3471).';
                 articles[15][1] += '\nLouisiana electronic delivery. Where La. R.S. 9:2605 and 9:2608 apply, obtain each party’s agreement to transact electronically and provide a final copy each recipient can store and print upon receipt. Observe mandatory delivery and format rules.';
+            }
+            if (!st || st.code === 'ME') {
+                articles[2][1] += '\nMaine employment mobility. Where 26 M.R.S. §§ 599-A and 599-B apply, this agreement creates no noncompete and does not restrict one employer from soliciting or hiring another employer’s current or former employees. Confidentiality obligations protect information without barring lawful work.';
+                articles[8][1] += '\nMaine discrimination disclosures. Where 26 M.R.S. § 599-C applies, employees, interns and applicants may report or discuss unlawful employment discrimination in the workplace or at work-related events. No advance notice or permission is required by this agreement. Preserve law enforcement reports, reporting and evidence to enforcement agencies, and court testimony and evidence. This agreement does not settle a claim or restrict disclosure of discrimination claim facts. Lawful protections for proprietary information, trade secrets and information confidential by law continue subject to these rights.';
+                articles[8][1] += '\nMaine protected activity. Preserve wage inquiries and disclosures protected by 26 M.R.S. § 628. No retaliation is permitted for protected reports, participation or refusals under 26 M.R.S. § 833. For public-body reports covered by § 833(2), first notify a supervisor and allow a reasonable opportunity to correct the problem unless there is specific reason to believe internal reporting will not lead to prompt correction. This agreement adds no notice condition and does not delay mandatory abuse, neglect or exploitation reports or limit independent reporting rights.';
+                articles[15][1] += '\nMaine electronic delivery. Where 10 M.R.S. §§ 9405 and 9408 apply, obtain each party’s agreement to transact electronically and ensure each recipient can save and print the final record at the time of receipt. Observe mandatory presentation, delivery and formatting rules.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;
