@@ -609,3 +609,21 @@ for (const text of expected) {
         'twice the N.J.S.A. 56:15-4(a) award','56:15-6','New Jersey electronic delivery','12A:12-12 and 12A:12-24'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const nm = mode.states.find(state=>state.code==='NM');
+assert.match(nm.limitation,/State trade secrets only .*3 years.*reasonable diligence.*57-3A-7/);
+assert.match(nm.venue,/foreign corporation.*38-3-1/);
+for (const term of ['57-3A-2','57-3A-3','57-3A-4','Continuing misappropriation is one claim',
+    '57-3A-7','37-1-3 and 37-1-4','six years','four years','50-4-36','employee’s sole request'])
+    assert.ok(nm.rider.includes(term),term);
+const newMexico = expected.find(text=>text.startsWith('STATE OF NEW MEXICO (NM)'));
+assert.ok(newMexico);
+for (const text of expected) {
+    const covered = text===expected[1] || text===newMexico;
+    assert.equal(text.includes(nm.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['57-3A-2(D)','New Mexico workplace claims','50-4-36','28-1-7(I)(2)','28-23-5','10-16C-3',
+        '14-2-1(F) and 14-2-9(A)','New Mexico return of property','twice the § 57-3A-4(A) award','57-3A-5',
+        '57-3A-6','New Mexico electronic delivery','14-16-5 through 14-16-9','14-16-12'])
+        assert.equal(articles.includes(term),covered,term);
+}

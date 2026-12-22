@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.30';
+    const version = '2.31';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -642,7 +642,21 @@
                     'Employment settlements. Check the bold, prominent notice required by 10:5-12.8(b) in covered settlements. This Agreement is not a settlement. Attempted enforcement of prohibited terms can trigger employee fees and costs under 10:5-12.9.'
                 ].join('\n')
             },
-            { code: 'NM', name: 'New Mexico', statute: 'New Mexico Uniform Trade Secrets Act, N.M. Stat. Ann. §§ 57-3A-1 to 57-3A-7', eSignStatute: 'New Mexico UETA, NMSA 1978, §§ 14-16-1 to 14-16-21', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'NM', name: 'New Mexico',
+                statute: 'New Mexico Uniform Trade Secrets Act, NMSA 1978, §§ 57-3A-1 to 57-3A-7',
+                eSignStatute: 'New Mexico Uniform Electronic Transactions Act, NMSA 1978, §§ 14-16-1 to 14-16-21',
+                limitation: 'State trade secrets only • 3 years from discovery or when reasonable diligence should have revealed the misappropriation (§ 57-3A-7)',
+                venue: 'For transitory district court actions check party residence, place of contracting or performance and where the claim arose. Review nonresident and foreign corporation rules separately (§ 38-3-1(A), (F)). Confirm jurisdiction.',
+                rider: [
+                    'New Mexico law, if applicable',
+                    'Scope. Under § 57-3A-2 assess acquisition with knowledge or reason to know of improper means. For disclosure or use without consent, check improper acquisition, knowledge, secrecy or use duties and the timing of notice in accident or mistake cases.',
+                    'Relief. Under § 57-3A-3 courts may enjoin actual or threatened misappropriation and order protective steps. On application the injunction ends when the secret ceases to exist, subject to a reasonable extension to eliminate commercial advantage. Exceptional royalty conditions for future use cannot exceed the permissible prohibition period.',
+                    'Damages. Section 57-3A-4 permits actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized disclosure or use. A material and prejudicial change of position before knowledge or reason to know may make monetary recovery inequitable.',
+                    'Timing. Continuing misappropriation is one claim under § 57-3A-7. Contract claims generally have separate periods of six years for written contracts and four years for unwritten contracts (§§ 37-1-3 and 37-1-4). Check accrual and exceptions.',
+                    'Settlements. Under § 50-4-36 covered settlements may protect the amount, identifying facts at the employee’s request and underlying claim facts only at the employee’s sole request. Other covered confidentiality terms are void. This NDA is not a settlement or an employee request.'
+                ].join('\n')
+            },
             { code: 'NY', name: 'New York', statute: 'New York Common Law Trade Secret Protection (Restatement of Torts § 757) & N.Y. CPLR §§ 213(2), 214(4), 6301', eSignStatute: 'New York Electronic Signatures and Records Act (ESRA), N.Y. State Tech. Law §§ 301 to 309', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NC', name: 'North Carolina', statute: 'North Carolina Trade Secrets Protection Act, N.C. Gen. Stat. §§ 66-152 to 66-157', eSignStatute: 'North Carolina UETA, N.C.G.S. §§ 66-311 to 66-330', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'ND', name: 'North Dakota', statute: 'North Dakota Uniform Trade Secrets Act, N.D. Cent. Code §§ 47-25.1-01 to 47-25.1-08', eSignStatute: 'North Dakota UETA, N.D.C.C. §§ 9-16-01 to 9-16-19', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -838,6 +852,15 @@
                 articles[8][1] += '\nNew Jersey public records. Honor mandatory access and assess statutory exclusions independently of labels, including trade secrets, proprietary commercial or financial information and covered software, applications and code licensed to a public body under terms prohibiting disclosure (47:1A-1.1).';
                 articles[12][1] += '\nNew Jersey remedies. For willful and malicious misappropriation, a court may award punitive damages up to twice the N.J.S.A. 56:15-4(a) award. Under 56:15-6, reasonable prevailing-party attorney fees and costs, including reasonable expert witness costs, are discretionary for that misconduct, a bad-faith misappropriation claim or bad faith seeking or resisting termination of an injunction.';
                 articles[15][1] += '\nNew Jersey electronic delivery. Where N.J.S.A. 12A:12-5 through 12A:12-9 apply, each party must agree to electronic transactions and may decline future ones. Verify attribution, required format and delivery. Make required writings retainable on receipt. Sender interference with storage or printing makes the record unenforceable against the recipient. Preserve required access and accurate reproduction under 12A:12-12 and 12A:12-24.';
+            }
+            if (!st || st.code === 'NM') {
+                articles[2][1] += '\nNew Mexico trade secrets. Under § 57-3A-2(D), statutory status requires reasonable secrecy efforts and actual or potential independent economic value from information being neither generally known nor readily ascertainable by proper means by those who could benefit from disclosure or use. Contractual designation alone is insufficient.';
+                articles[8][1] += '\nNew Mexico workplace claims. No private employer may use this Agreement as a condition of employment to require settlement nondisclosure or prevent an employee from disclosing sexual harassment, discrimination or retaliation claims arising at work or at a work-related event coordinated by or through the employer (§ 50-4-36).';
+                articles[8][1] += '\nNew Mexico protected activity. Preserve protected opposition, complaints, testimony and participation under § 28-1-7(I)(2), fair pay claims, assistance and informing others of legal rights under § 28-23-5, and qualifying public employee reports, testimony, objections and refusals under § 10-16C-3. No contractual permission or advance notice is required for protected activity.';
+                articles[8][1] += '\nNew Mexico public records. Custodians must separate exempt material, including qualifying trade secrets, and make nonexempt portions available for inspection (§§ 14-2-1(F) and 14-2-9(A)). A confidentiality label alone creates no exemption.';
+                articles[9][1] += '\nNew Mexico return of property. Loss of trade secret status does not by itself extinguish an independent duty to return another party’s property, including source code. Honor any applicable return order and legal preservation obligations.';
+                articles[12][1] += '\nNew Mexico remedies. For willful and malicious misappropriation the court may award exemplary damages up to twice the § 57-3A-4(A) award. Reasonable prevailing-party attorney fees are discretionary for that misconduct, a bad-faith misappropriation claim or bad faith seeking or resisting injunction termination (§ 57-3A-5). Courts must take reasonable measures to protect alleged secrets in actions under the Act (§ 57-3A-6).';
+                articles[15][1] += '\nNew Mexico electronic delivery. Where §§ 14-16-5 through 14-16-9 apply, each party must agree to transact electronically and may decline later electronic transactions. Verify attribution, format and delivery. Provide required writings in a form retainable on receipt. Sender interference with storage or printing makes a record unenforceable against the recipient. Preserve accuracy and accessibility where § 14-16-12 requires retention.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;
