@@ -783,3 +783,23 @@ for (const text of expected) {
         'Rhode Island remedies','twice the § 6-41-3(a) award','Rhode Island electronic records','42-127.1-12'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const sc = mode.states.find(state=>state.code==='SC');
+assert.match(sc.statute,/39-8-10 to 39-8-130/);
+assert.match(sc.eSignStatute,/26-6-10 to 26-6-210/);
+assert.match(sc.limitation,/3 years.*reasonable diligence.*one claim.*39-8-70/);
+assert.ok(sc.venue.includes('15-7-30'));
+for (const term of ['39-8-110','15-3-530(1)','15-3-520','15-3-140','39-8-60','180-day','8-27-30'])
+    assert.ok(sc.rider.includes(term),term);
+const southCarolina = expected.find(text=>text.startsWith('STATE OF SOUTH CAROLINA (SC)'));
+assert.ok(southCarolina);
+for (const text of expected) {
+    const covered = text===expected[1] || text===southCarolina;
+    assert.equal(text.includes(sc.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['South Carolina trade secrets','39-8-30(B)','South Carolina disclosures',
+        '30-4-40(a)(1)','South Carolina duration','South Carolina remedies','willful, wanton or reckless disregard',
+        'twice the § 39-8-40(A) award','39-8-80','South Carolina forum','15-7-120',
+        'South Carolina electronic records','26-6-120'])
+        assert.equal(articles.includes(term),covered,term);
+}

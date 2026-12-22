@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.39';
+    const version = '2.40';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -765,7 +765,20 @@
                     'Whistleblower claims. Section 28-50-4 allows a civil action within three years after the alleged violation for injunctive relief, treble damages or both. Check superior court venue where the violation occurred, the complainant resides or the respondent resides or has its principal place of business.'
                 ].join('\n')
             },
-            { code: 'SC', name: 'South Carolina', statute: 'South Carolina Trade Secrets Act, S.C. Code Ann. §§ 39-8-10 to 39-8-130', eSignStatute: 'South Carolina UETA, S.C. Code Ann. §§ 26-6-10 to 26-6-210', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'SC', name: 'South Carolina',
+                statute: 'South Carolina Trade Secrets Act, S.C. Code Ann. §§ 39-8-10 to 39-8-130',
+                eSignStatute: 'South Carolina UETA, S.C. Code Ann. §§ 26-6-10 to 26-6-210',
+                limitation: 'File within 3 years after discovery or when reasonable diligence would have revealed the misappropriation. Continuing misappropriation is one claim (§ 39-8-70).',
+                venue: 'Under § 15-7-30, check defendant type, residence, principal place of business and where the most substantial part of the act or omission occurred. Check special venue rules first.',
+                rider: [
+                    'South Carolina law, if applicable',
+                    'Claims. Section 39-8-110 displaces conflicting state civil remedies for trade secret misappropriation but preserves contractual remedies and the South Carolina Tort Claims Act. Assess independent civil claims separately.',
+                    'Timing. Ordinary contract claims generally have three years (§ 15-3-530(1)). Check sealed instruments under § 15-3-520 and other exceptions. Section 15-3-140 generally prevents a shorter contractual deadline from barring a timely suit.',
+                    'Discovery. Under § 39-8-60, assess substantial need before compelled discovery of designated trade secrets. Require a written protective order limiting recipients and use to that action. Check additional limits on direct database access.',
+                    'Public employees. Check the 180-day reporting rule in § 8-27-10(4)(a), separate legislative testimony route, qualifying adverse actions, exhaustion, prior findings and one-year filing rule in § 8-27-30. The chapter excludes nonpublic private corporations (§ 8-27-50).'
+                ].join('\n')
+            },
             { code: 'SD', name: 'South Dakota', statute: 'South Dakota Uniform Trade Secrets Act, S.D. Codified Laws §§ 37-29-1 to 37-29-11', eSignStatute: 'South Dakota UETA, SDCL §§ 53-12-1 to 53-12-50', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'TN', name: 'Tennessee', statute: 'Tennessee Uniform Trade Secrets Act, Tenn. Code Ann. §§ 47-25-1701 to 47-25-1709', eSignStatute: 'Tennessee UETA, T.C.A. §§ 47-10-101 to 47-10-123', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'TX', name: 'Texas', statute: 'Texas Uniform Trade Secrets Act (TUTSA), Tex. Civ. Prac. & Rem. Code §§ 134A.001 to 134A.008', eSignStatute: 'Texas UETA, Tex. Bus. & Com. Code §§ 322.001 to 322.021', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -1014,6 +1027,14 @@
                 articles[8][1] += '\nRhode Island public records. Identify trade secrets and privileged or confidential commercial or financial information submitted to a public body. Substantiate the exclusion under § 38-2-2(4)(B). A confidentiality label alone does not control disclosure.';
                 articles[12][1] += '\nRhode Island remedies. Courts may enjoin actual or threatened misappropriation and must reasonably safeguard alleged trade secrets in litigation (§§ 6-41-2 and 6-41-5). Subject to equitable limits, damages may include actual loss plus unjust enrichment not already counted, or an alternative reasonable royalty for unauthorized use or disclosure. For willful and malicious misappropriation the court may award exemplary damages up to twice the § 6-41-3(a) award. Section 6-41-4 permits reasonable prevailing-party fees for such misconduct, a bad-faith claim or bad faith in seeking or resisting termination of an injunction.';
                 articles[15][1] += '\nRhode Island electronic records. Confirm agreement to transact electronically, intent to sign and attribution. Provide each recipient an accurate record they can print and save at receipt and access later. If the sender prevents printing or storage, the electronic record is unenforceable against that recipient (§§ 42-127.1-5, 42-127.1-7 to 42-127.1-9 and 42-127.1-12).';
+            }
+            if (!st || st.code === 'SC') {
+                articles[2][1] += '\nSouth Carolina trade secrets. Under § 39-8-20, assess the collective value of a sequence or combination, including code or procedures. Check independent economic value from secrecy, general knowledge, ready ascertainability by proper means and reasonable secrecy measures. Employees informed of an employer’s trade secret or who reasonably should know of it owe an independent duty against unauthorized use or disclosure (§ 39-8-30(B)).';
+                articles[8][1] += '\nSouth Carolina disclosures. Preserve covered public employees’ reports of wrongdoing to appropriate authorities without retaliation (§ 8-27-20). For public records, check the specific trade secret definition in § 30-4-40(a)(1). That exemption permits withholding at the public body’s discretion. An NDA alone cannot guarantee withholding.';
+                articles[10][1] += '\nSouth Carolina duration. Trade secret protection continues until disclosure or discovery by proper means. A contractual duty to protect a trade secret or limit its use does not fail merely because it lacks time or geographic limits (§ 39-8-30(A), (D)). This rule does not extend statutory trade secret status to all confidential information.';
+                articles[12][1] += '\nSouth Carolina remedies. Courts may enjoin actual or threatened misappropriation (§ 39-8-50). Assess actual loss or nonduplicative unjust enrichment, or a reasonable royalty as an alternative for unauthorized use or disclosure. Prejudicial reliance before notice may reduce recovery. For willful, wanton or reckless disregard of the claimant’s rights, the court may award separate exemplary damages up to twice the § 39-8-40(A) award. Section 39-8-80 permits reasonable prevailing-party attorney fees for willful misappropriation, a bad-faith claim or bad faith in seeking or resisting termination of an injunction.';
+                articles[14][1] += '\nSouth Carolina forum. Section 15-7-120 preserves statutory venue alternatives despite a conflicting contract term. Before any separate arbitration election, review out-of-state hearing limits, the first-page notice rule and exceptions under § 15-48-10, and controlling federal law.';
+                articles[15][1] += '\nSouth Carolina electronic records. Confirm agreement to transact electronically, intent and attribution. Consent does not waive the right to decline electronic means for other transactions. Provide each recipient an accurate record they can print and save upon receipt and access later. A sender who prevents storage or printing cannot enforce the record against that recipient (§§ 26-6-50, 26-6-70 to 26-6-90 and 26-6-120).';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';
