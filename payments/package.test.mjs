@@ -341,3 +341,22 @@ for (const text of expected) {
         'Kansas public records','45-221(d)'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const ky = mode.states.find(state=>state.code==='KY');
+assert.match(ky.limitation,/State trade secrets only .*3 years.*365\.890/);
+assert.match(ky.venue,/452\.450.*452\.480/);
+for (const term of ['365.880','365.882','365.884','365.886','365.888','365.890','365.892',
+    'Continuing misappropriation is one claim','twice the subsection (1) award','after July 15, 2014',
+    'ten years','fifteen years','five years','90 days','369.108(3)'])
+    assert.ok(ky.rider.includes(term),term);
+const kentucky = expected.find(text=>text.startsWith('STATE OF KENTUCKY (KY)'));
+assert.ok(kentucky);
+for (const text of expected) {
+    const covered = text===expected[1] || text===kentucky;
+    assert.equal(text.includes(ky.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Kentucky schools','160.148','public charter school must not enter','misconduct involving a minor or student',
+        'Kentucky protected reports','61.102(3)','Kentucky public records','61.878(1)(c)',
+        'Kentucky employment','336.700','Kentucky electronic delivery','print and store upon receipt'])
+        assert.equal(articles.includes(term),covered,term);
+}

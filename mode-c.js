@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.16';
+    const version = '2.17';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -430,7 +430,21 @@
                     'Electronic execution. Check scope and agreement to transact electronically (§§ 16-1603 and 16-1605). Electronic form alone does not defeat validity (§ 16-1607). Allow immediate printing and storage of the final record (§ 16-1608). Document attribution, accessible retention, automated transactions and receipt (§§ 16-1609, 16-1612, 16-1614 and 16-1615).'
                 ].join('\n')
             },
-            { code: 'KY', name: 'Kentucky', statute: 'Kentucky Uniform Trade Secrets Act, Ky. Rev. Stat. §§ 365.880 to 365.900', eSignStatute: 'Kentucky UETA, KRS §§ 369.101 to 369.120', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'KY', name: 'Kentucky',
+                statute: 'Kentucky Uniform Trade Secrets Act, KRS 365.880 to 365.900',
+                eSignStatute: 'Kentucky Uniform Electronic Transactions Act, KRS 369.101 to 369.120',
+                limitation: 'State trade secrets only • 3 years from actual or reasonably diligent discovery (KRS 365.890)',
+                venue: 'Check special county rules including KRS 452.450 for corporations before applying KRS 452.480.',
+                rider: [
+                    'Kentucky law, if applicable',
+                    'Scope. Under KRS 365.880, information must have actual or potential independent economic value from being neither generally known nor readily ascertainable by proper means to others who could profit from it. Reasonable secrecy efforts are required. Assess improper acquisition, use or disclosure and the applicable knowledge and duty requirements separately.',
+                    'Relief. KRS 365.882 permits injunctions for actual or threatened misappropriation, protective acts and, exceptionally, a time-limited royalty for future use. KRS 365.884 allows actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized disclosure or use, subject to the inequitable change-of-position exception. For willful and malicious misappropriation, the court may add exemplary damages up to twice the subsection (1) award.',
+                    'Fees and secrecy. Under KRS 365.886 the court may award reasonable prevailing-party attorney fees for a bad-faith claim, bad faith in bringing or opposing a motion to terminate an injunction, or willful and malicious misappropriation. KRS 365.888 requires reasonable judicial measures to preserve alleged secrets.',
+                    'Deadlines. Under KRS 365.890 the clock starts when misappropriation is discovered or reasonably should have been discovered. Continuing misappropriation is one claim. KRS 365.892 preserves contractual remedies. From accrual, written contracts executed after July 15, 2014 generally have ten years, earlier writings including that date fifteen years, and unwritten contracts five years (KRS 413.160, 413.090 and 413.120). Check special rules and shorter deadlines, including 90 days under KRS 61.103(2).',
+                    'Execution. Confirm electronic consent, attribution and retention under KRS 369.105, 369.107–369.109 and 369.112. A sender who inhibits printing or storage cannot enforce the electronic record against that recipient (KRS 369.108(3)).'
+                ].join('\n')
+            },
             { code: 'LA', name: 'Louisiana', statute: 'Louisiana Uniform Trade Secrets Act, La. Rev. Stat. §§ 51:1431 to 51:1439', eSignStatute: 'Louisiana UETA, La. R.S. §§ 9:2601 to 9:2621', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'ME', name: 'Maine', statute: 'Maine Uniform Trade Secrets Act, 10 M.R.S. §§ 1541 to 1548', eSignStatute: 'Maine UETA, 10 M.R.S. §§ 9401 to 9420', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MD', name: 'Maryland', statute: 'Maryland Uniform Trade Secrets Act, Md. Code, Com. Law §§ 11-1201 to 11-1209', eSignStatute: 'Maryland UETA, Md. Code, Com. Law §§ 21-101 to 21-120', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -527,6 +541,13 @@
                 articles[6][1] += '\nKansas employee inventions. Where Kansas law applies, the output transfer above excludes employee invention rights. This agreement does not require employees to assign or offer to assign inventions. Where K.S.A. § 44-130 applies, preserve statutory exclusions and disclosure duties. An employer requiring assignment in a separate employment agreement must provide the required written notice when making that agreement.';
                 articles[8][1] += '\nKansas protected reports. Where K.S.A. § 75-2973 applies, state agency employees may report violations of state or federal law or regulations to any person, agency or organization without prior supervisory notice or approval. Preserve protected discussions with legislators and auditing agencies and the statutory limits for false, exempt, confidential or privileged information. Nothing here authorizes retaliation for protected good-faith reports.';
                 articles[8][1] += '\nKansas public records. Where Kansas open records law applies, a confidentiality designation alone does not exempt a record. Public agencies must separate or remove material exempt from disclosure and make the remaining public material available as required by K.S.A. § 45-221(d).';
+            }
+            if (!st || st.code === 'KY') {
+                articles[8][1] += '\nKentucky schools. Where KRS 160.148 applies, a public school district or public charter school must not enter this agreement if it relates to misconduct involving a minor or student, including abusive conduct under KRS 160.380. This agreement imposes no confidentiality duty on such a school or district concerning that misconduct.';
+                articles[8][1] += '\nKentucky protected reports. Under KRS 61.101–61.103, covered public employees may make protected good-faith reports to appropriate authorities without prior notice or approval. Neither party may interfere with or retaliate for protected reporting or assistance. Preserve the limits in KRS 61.102(3), including those for false, exempt or legally confidential information.';
+                articles[8][1] += '\nKentucky public records. A confidentiality label alone creates no exemption. Where KRS 61.878 applies, agencies must separate exempt material and make the remainder available as required by law. Assess proprietary information under KRS 61.878(1)(c) before disclosure.';
+                articles[14][1] += '\nKentucky employment. Where KRS 336.700 applies, this agreement requires no employee or applicant to waive or diminish statutory claims, rights or benefits as a condition of employment and shortens no filing period.';
+                articles[15][1] += '\nKentucky electronic delivery. Where KRS 369.108 applies, each party must agree to transact electronically and receive a final record it can print and store upon receipt. Preserve mandatory delivery methods and formats.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;
