@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.29';
+    const version = '2.30';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -626,7 +626,22 @@
                     'Employment. This NDA imposes no noncompete. Review any separate restraint for pre-acceptance delivery to new hires and the low-wage employee ban under RSA 275:70 and 275:70-a.'
                 ].join('\n')
             },
-            { code: 'NJ', name: 'New Jersey', statute: 'New Jersey Trade Secrets Act, N.J.S.A. 56:15-1 to 56:15-9', eSignStatute: 'New Jersey UETA, N.J.S.A. 12A:12-1 to 12A:12-26', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'NJ', name: 'New Jersey',
+                statute: 'New Jersey Trade Secrets Act, N.J.S.A. 56:15-1 to 56:15-9',
+                eSignStatute: 'New Jersey Uniform Electronic Transactions Act, N.J.S.A. 12A:12-1 to 12A:12-26',
+                limitation: 'State trade secrets only • 3 years from discovery or when reasonable diligence should have revealed the misappropriation (N.J.S.A. 56:15-8)',
+                venue: 'Under NJ Court Rule 4:3-2(a)(3) and (b), generally check county of accrual, party residence at filing or service on a nonresident defendant. Check business residence, special venue rules and jurisdiction separately.',
+                rider: [
+                    'New Jersey law, if applicable',
+                    'Scope. N.J.S.A. 56:15-2 requires reasonable secrecy efforts and independent economic value from information being neither generally known nor readily ascertainable by proper means by those who could benefit. Check acquisition, use or disclosure, consent, knowledge and duties separately. Unauthorized or excessive access can be improper.',
+                    'Relief. Under 56:15-3 courts may enjoin actual or threatened misappropriation and compel protective steps. On application the injunction ends when the secret ceases to exist, subject to a reasonable extension to eliminate commercial advantage. Exceptional future royalties cannot outlast the permissible prohibition. Courts must reasonably protect alleged secrets consistent with court rules under 56:15-7.',
+                    'Damages. Under 56:15-4 assess actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized use or disclosure. Circumstances including material prejudicial reliance before knowledge or reason to know may make recovery inequitable.',
+                    'Timing. Continuing misappropriation is one claim under 56:15-8. The Act excludes misappropriation beginning before January 5, 2012, including its continuation. Unsealed contract claims generally run six years from accrual under 2A:14-1(a), subject to exceptions.',
+                    'Overlap. Under 56:15-9 remedies are cumulative except for conflicting state civil remedies for trade secret misappropriation. Conflicting New Jersey Tort Claims Act provisions control for public entities and public employees.',
+                    'Employment settlements. Check the bold, prominent notice required by 10:5-12.8(b) in covered settlements. This Agreement is not a settlement. Attempted enforcement of prohibited terms can trigger employee fees and costs under 10:5-12.9.'
+                ].join('\n')
+            },
             { code: 'NM', name: 'New Mexico', statute: 'New Mexico Uniform Trade Secrets Act, N.M. Stat. Ann. §§ 57-3A-1 to 57-3A-7', eSignStatute: 'New Mexico UETA, NMSA 1978, §§ 14-16-1 to 14-16-21', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NY', name: 'New York', statute: 'New York Common Law Trade Secret Protection (Restatement of Torts § 757) & N.Y. CPLR §§ 213(2), 214(4), 6301', eSignStatute: 'New York Electronic Signatures and Records Act (ESRA), N.Y. State Tech. Law §§ 301 to 309', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NC', name: 'North Carolina', statute: 'North Carolina Trade Secrets Protection Act, N.C. Gen. Stat. §§ 66-152 to 66-157', eSignStatute: 'North Carolina UETA, N.C.G.S. §§ 66-311 to 66-330', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -814,6 +829,15 @@
                 articles[12][1] += '\nNew Hampshire remedies. For willful and malicious misappropriation the court may award exemplary damages up to twice the RSA 350-B:3, I award. Reasonable prevailing-party attorney fees are discretionary for that misconduct, a bad-faith misappropriation claim or bad faith seeking or resisting termination of an injunction (RSA 350-B:4).';
                 articles[12][1] += '\nNew Hampshire overlapping claims. RSA 350-B:7 preserves contractual and criminal remedies and independent civil claims. Conflicting noncontract civil claims based solely on misuse of information may be displaced even if the information falls short of trade secret status (Mortgage Specialists v. Davey, 153 N.H. 764).';
                 articles[15][1] += '\nNew Hampshire electronic delivery. Where RSA 294-E:5 through 294-E:9 apply, each party must agree to transact electronically and retains the right to decline future electronic transactions. Verify attribution and required delivery and format. Provide required writings in a form retainable on receipt. A sender who inhibits storage or printing cannot enforce the record against the recipient.';
+            }
+            if (!st || st.code === 'NJ') {
+                articles[2][1] += '\nNew Jersey employment. Where N.J.S.A. 10:5-12.8(c)(2) applies, the proprietary information exception covers only nonpublic trade secrets, business plans and customer information. No broader definition here expands that exception or limits protected disclosures.';
+                articles[3][1] += '\nNew Jersey proper means. Independent invention and reverse engineering of a lawfully acquired product are proper means under N.J.S.A. 56:15-2. Any separate contractual restriction applies only as lawfully enforceable. The mere availability of proper means is no defense to actual misappropriation (56:15-5).';
+                articles[8][1] += '\nNew Jersey protected claims. No confidentiality, non-disparagement or other term may conceal details of discrimination, retaliation or harassment claims by current or former employees. Preserve nonwaivable rights and remedies. No retaliation for refusing prohibited terms (N.J.S.A. 10:5-12.7 through 10:5-12.10).';
+                articles[8][1] += '\nNew Jersey reporting. Preserve protected pay and benefits inquiries, discussions and disclosures, legal consultations, complaints, testimony, reports, objections and refusals without contractual permission or retaliation (10:5-12(d), (r) and 34:19-3). For covered public-body disclosures check statutory written supervisor notice, reasonable opportunity to correct and exceptions under 34:19-4. This Agreement adds no reporting prerequisite.';
+                articles[8][1] += '\nNew Jersey public records. Honor mandatory access and assess statutory exclusions independently of labels, including trade secrets, proprietary commercial or financial information and covered software, applications and code licensed to a public body under terms prohibiting disclosure (47:1A-1.1).';
+                articles[12][1] += '\nNew Jersey remedies. For willful and malicious misappropriation, a court may award punitive damages up to twice the N.J.S.A. 56:15-4(a) award. Under 56:15-6, reasonable prevailing-party attorney fees and costs, including reasonable expert witness costs, are discretionary for that misconduct, a bad-faith misappropriation claim or bad faith seeking or resisting termination of an injunction.';
+                articles[15][1] += '\nNew Jersey electronic delivery. Where N.J.S.A. 12A:12-5 through 12A:12-9 apply, each party must agree to electronic transactions and may decline future ones. Verify attribution, required format and delivery. Make required writings retainable on receipt. Sender interference with storage or printing makes the record unenforceable against the recipient. Preserve required access and accurate reproduction under 12A:12-12 and 12A:12-24.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

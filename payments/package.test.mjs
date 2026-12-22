@@ -591,3 +591,21 @@ for (const text of expected) {
         'Mortgage Specialists v. Davey','New Hampshire electronic delivery','294-E:5 through 294-E:9'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const nj = mode.states.find(state=>state.code==='NJ');
+assert.match(nj.limitation,/State trade secrets only .*3 years.*reasonable diligence.*56:15-8/);
+assert.match(nj.venue,/4:3-2.*nonresident defendant/);
+for (const term of ['56:15-2','56:15-3','56:15-4','56:15-7','Continuing misappropriation is one claim',
+    '56:15-8','56:15-9','2A:14-1(a)','six years','10:5-12.8(b)','10:5-12.9'])
+    assert.ok(nj.rider.includes(term),term);
+const newJersey = expected.find(text=>text.startsWith('STATE OF NEW JERSEY (NJ)'));
+assert.ok(newJersey);
+for (const text of expected) {
+    const covered = text===expected[1] || text===newJersey;
+    assert.equal(text.includes(nj.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['10:5-12.8(c)(2)','New Jersey proper means','56:15-5','New Jersey protected claims',
+        '10:5-12.7 through 10:5-12.10','10:5-12(d)','34:19-3','34:19-4','47:1A-1.1',
+        'twice the N.J.S.A. 56:15-4(a) award','56:15-6','New Jersey electronic delivery','12A:12-12 and 12A:12-24'])
+        assert.equal(articles.includes(term),covered,term);
+}
