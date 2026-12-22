@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.27';
+    const version = '2.28';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -596,7 +596,21 @@
                     'Execution. Verify consent, recognition, attribution, retention and receipt under §§ 86-632, 86-634 to 86-636, 86-639 and 86-642. A sender blocking storage or printing cannot enforce the electronic record against the affected recipient (§ 86-635(3)).'
                 ].join('\n')
             },
-            { code: 'NV', name: 'Nevada', statute: 'Nevada Uniform Trade Secrets Act, Nev. Rev. Stat. §§ 600A.010 to 600A.100', eSignStatute: 'Nevada UETA, NRS §§ 719.010 to 719.360', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'NV', name: 'Nevada',
+                statute: 'Nevada Uniform Trade Secrets Act, NRS 600A.010 to 600A.100',
+                eSignStatute: 'Nevada Uniform Electronic Transactions Act, NRS 719.010 to 719.360',
+                limitation: 'State trade secrets only • 3 years from discovery or when reasonable diligence should have revealed the misappropriation (NRS 600A.080)',
+                venue: 'Check agreed performance, where the obligation arose and defendant residence under NRS 13.010 and 13.040. Confirm exceptions and jurisdiction separately.',
+                rider: [
+                    'Nevada law, if applicable',
+                    'Scope. NRS 600A.030 requires independent economic value from secrecy and reasonable secrecy efforts. Assess improper acquisition, unauthorized use or disclosure and the applicable knowledge and duty requirements separately. A contract breach alone does not establish misappropriation.',
+                    'Relief. Under NRS 600A.040 a court may enjoin actual or threatened misappropriation and order protective steps. On application, the injunction ends when the trade secret ceases to exist, subject to a reasonable extension to eliminate residual advantage. Exceptional royalty conditions cannot outlast the period use could be prohibited. Courts must take reasonable steps to protect alleged secrets under NRS 600A.070.',
+                    'Damages. NRS 600A.050 allows actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized disclosure or use. Check whether a material, prejudicial change of position before knowledge or reason to know makes recovery inequitable.',
+                    'Timing. Continuing misappropriation is one claim under NRS 600A.080. Check NRS 600A.100 for conduct beginning before July 1, 1987. Contract periods are separate, generally six years for written and four for unwritten obligations under NRS 11.190, subject to exceptions and accrual rules.',
+                    'Overlap. NRS 600A.090 displaces conflicting Nevada civil remedies for misappropriation but preserves contract remedies, independent civil claims and criminal remedies subject to NRS 600A.035. Avoid duplicative recovery.'
+                ].join('\n')
+            },
             { code: 'NH', name: 'New Hampshire', statute: 'New Hampshire Uniform Trade Secrets Act, N.H. Rev. Stat. Ann. §§ 350-B:1 to 350-B:9', eSignStatute: 'New Hampshire UETA, RSA §§ 294-E:1 to 294-E:20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NJ', name: 'New Jersey', statute: 'New Jersey Trade Secrets Act, N.J.S.A. 56:15-1 to 56:15-9', eSignStatute: 'New Jersey UETA, N.J.S.A. 12A:12-1 to 12A:12-26', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NM', name: 'New Mexico', statute: 'New Mexico Uniform Trade Secrets Act, N.M. Stat. Ann. §§ 57-3A-1 to 57-3A-7', eSignStatute: 'New Mexico UETA, NMSA 1978, §§ 14-16-1 to 14-16-21', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -768,6 +782,15 @@
                 articles[12][1] += '\nNebraska remedies. The Nebraska Trade Secrets Act supplies no exemplary damages multiplier or independent attorney-fee award. Any federal enhancement or fee request requires a separate legal basis. Preserve court-ordered safeguards for alleged secrets.';
                 articles[14][1] += '\nNebraska forum. Where §§ 25-414 and 25-415 apply, a proposed court alone does not establish jurisdiction or require exclusive proceedings elsewhere. Preserve statutory safeguards concerning service, convenience, effective relief, consent and fairness.';
                 articles[15][1] += '\nNebraska electronic delivery. Where §§ 86-632 and 86-635 apply, obtain each party’s agreement to transact electronically and provide a final record each recipient can store and print when received. Preserve mandatory presentation and delivery rules and the right to decline future electronic transactions.';
+            }
+            if (!st || st.code === 'NV') {
+                articles[2][1] += '\nNevada secrecy measures. Where Nevada law applies, conspicuously marking a medium or container describing or containing any part of a trade secret as Confidential or Private creates a presumption of reasonable secrecy efforts rebuttable only by clear and convincing evidence (NRS 600A.032). Marking neither establishes all elements nor conditions contractual protection.';
+                articles[2][1] += '\nNevada employment. Any post-employment disclosure restriction under NRS 613.200(4) requires valuable consideration and applies only to a reasonable scope and duration, including any period in Article XI. This Agreement imposes no noncompetition covenant.';
+                articles[5][1] += '\nNevada Internet disclosure. Subject to protected disclosures and applicable law, promptly notify the owner of discovered online misappropriation and cooperate in lawful removal. For continued protection under NRS 600A.055, the owner must obtain a court order or injunction requiring removal within a reasonable time after discovery, and actual removal must occur within a reasonable time after issuance.';
+                articles[6][1] += '\nNevada employee ownership. Subject to any express written agreement to the contrary, the employer solely owns a patentable invention or trade secret developed by an employee in the course and scope of employment and directly related to work performed in that scope (NRS 600.500). No party transfers rights it lacks.';
+                articles[8][1] += '\nNevada protected activity. Preserve lawful wage inquiries, discussions and voluntary disclosures, subject to the essential-job-function exception and its limits, and protected opposition to discrimination and participation in proceedings (NRS 613.330 and 613.340). Preserve factual disclosures protected in covered settlements under NRS 10.195. Public bodies must release accessible portions after required redactions under NRS 239.010(3).';
+                articles[12][1] += '\nNevada remedies. For willful, wanton or reckless misappropriation or disregard of the owner’s rights, the court may award exemplary damages up to twice the NRS 600A.050(1) award. Under NRS 600A.060, reasonable prevailing-party attorney fees are discretionary for a bad-faith misappropriation claim, bad faith in seeking or opposing termination of an injunction, or willful and malicious misappropriation.';
+                articles[15][1] += '\nNevada electronic delivery. Where NRS Chapter 719 applies, both parties must agree to transact electronically and may refuse later electronic transactions. Preserve attribution and required delivery methods. Provide each entitled recipient a record they can retain and accurately reproduce at receipt. Sender restrictions on storage or printing make the record unenforceable against the recipient (NRS 719.220, 719.240 to 719.260).';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

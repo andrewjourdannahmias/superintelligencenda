@@ -554,3 +554,22 @@ for (const text of expected) {
         'Nebraska remedies','Nebraska forum','25-414 and 25-415','Nebraska electronic delivery','86-632 and 86-635'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const nv = mode.states.find(state=>state.code==='NV');
+assert.match(nv.limitation,/State trade secrets only .*3 years.*reasonable diligence.*600A\.080/);
+assert.match(nv.venue,/13\.010 and 13\.040/);
+for (const term of ['600A.030','600A.040','600A.050','600A.070','Continuing misappropriation is one claim',
+    '600A.080','600A.090','600A.100','11.190','six years','four for unwritten'])
+    assert.ok(nv.rider.includes(term),term);
+const nevada = expected.find(text=>text.startsWith('STATE OF NEVADA (NV)'));
+assert.ok(nevada);
+for (const text of expected) {
+    const covered = text===expected[1] || text===nevada;
+    assert.equal(text.includes(nv.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Nevada secrecy measures','600A.032','613.200(4)','Nevada Internet disclosure',
+        '600A.055','within a reasonable time after discovery, and actual removal must occur within a reasonable time after issuance',
+        '600.500','613.330 and 613.340','NRS 10.195','239.010(3)','Nevada remedies','twice the NRS 600A.050(1) award',
+        '600A.060','Nevada electronic delivery','719.240 to 719.260'])
+        assert.equal(articles.includes(term),covered,term);
+}
