@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.17';
+    const version = '2.18';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -445,7 +445,21 @@
                     'Execution. Confirm electronic consent, attribution and retention under KRS 369.105, 369.107–369.109 and 369.112. A sender who inhibits printing or storage cannot enforce the electronic record against that recipient (KRS 369.108(3)).'
                 ].join('\n')
             },
-            { code: 'LA', name: 'Louisiana', statute: 'Louisiana Uniform Trade Secrets Act, La. Rev. Stat. §§ 51:1431 to 51:1439', eSignStatute: 'Louisiana UETA, La. R.S. §§ 9:2601 to 9:2621', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'LA', name: 'Louisiana',
+                statute: 'Louisiana Uniform Trade Secrets Act, La. R.S. 51:1431 to 51:1439',
+                eSignStatute: 'Louisiana Uniform Electronic Transactions Act, La. R.S. 9:2601 to 9:2621',
+                limitation: 'State trade secrets only • 3 years from discovery or when reasonable diligence should have revealed the misappropriation (La. R.S. 51:1436)',
+                venue: 'Check defendant-specific parish rules and contract alternatives (La. C.C.P. arts. 42 and 76.1), subject to mandatory venue.',
+                rider: [
+                    'Louisiana law, if applicable',
+                    'Scope. La. R.S. 51:1431 requires reasonable secrecy efforts and independent actual or potential economic value because others who could benefit do not generally know and cannot readily ascertain the information by proper means. Assess improper acquisition, disclosure or use, consent, knowledge and duties separately.',
+                    'Relief. Under 51:1432 a court may enjoin actual or threatened misappropriation and order protective acts. If prohibiting future use would be unreasonable, a court may condition use on a royalty for no longer than the permissible prohibition. Section 51:1433 allows actual loss and nonduplicative unjust enrichment. It supplies no exemplary damages multiplier.',
+                    'Fees and secrecy. Section 51:1434 permits reasonable prevailing-party attorney fees for a bad-faith claim, bad faith in seeking or opposing termination of an injunction, or willful and malicious misappropriation. Section 51:1435 requires reasonable judicial protection of alleged trade secrets.',
+                    'Prescription. Continuing misappropriation is one claim (51:1436). Section 51:1437 displaces conflicting state civil liability rules for trade secret misappropriation. It preserves criminal liability and contractual or other civil relief independent of misappropriation. Check overlapping claims separately. Personal actions generally prescribe in ten years unless legislation provides otherwise (La. Civ. Code art. 3499).',
+                    'Execution. Confirm scope, consent, recognition, attribution and retention under La. R.S. 9:2603, 9:2605, 9:2607–2609 and 9:2612. Sender interference with storage or printing makes the record unenforceable against the recipient under 9:2608(C).'
+                ].join('\n')
+            },
             { code: 'ME', name: 'Maine', statute: 'Maine Uniform Trade Secrets Act, 10 M.R.S. §§ 1541 to 1548', eSignStatute: 'Maine UETA, 10 M.R.S. §§ 9401 to 9420', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MD', name: 'Maryland', statute: 'Maryland Uniform Trade Secrets Act, Md. Code, Com. Law §§ 11-1201 to 11-1209', eSignStatute: 'Maryland UETA, Md. Code, Com. Law §§ 21-101 to 21-120', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MA', name: 'Massachusetts', statute: 'Massachusetts Uniform Trade Secrets Act (MUTSA), Mass. Gen. Laws ch. 93, §§ 42 to 42G', eSignStatute: 'Massachusetts UETA, M.G.L. c. 110G, §§ 1 to 18', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -548,6 +562,15 @@
                 articles[8][1] += '\nKentucky public records. A confidentiality label alone creates no exemption. Where KRS 61.878 applies, agencies must separate exempt material and make the remainder available as required by law. Assess proprietary information under KRS 61.878(1)(c) before disclosure.';
                 articles[14][1] += '\nKentucky employment. Where KRS 336.700 applies, this agreement requires no employee or applicant to waive or diminish statutory claims, rights or benefits as a condition of employment and shortens no filing period.';
                 articles[15][1] += '\nKentucky electronic delivery. Where KRS 369.108 applies, each party must agree to transact electronically and receive a final record it can print and store upon receipt. Preserve mandatory delivery methods and formats.';
+            }
+            if (!st || st.code === 'LA') {
+                articles[2][1] += '\nLouisiana competition. Where La. R.S. 23:921 applies, confidentiality duties do not restrict lawful competition, the practice of a profession or trade, or the use of general knowledge, skills and experience. This agreement creates no noncompete.';
+                articles[8][1] += '\nLouisiana workplace disclosures. Where La. R.S. 9:2717.3 applies, employees are free to disclose and discuss a hostile work environment or sexual harassment, including allegations of either. This agreement does not settle any dispute or limit a lawful separate confidential settlement after a report is filed or a dispute arises.';
+                articles[8][1] += '\nLouisiana protected reporting. Neither party may retaliate for protected disclosures or threats to disclose, cooperation with public inquiries, objections or refusals to participate in unlawful practices. Preserve the good-faith and prior employer advisement requirements of La. R.S. 23:967 where applicable. No advance notice is added for other protected reports, including qualifying public employee reports to competent authorities under La. R.S. 42:1169.';
+                articles[8][1] += '\nLouisiana public records. For submissions covered by La. R.S. 44:3.2(D)(1), use a separate cover sheet bearing in bold type “DOCUMENT CONTAINS CONFIDENTIAL PROPRIETARY OR TRADE SECRET INFORMATION” and mark each protected item. The custodian determines status and must give the required immediate notice before release. This agreement does not override public access rights.';
+                articles[13][1] += '\nLouisiana employment choices. Where La. R.S. 23:921(A)(2) applies, neither the law proposed here nor the forum in Article XV binds the employee unless the employee expressly, knowingly and voluntarily agrees to and ratifies the respective choice after the incident at issue. Signing in advance is insufficient.';
+                articles[14][1] += '\nLouisiana forum and prescription. The proposed forum is subject to Article XIV. Where Louisiana law applies, this agreement does not exclude or extend prescription or make its requirements more onerous (La. Civ. Code art. 3471).';
+                articles[15][1] += '\nLouisiana electronic delivery. Where La. R.S. 9:2605 and 9:2608 apply, obtain each party’s agreement to transact electronically and provide a final copy each recipient can store and print upon receipt. Observe mandatory delivery and format rules.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

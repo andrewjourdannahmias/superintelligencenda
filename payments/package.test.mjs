@@ -360,3 +360,23 @@ for (const text of expected) {
         'Kentucky employment','336.700','Kentucky electronic delivery','print and store upon receipt'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const la = mode.states.find(state=>state.code==='LA');
+assert.match(la.limitation,/State trade secrets only .*3 years.*reasonable diligence.*51:1436/);
+assert.match(la.venue,/parish.*42 and 76\.1/);
+for (const term of ['51:1431','51:1432','51:1433','51:1434','51:1435','51:1436','51:1437',
+    'Continuing misappropriation is one claim','nonduplicative unjust enrichment','no exemplary damages multiplier',
+    'independent of misappropriation','ten years','3499','9:2608(C)'])
+    assert.ok(la.rider.includes(term),term);
+const louisiana = expected.find(text=>text.startsWith('STATE OF LOUISIANA (LA)'));
+assert.ok(louisiana);
+for (const text of expected) {
+    const covered = text===expected[1] || text===louisiana;
+    assert.equal(text.includes(la.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Louisiana competition','9:2717.3','hostile work environment or sexual harassment',
+        '23:967','42:1169','44:3.2(D)(1)','DOCUMENT CONTAINS CONFIDENTIAL PROPRIETARY OR TRADE SECRET INFORMATION',
+        '23:921(A)(2)','ratifies the respective choice after the incident','Louisiana forum and prescription',
+        'art. 3471','Louisiana electronic delivery','9:2608'])
+        assert.equal(articles.includes(term),covered,term);
+}
