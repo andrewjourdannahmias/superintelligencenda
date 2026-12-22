@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.32';
+    const version = '2.33';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -672,7 +672,20 @@
                     'Releases. Under § 5-336(3), a covered release is unenforceable if the complainant must pay liquidated damages or forfeit consideration for nondisclosure or non-disparagement breaches, or affirmatively deny the unlawful conduct.'
                 ].join('\n')
             },
-            { code: 'NC', name: 'North Carolina', statute: 'North Carolina Trade Secrets Protection Act, N.C. Gen. Stat. §§ 66-152 to 66-157', eSignStatute: 'North Carolina UETA, N.C.G.S. §§ 66-311 to 66-330', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'NC', name: 'North Carolina',
+                statute: 'North Carolina Trade Secrets Protection Act, N.C. Gen. Stat. §§ 66-152 to 66-157',
+                eSignStatute: 'North Carolina UETA, N.C.G.S. §§ 66-311 to 66-330',
+                limitation: 'State misappropriation claims must be filed within 3 years after discovery or when discovery reasonably should have occurred (§ 66-157).',
+                venue: 'Check special rules first, then county of residence at filing, nonresident rules and transfer (§§ 1-82 and 1-83).',
+                rider: [
+                    'North Carolina law, if applicable',
+                    'Timing. Ordinary contract claims generally have three years from accrual (§§ 1-15 and 1-52(1)). Check exceptions separately.',
+                    'Proof. Under § 66-155, assess substantial evidence of actual or constructive knowledge and a specific opportunity to acquire for use or disclosure, or unauthorized acquisition, disclosure or use. Preserve rebuttal evidence and other defenses.',
+                    'Forum. For contracts entered into in North Carolina, § 22B-3 generally voids terms requiring out-of-state litigation or arbitration of contract disputes. Check non-consumer loans, unanimous consent when the dispute arises and federal preemption. For computer information agreements, check § 66-329 before selecting another state’s law.',
+                    'Retaliation. Under §§ 95-242 and 95-243, employees generally have 180 days from the alleged violation to file a written complaint with the Commissioner of Labor and 90 days from issuance of a right-to-sue letter to sue. Check filing requirements and special venue.'
+                ].join('\n')
+            },
             { code: 'ND', name: 'North Dakota', statute: 'North Dakota Uniform Trade Secrets Act, N.D. Cent. Code §§ 47-25.1-01 to 47-25.1-08', eSignStatute: 'North Dakota UETA, N.D.C.C. §§ 9-16-01 to 9-16-19', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'OH', name: 'Ohio', statute: 'Ohio Uniform Trade Secrets Act, Ohio Rev. Code §§ 1333.61 to 1333.69', eSignStatute: 'Ohio UETA, O.R.C. §§ 1306.01 to 1306.23', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'OK', name: 'Oklahoma', statute: 'Oklahoma Uniform Trade Secrets Act, 78 Okla. Stat. §§ 85 to 94', eSignStatute: 'Oklahoma UETA, 12A O.S. §§ 15-101 to 15-121', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -875,6 +888,14 @@
                 articles[9][1] += '\nNew Mexico return of property. Loss of trade secret status does not by itself extinguish an independent duty to return another party’s property, including source code. Honor any applicable return order and legal preservation obligations.';
                 articles[12][1] += '\nNew Mexico remedies. For willful and malicious misappropriation the court may award exemplary damages up to twice the § 57-3A-4(A) award. Reasonable prevailing-party attorney fees are discretionary for that misconduct, a bad-faith misappropriation claim or bad faith seeking or resisting injunction termination (§ 57-3A-5). Courts must take reasonable measures to protect alleged secrets in actions under the Act (§ 57-3A-6).';
                 articles[15][1] += '\nNew Mexico electronic delivery. Where §§ 14-16-5 through 14-16-9 apply, each party must agree to transact electronically and may decline later electronic transactions. Verify attribution, format and delivery. Provide required writings in a form retainable on receipt. Sender interference with storage or printing makes a record unenforceable against the recipient. Preserve accuracy and accessibility where § 14-16-12 requires retention.';
+            }
+            if (!st || st.code === 'NC') {
+                articles[2][1] += '\nNorth Carolina trade secrets. Business or technical information must derive actual or potential independent commercial value from secrecy and be reasonably protected. Assess whether those who could benefit generally know it or can readily ascertain it through independent development or reverse engineering. Neither route nor receipt from an authorized source constitutes statutory misappropriation (§ 66-152).';
+                articles[6][1] += '\nNorth Carolina employee inventions. No assignment or offer to assign is required for inventions developed entirely on personal time without employer equipment, supplies, facilities or trade secrets, unless related to the employer’s business or actual or demonstrably anticipated research or development, or resulting from work for the employer. The employee bears the burden of proving the exclusion. An employer cannot condition employment or continued employment on a prohibited term. Permitted reporting to determine rights remains available (§§ 66-57.1 and 66-57.2).';
+                articles[8][1] += '\nNorth Carolina protected activity. Preserve good-faith complaints, inquiries, testimony, information sharing and threats to take protected action on matters covered by § 95-241, without retaliation.';
+                articles[8][1] += '\nNorth Carolina public records. Identify private trade secrets as confidential or trade secrets at initial submission to a public agency. Confirm private ownership, trade secret status and a qualifying reason for submission under § 132-1.2(1). A label alone is insufficient.';
+                articles[12][1] += '\nNorth Carolina remedies. The owner may sue under § 66-153. Section 66-154 allows preliminary relief for actual or threatened misuse and generally requires an injunction after a finding of misappropriation, subject to statutory exceptions. Check royalty alternatives and good-faith recipient limits. Actual damages use the greater of economic loss or unjust enrichment caused by misappropriation. Willful and malicious conduct may support punitive damages subject to Chapter 1D. The court may award reasonable fees to the prevailing party for such misappropriation or a bad-faith claim. Seek reasonable secrecy safeguards under § 66-156.';
+                articles[15][1] += '\nNorth Carolina electronic records. Confirm agreement to transact electronically, signing intent, attribution and any required consumer consent and disclosures. Provide each recipient an accurate, reproducible record they can save and print at receipt. If the sender inhibits storage or printing, the electronic record is unenforceable against that recipient (§§ 66-315, 66-317 to 66-319, 66-322 and 66-327).';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';

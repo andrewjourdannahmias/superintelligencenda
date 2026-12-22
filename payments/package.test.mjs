@@ -648,3 +648,23 @@ for (const text of expected) {
         'State Technology Law §§ 302, 304, 305, 307 and 309'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const nc = mode.states.find(state=>state.code==='NC');
+assert.match(nc.statute,/66-152 to 66-157/);
+assert.match(nc.eSignStatute,/66-311 to 66-330/);
+assert.match(nc.limitation,/3 years after discovery.*reasonably.*66-157/);
+assert.match(nc.venue,/1-82 and 1-83/);
+for (const term of ['1-52(1)','66-155','22B-3','66-329','180 days','90 days'])
+    assert.ok(nc.rider.includes(term),term);
+const northCarolina = expected.find(text=>text.startsWith('STATE OF NORTH CAROLINA (NC)'));
+assert.ok(northCarolina);
+for (const text of expected) {
+    const covered = text===expected[1] || text===northCarolina;
+    assert.equal(text.includes(nc.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['North Carolina trade secrets','North Carolina employee inventions','66-57.1',
+        'North Carolina protected activity','95-241','132-1.2(1)','North Carolina remedies',
+        'greater of economic loss or unjust enrichment','66-156','North Carolina electronic records',
+        'sender inhibits storage or printing','66-327'])
+        assert.equal(articles.includes(term),covered,term);
+}
