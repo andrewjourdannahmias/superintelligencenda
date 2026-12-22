@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.19';
+    const version = '2.20';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -476,7 +476,22 @@
                     'Execution. Verify consent, attribution, retention and receipt (10 M.R.S. §§ 9405, 9407–9409, 9412 and 9415). Sender interference with storage or printing makes the electronic record unenforceable against the recipient under § 9408(3).'
                 ].join('\n')
             },
-            { code: 'MD', name: 'Maryland', statute: 'Maryland Uniform Trade Secrets Act, Md. Code, Com. Law §§ 11-1201 to 11-1209', eSignStatute: 'Maryland UETA, Md. Code, Com. Law §§ 21-101 to 21-120', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'MD', name: 'Maryland',
+                statute: 'Maryland Uniform Trade Secrets Act, Md. Code, Com. Law §§ 11-1201 to 11-1209',
+                eSignStatute: 'Maryland Uniform Electronic Transactions Act, Md. Code, Com. Law §§ 21-101 to 21-120',
+                limitation: 'State trade secrets only • 3 years from discovery or when reasonable diligence should have revealed the misappropriation (Com. Law § 11-1206)',
+                venue: 'Check defendant residence, regular business, employment or habitual vocation, corporate principal offices and exceptions (Md. Code, Cts. & Jud. Proc. §§ 6-201 to 6-203).',
+                rider: [
+                    'Maryland law, if applicable',
+                    'Scope. Under Com. Law § 11-1201, information must have actual or potential independent economic value because others who could benefit do not generally know and cannot readily ascertain it by proper means. Reasonable secrecy measures are essential. Evaluate acquisition, use or disclosure, knowledge, duties and consent separately.',
+                    'Relief. Section 11-1202 permits injunctions against actual or threatened misappropriation and affirmative protective orders. In exceptional circumstances a court may condition future use on a reasonable royalty for no longer than use could have been prohibited.',
+                    'Damages. Section 11-1203 permits actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized disclosure or use, subject to the inequitable change-of-position exception. For willful and malicious misappropriation, a court may add exemplary damages up to twice the subsection (a) award.',
+                    'Fees and secrecy. Section 11-1204 permits reasonable prevailing-party attorney fees for a bad-faith claim, bad faith seeking or opposing termination of an injunction, or willful and malicious misappropriation. Section 11-1205 requires reasonable judicial safeguards for alleged secrets.',
+                    'Deadlines. Continuing misappropriation is one claim (§ 11-1206). Section 11-1207 preserves contractual remedies even when based on misappropriation and protects State personnel defenses and immunities. Ordinary contract claims generally have three years from accrual. Check the separate 12-year rule and exceptions for contracts under seal (Cts. & Jud. Proc. §§ 5-101 and 5-102).',
+                    'Execution. Review Com. Law §§ 21-102, 21-104, 21-106 through 21-108, 21-111 and 21-114. Blocking storage or printing defeats enforcement of the electronic record against the affected recipient under § 21-107(c).'
+                ].join('\n')
+            },
             { code: 'MA', name: 'Massachusetts', statute: 'Massachusetts Uniform Trade Secrets Act (MUTSA), Mass. Gen. Laws ch. 93, §§ 42 to 42G', eSignStatute: 'Massachusetts UETA, M.G.L. c. 110G, §§ 1 to 18', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MI', name: 'Michigan', statute: 'Michigan Uniform Trade Secrets Act, Mich. Comp. Laws §§ 445.1901 to 445.1910', eSignStatute: 'Michigan UETA, MCL §§ 450.831 to 450.849', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MN', name: 'Minnesota', statute: 'Minnesota Uniform Trade Secrets Act, Minn. Stat. §§ 325C.01 to 325C.08', eSignStatute: 'Minnesota UETA, Minn. Stat. §§ 325L.01 to 325L.19', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -592,6 +607,12 @@
                 articles[8][1] += '\nMaine discrimination disclosures. Where 26 M.R.S. § 599-C applies, employees, interns and applicants may report or discuss unlawful employment discrimination in the workplace or at work-related events. No advance notice or permission is required by this agreement. Preserve law enforcement reports, reporting and evidence to enforcement agencies, and court testimony and evidence. This agreement does not settle a claim or restrict disclosure of discrimination claim facts. Lawful protections for proprietary information, trade secrets and information confidential by law continue subject to these rights.';
                 articles[8][1] += '\nMaine protected activity. Preserve wage inquiries and disclosures protected by 26 M.R.S. § 628. No retaliation is permitted for protected reports, participation or refusals under 26 M.R.S. § 833. For public-body reports covered by § 833(2), first notify a supervisor and allow a reasonable opportunity to correct the problem unless there is specific reason to believe internal reporting will not lead to prompt correction. This agreement adds no notice condition and does not delay mandatory abuse, neglect or exploitation reports or limit independent reporting rights.';
                 articles[15][1] += '\nMaine electronic delivery. Where 10 M.R.S. §§ 9405 and 9408 apply, obtain each party’s agreement to transact electronically and ensure each recipient can save and print the final record at the time of receipt. Observe mandatory presentation, delivery and formatting rules.';
+            }
+            if (!st || st.code === 'MD') {
+                articles[2][1] += '\nMaryland employment mobility. Where Maryland law applies, this agreement does not bar new employment or self-employment in a competing business (Labor & Employment § 3-716). A job change alone does not establish inevitable disclosure. Duties against actual or threatened misuse remain in force.';
+                articles[8][1] += '\nMaryland employee rights. Where Labor & Employment § 3-715 applies, no term waives substantive or procedural rights or remedies for future sexual harassment claims or related retaliation claims. No adverse action may follow refusal to accept a prohibited waiver. Preserve protected wage inquiries, discussions, disclosures, requests for explanations and assistance to others under § 3-304.1 without retaliation, subject to lawful limits and statutory exceptions.';
+                articles[8][1] += '\nMaryland public records. Where General Provisions § 4-335 applies, the custodian must deny inspection of portions containing trade secrets or confidential commercial, financial, geological or geophysical information. A label alone does not decide access. Preserve all mandatory disclosures.';
+                articles[15][1] += '\n\nMARYLAND — OPTIONAL SEPARATE CONSENT TO ELECTRONIC TRANSACTIONS\nWhere Com. Law § 21-104 applies, use paper unless each party separately consents below or in a separate optional authorization. Payment or acceptance of the NDA alone supplies no consent. Each party may decline electronic processing for other transactions.\nI agree to conduct this transaction electronically.\nDisclosing Party consent signature and date ____________________\nReceiving Party consent signature and date ____________________\nProvide each recipient a final record it can save and print when received. Preserve mandatory delivery and format requirements (§ 21-107). To the extent Maryland’s Uniform Computer Information Transactions Act governs, apply its rules instead of Title 21 (§ 21-102(b)(3)). Confirm scope and assent under §§ 22-102, 22-103 and 22-112.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

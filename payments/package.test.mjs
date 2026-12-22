@@ -398,3 +398,23 @@ for (const text of expected) {
         'Maine electronic delivery','9405 and 9408'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const md = mode.states.find(state=>state.code==='MD');
+assert.match(md.limitation,/State trade secrets only .*3 years.*reasonable diligence.*11-1206/);
+assert.match(md.venue,/6-201 to 6-203/);
+for (const term of ['11-1201','11-1202','11-1203','11-1204','11-1205','11-1206','11-1207',
+    'twice the subsection (a) award','Continuing misappropriation is one claim','three years from accrual',
+    'contracts under seal','5-101 and 5-102','21-107(c)'])
+    assert.ok(md.rider.includes(term),term);
+const maryland = expected.find(text=>text.startsWith('STATE OF MARYLAND (MD)'));
+assert.ok(maryland);
+for (const text of expected) {
+    const covered = text===expected[1] || text===maryland;
+    assert.equal(text.includes(md.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Maryland employment mobility','3-716','job change alone','Maryland employee rights','3-715',
+        '3-304.1','Maryland public records','4-335','MARYLAND — OPTIONAL SEPARATE CONSENT',
+        '21-104','Disclosing Party consent signature and date','Receiving Party consent signature and date',
+        '21-102(b)(3)','22-112'])
+        assert.equal(articles.includes(term),covered,term);
+}
