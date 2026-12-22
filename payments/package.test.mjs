@@ -764,3 +764,22 @@ for (const text of expected) {
         'Act 69 of 1999'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const ri = mode.states.find(state=>state.code==='RI');
+assert.match(ri.statute,/6-41-1 to 6-41-11/);
+assert.match(ri.eSignStatute,/42-127\.1-1 to 42-127\.1-20/);
+assert.match(ri.limitation,/3 years.*reasonable diligence.*one claim.*6-41-6/);
+assert.match(ri.venue,/9-4-3 to 9-4-5/);
+for (const term of ['6-41-7','ten years','9-1-13(a)','28-59-3','28-50-4','treble damages'])
+    assert.ok(ri.rider.includes(term),term);
+const rhodeIsland = expected.find(text=>text.startsWith('STATE OF RHODE ISLAND (RI)'));
+assert.ok(rhodeIsland);
+for (const text of expected) {
+    const covered = text===expected[1] || text===rhodeIsland;
+    assert.equal(text.includes(ri.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Rhode Island trade secrets','Rhode Island workplace disclosures',
+        '28-5-7(1)(vi)','28-6-18(f)','Rhode Island whistleblowers','28-50-3','38-2-2(4)(B)',
+        'Rhode Island remedies','twice the § 6-41-3(a) award','Rhode Island electronic records','42-127.1-12'])
+        assert.equal(articles.includes(term),covered,term);
+}
