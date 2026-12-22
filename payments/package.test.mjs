@@ -879,3 +879,22 @@ for (const text of expected) {
         'Utah electronic records','46-4-301'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const vt = mode.states.find(state=>state.code==='VT');
+assert.match(vt.statute,/4601 to 4609.*§ 523/);
+assert.match(vt.eSignStatute,/270 to 290/);
+assert.match(vt.limitation,/6 years.*reasonably should have been discovered.*523/);
+assert.match(vt.venue,/402 and 404/);
+for (const term of ['4607','six years from accrual','§ 511','4609','495h(h)','future rights'])
+    assert.ok(vt.rider.includes(term),term);
+const vermont = expected.find(text=>text.startsWith('STATE OF VERMONT (VT)'));
+assert.ok(vermont);
+for (const text of expected) {
+    const covered = text===expected[1] || text===vermont;
+    assert.equal(text.includes(vt.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Vermont trade secrets','Vermont workplace disclosures','495h(g)',
+        'Vermont public records','317(c)(9)','Vermont remedies','4603(a)(4)',
+        'must award a substantially prevailing party','4603(b)','Vermont electronic records','287 and 288'])
+        assert.equal(articles.includes(term),covered,term);
+}

@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.44';
+    const version = '2.45';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -832,7 +832,19 @@
                     'Workplace settlements. Under § 34A-5-114(2)(c), employees may withdraw from a settlement containing a covered sexual misconduct confidentiality clause within three business days after the day of agreement. Review the exceptions for monetary settlement amounts and employee-requested identity protections.'
                 ].join('\n')
             },
-            { code: 'VT', name: 'Vermont', statute: 'Vermont Uniform Trade Secrets Act, 9 V.S.A. §§ 4601 to 4609 & 12 V.S.A. § 523', eSignStatute: 'Vermont UETA, 9 V.S.A. §§ 270 to 290', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'VT', name: 'Vermont',
+                statute: 'Vermont Trade Secrets, 9 V.S.A. chapter 143, §§ 4601 to 4609 and 12 V.S.A. § 523',
+                eSignStatute: 'Vermont UETA, 9 V.S.A. §§ 270 to 290',
+                limitation: 'File a state trade secret action within 6 years after the misappropriation was discovered or reasonably should have been discovered (12 V.S.A. § 523).',
+                venue: 'If either party resides in Vermont, generally file in a Superior Court unit where a party resides. Check special rules and transfer for impartial trial (12 V.S.A. §§ 402 and 404).',
+                rider: [
+                    'Vermont law, if applicable',
+                    'Claims. Under 9 V.S.A. § 4607, conflicting Vermont civil remedies for trade secret misappropriation are displaced. Contract remedies, independent civil remedies and criminal remedies remain available where otherwise supported.',
+                    'Timing. Ordinary contract claims generally have six years from accrual unless otherwise provided (12 V.S.A. § 511). Assess accrual separately from trade secret discovery. Check 9 V.S.A. § 4609 if the alleged misuse began before July 1, 1996.',
+                    'Workplace settlements. Under 21 V.S.A. § 495h(h), sexual harassment settlements cannot restrict work for the employer or related entities covered by the statute. They must expressly preserve agency complaints and participation, valid civil discovery, testimony, protected concerted activity and future rights and claims. This agreement does not settle those claims.'
+                ].join('\n')
+            },
             { code: 'VA', name: 'Virginia', statute: 'Virginia Uniform Trade Secrets Act (VUTSA), Va. Code Ann. §§ 59.1-336 to 59.1-343', eSignStatute: 'Virginia UETA, Va. Code Ann. §§ 59.1-479 to 59.1-497', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'WA', name: 'Washington', statute: 'Washington Uniform Trade Secrets Act, RCW 19.108.010 to 19.108.940', eSignStatute: 'Washington UETA, RCW 1.80.010 to 1.80.900', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'WV', name: 'West Virginia', statute: 'West Virginia Uniform Trade Secrets Act, W. Va. Code §§ 47-22-1 to 47-22-10', eSignStatute: 'West Virginia UETA, W. Va. Code §§ 39A-1-1 to 39A-1-17', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -1116,6 +1128,13 @@
                 articles[8][1] += '\nUtah government records. For trade secret protection under § 63G-2-305(1), provide a written business confidentiality claim and concise reasons with the record or within a reasonable time afterward. Review the duty to defend and indemnify the governmental entity and staff before claiming protection. Monitor notice and appeal rights. Disclosure or acquisition under this records chapter is not statutory misappropriation (§ 63G-2-309).';
                 articles[12][1] += '\nUtah remedies. Courts may enjoin actual or threatened misappropriation and must reasonably protect alleged secrets in litigation (§§ 13-24-3 and 13-24-6). Subject to equitable limits, damages may include actual loss and unjust enrichment not already counted, or an alternative reasonable royalty for unauthorized use or disclosure. For willful and malicious misappropriation, the court may award exemplary damages up to twice the § 13-24-4(1) award. Section 13-24-5 permits reasonable prevailing-party attorney fees for that misconduct, a bad-faith claim or bad faith in seeking or opposing termination of an injunction.';
                 articles[15][1] += '\nUtah electronic records. Confirm agreement to transact electronically, signing intent and attribution. Provide each recipient an accurate record they can save and print at receipt and access later. A sender who prevents printing or saving cannot enforce the electronic record against that recipient (§§ 46-4-105, 46-4-201 to 46-4-203 and 46-4-301).';
+            }
+            if (!st || st.code === 'VT') {
+                articles[2][1] += '\nVermont trade secrets. Under 9 V.S.A. § 4601, information must derive actual or potential independent economic value from being neither generally known nor readily ascertainable by proper means to others who could benefit. Reasonable secrecy efforts are required. Assess improper means, consent, duties and knowledge or reason to know for each acquisition, disclosure or use.';
+                articles[8][1] += '\nVermont workplace disclosures. Employees and applicants remain free to oppose, disclose or report sexual harassment and participate in investigations. No employment condition here waives their sexual harassment rights or remedies (21 V.S.A. § 495h(g)). Employees may disclose their own pay and inquire about or discuss other employees’ pay without retaliation. Check the limited exception for human resources managers disclosing others’ wages (21 V.S.A. § 495(a)(7)(B) and (8)(D)).';
+                articles[8][1] += '\nVermont public records. Before submitting material to a public agency, check the separate exemption for unpatented confidential business information, including reasonable secrecy efforts and competitive advantage. Preserve mandatory disclosures, including those under 18 V.S.A. § 4632 (1 V.S.A. § 317(c)(9)).';
+                articles[12][1] += '\nVermont remedies. Courts may enjoin actual or threatened misappropriation and must reasonably protect alleged secrets in litigation (9 V.S.A. §§ 4602 and 4605). Subject to equitable limits, damages may include actual loss and unjust enrichment not already counted, or an alternative reasonable royalty for unauthorized disclosure or use. Under 9 V.S.A. § 4603(a)(4), the court must award a substantially prevailing party costs and fees, including reasonable attorney fees, in a chapter 143 action. Punitive damages are discretionary for malicious misappropriation under § 4603(b).';
+                articles[15][1] += '\nVermont electronic records. Confirm agreement, signing intent and attribution. Give each recipient a record they can save and print upon receipt and reproduce accurately later. A sender who inhibits saving or printing cannot enforce the record against that recipient. For required written consumer disclosures, check affirmative consent, paper and withdrawal options, technical requirements and demonstrated electronic access (9 V.S.A. §§ 274, 276 to 278, 281, 287 and 288).';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';
