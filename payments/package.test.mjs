@@ -725,3 +725,22 @@ for (const text of expected) {
         'Oklahoma electronic records','15-107 to 15-109'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const orState = mode.states.find(state=>state.code==='OR');
+assert.match(orState.statute,/646\.461 to 646\.475/);
+assert.match(orState.eSignStatute,/84\.001 to 84\.061/);
+assert.match(orState.limitation,/3 years.*reasonable diligence.*one claim.*646\.471/);
+assert.ok(orState.venue.includes('14.080'));
+for (const term of ['646.473','six years','12.080(1)','659A.370(2)','659A.375','at least seven days','653.298'])
+    assert.ok(orState.rider.includes(term),term);
+const oregon = expected.find(text=>text.startsWith('STATE OF OREGON (OR)'));
+assert.ok(oregon);
+for (const text of expected) {
+    const covered = text===expected[1] || text===oregon;
+    assert.equal(text.includes(orState.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Oregon trade secrets','Oregon mobility','Oregon workplace disclosures',
+        '659A.199','Oregon public records','192.345(2)','Oregon remedies','A reasonable royalty is the minimum',
+        'willful or malicious misappropriation, punitive damages may reach twice','Oregon electronic records','84.022'])
+        assert.equal(articles.includes(term),covered,term);
+}

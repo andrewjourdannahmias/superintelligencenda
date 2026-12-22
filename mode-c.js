@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.36';
+    const version = '2.37';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -726,7 +726,19 @@
                     'Mobility. Check the narrow goodwill sale and partnership dissolution exceptions under 15 O.S. §§ 218 and 219. Section 219B separately addresses recruitment of employees and independent contractors. This agreement creates no recruitment restriction.'
                 ].join('\n')
             },
-            { code: 'OR', name: 'Oregon', statute: 'Oregon Uniform Trade Secrets Act, Or. Rev. Stat. §§ 646.461 to 646.475', eSignStatute: 'Oregon UETA, ORS §§ 84.001 to 84.061', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'OR', name: 'Oregon',
+                statute: 'Oregon Uniform Trade Secrets Act, Or. Rev. Stat. §§ 646.461 to 646.475',
+                eSignStatute: 'Oregon UETA, ORS §§ 84.001 to 84.061',
+                limitation: 'File within 3 years after discovery or when reasonable diligence would have revealed the misappropriation. Continuing misappropriation is one claim (ORS 646.471).',
+                venue: 'Under ORS 14.080, absent a special rule, use the county where a defendant resides at commencement or the claim arose. Check entity residence. If no defendant resides in Oregon, any county is available under that rule.',
+                rider: [
+                    'Oregon law, if applicable',
+                    'Claims. ORS 646.473 supersedes conflicting state civil remedies for trade secret misappropriation but preserves contract remedies, other civil remedies independent of misappropriation, criminal remedies and specified public defenses. Ordinary contract claims generally have six years from accrual, subject to exceptions (ORS 12.010 and 12.080(1)).',
+                    'Workplace releases. Under ORS 659A.370(2) and (3), include covered confidentiality, nondisparagement, settlement secrecy or no-rehire terms only at the employee’s request. Do not condition a settlement offer on that request. Provide the ORS 659A.375 policy and allow at least seven days after signing to revoke. Effectiveness must await expiration of that period. Check statutory exceptions separately.',
+                    'Medical licensees. Review ORS 653.297 and 653.298 before use. Check the parties, statutory definition of an NDA, protected proprietary material, exceptions and applicable dates. Covered restrictions may be void.'
+                ].join('\n')
+            },
             { code: 'PA', name: 'Pennsylvania', statute: 'Pennsylvania Uniform Trade Secrets Act (PUTSA), 12 Pa. C.S. §§ 5301 to 5308', eSignStatute: 'Pennsylvania Electronic Transactions Act, 73 P.S. §§ 2260.101 to 2260.5101', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'RI', name: 'Rhode Island', statute: 'Rhode Island Uniform Trade Secrets Act, R.I. Gen. Laws §§ 6-41-1 to 6-41-11', eSignStatute: 'Rhode Island UETA, R.I.G.L. §§ 42-127.1-1 to 42-127.1-20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'SC', name: 'South Carolina', statute: 'South Carolina Trade Secrets Act, S.C. Code Ann. §§ 39-8-10 to 39-8-130', eSignStatute: 'South Carolina UETA, S.C. Code Ann. §§ 26-6-10 to 26-6-210', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -955,6 +967,14 @@
                 articles[8][1] += '\nOklahoma public records. Before submitting information to a public body, identify a statutory basis for withholding it. Under 51 O.S. § 24A.10(B) and (C), check the specific recipient, record category, purpose and any competitive harm or timing requirements. An NDA alone cannot guarantee confidentiality or prevent legally required disclosure.';
                 articles[12][1] += '\nOklahoma remedies. Under 78 O.S. §§ 87 to 90, courts may enjoin actual or threatened misappropriation and must reasonably safeguard alleged secrets in litigation. Subject to equitable limits, damages may include actual loss and unjust enrichment not already counted, or an alternative reasonable royalty for unauthorized disclosure or use. For willful and malicious misappropriation, the court may award additional exemplary damages up to twice the § 88(A) award. Reasonable prevailing-party fees are discretionary for that misconduct, a bad-faith claim or bad faith in seeking or resisting termination of an injunction.';
                 articles[15][1] += '\nOklahoma electronic records. Confirm coverage, agreement to transact electronically, intent to sign and attribution. Provide each recipient an accurate record they can save and print upon receipt and retrieve later. A sender who inhibits either saving or printing cannot enforce the electronic record against that recipient (12A O.S. §§ 15-105, 15-107 to 15-109 and 15-112).';
+            }
+            if (!st || st.code === 'OR') {
+                articles[2][1] += '\nOregon trade secrets. ORS 646.461 requires actual or potential independent economic value from secrecy relative to the public or others who could benefit and reasonable secrecy measures. Assess knowledge, acquisition, disclosure, consent and use. Reverse engineering or independent development alone is not an improper means under the statute. Assess any separate contractual restriction independently.';
+                articles[2][1] += '\nOregon mobility. This agreement creates no post-employment noncompete. Check ORS 653.295 separately for notice, eligibility, protectable interests, compensation, delivery and duration of any such covenant.';
+                articles[8][1] += '\nOregon workplace disclosures. Prospective, current and former employees remain free to discuss and disclose discrimination and sexual assault covered by ORS 659A.370. Preserve good-faith reports of information employees believe shows a state or federal legal violation without retaliation (ORS 659A.199). Respect care-provider disclosure protections under ORS 659A.340 and medical licensee protections under ORS 653.297 and 653.298.';
+                articles[8][1] += '\nOregon public records. The trade secret exemption under ORS 192.345(2) is conditional. Assess whether public interest requires disclosure in the particular case. Preserve statutory immunity for qualifying public disclosures under ORS 646.473(3).';
+                articles[12][1] += '\nOregon remedies. Courts may enjoin actual or threatened misappropriation and must reasonably protect alleged secrets in litigation (ORS 646.463 and 646.469). Subject to ORS 646.465(1), damages may include actual loss plus unjust enrichment not already counted. A reasonable royalty is the minimum for unauthorized disclosure or use. For willful or malicious misappropriation, punitive damages may reach twice the award under ORS 646.465(1) and (2). Courts may award reasonable prevailing-party fees for that misconduct, a bad-faith claim or bad faith in seeking or opposing termination of an injunction (ORS 646.467).';
+                articles[15][1] += '\nOregon electronic records. Confirm agreement to transact electronically, intent and attribution. Give each recipient an accurate record they can print and save at receipt and access later. A sender who inhibits printing or storage cannot enforce the electronic record against that recipient (ORS 84.013, 84.019, 84.022, 84.025 and 84.034).';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';
