@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.26';
+    const version = '2.27';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -581,7 +581,21 @@
                     'Execution. Verify consent, recognition, attribution, retention and receipt under §§ 30-18-104, 30-18-106 to 30-18-108, 30-18-111 and 30-18-114. Blocking printing or storage makes the electronic record unenforceable against the affected recipient (§ 30-18-107(3)).'
                 ].join('\n')
             },
-            { code: 'NE', name: 'Nebraska', statute: 'Nebraska Trade Secrets Act, Neb. Rev. Stat. §§ 87-501 to 87-507', eSignStatute: 'Nebraska UETA, Neb. Rev. Stat. §§ 86-612 to 86-643', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'NE', name: 'Nebraska',
+                statute: 'Nebraska Trade Secrets Act, Neb. Rev. Stat. §§ 87-501 to 87-507',
+                eSignStatute: 'Nebraska Uniform Electronic Transactions Act, Neb. Rev. Stat. §§ 86-612 to 86-643',
+                limitation: 'State trade secrets only • 4 years from discovery or when reasonable diligence should have revealed the misappropriation (§ 87-506)',
+                venue: 'Check defendant residence, where the claim arose or where all or part of the underlying transaction occurred, subject to exceptions (§ 25-403.01).',
+                rider: [
+                    'Nebraska law, if applicable',
+                    'Scope. Under Neb. Rev. Stat. § 87-502, information must derive actual or potential independent economic value from being unknown to and unascertainable by proper means by others who could benefit from disclosure or use. Reasonable secrecy efforts are required. Assess acquisition, disclosure or use, knowledge, duties and consent separately.',
+                    'Relief. Section 87-503 permits injunctions for actual or threatened misappropriation, affirmative protection and, exceptionally, a royalty for future use limited to the permissible prohibition period. Section 87-504 permits actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized disclosure or use, subject to the inequitable change-of-position exception.',
+                    'Secrecy. Section 87-505 requires reasonable judicial safeguards. Disclosure or publication in or resulting from a court proceeding does not constitute abandonment of the trade secret.',
+                    'Deadlines. Continuing misappropriation is one claim (§ 87-506). Check § 87-507 for conduct beginning before July 9, 1988. Ordinary written contract claims generally have five years (§ 25-205) and unwritten contracts four years (§ 25-206). Check separate accrual rules, special periods and exceptions.',
+                    'Execution. Verify consent, recognition, attribution, retention and receipt under §§ 86-632, 86-634 to 86-636, 86-639 and 86-642. A sender blocking storage or printing cannot enforce the electronic record against the affected recipient (§ 86-635(3)).'
+                ].join('\n')
+            },
             { code: 'NV', name: 'Nevada', statute: 'Nevada Uniform Trade Secrets Act, Nev. Rev. Stat. §§ 600A.010 to 600A.100', eSignStatute: 'Nevada UETA, NRS §§ 719.010 to 719.360', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NH', name: 'New Hampshire', statute: 'New Hampshire Uniform Trade Secrets Act, N.H. Rev. Stat. Ann. §§ 350-B:1 to 350-B:9', eSignStatute: 'New Hampshire UETA, RSA §§ 294-E:1 to 294-E:20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NJ', name: 'New Jersey', statute: 'New Jersey Trade Secrets Act, N.J.S.A. 56:15-1 to 56:15-9', eSignStatute: 'New Jersey UETA, N.J.S.A. 12A:12-1 to 12A:12-26', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -746,6 +760,14 @@
                 articles[12][1] += '\nMontana exemplary damages. Under MCA § 30-14-404(2), a court may award exemplary damages for willful and malicious misappropriation. This section specifies no multiplier. Apply any governing proof requirements and limits under §§ 27-1-220 and 27-1-221. A contract breach alone does not establish entitlement.';
                 articles[14][1] += '\nMontana enforcement. Where MCA § 28-2-708 applies, the proposed forum is nonexclusive. No term restricts ordinary judicial enforcement of contract rights or shortens the time to enforce them. Preserve any separate arbitration agreement enforceable under Title 27, chapter 5.';
                 articles[15][1] += '\nMontana electronic delivery. Where MCA §§ 30-18-104 and 30-18-107 apply, confirm both parties agree to transact electronically and provide a final record each can print and store at receipt. Preserve required presentation, delivery and formatting rules and each party’s right to decline future electronic transactions.';
+            }
+            if (!st || st.code === 'NE') {
+                articles[2][1] += '\nNebraska trade secret status. Under Neb. Rev. Stat. § 87-502(4), information ascertainable by proper means by others who could derive economic value from it falls outside statutory protection even if difficult to obtain. A confidentiality label alone does not establish a trade secret. Assess contractual duties separately.';
+                articles[8][1] += '\nNebraska protected activity. Where § 48-1114 applies, preserve protected opposition to unlawful practices, refusal to carry out unlawful acts, charges, testimony, assistance and participation without retaliation. Preserve protected inquiries, discussions and disclosures about wages, benefits and other compensation. Pay information alone is not proprietary under § 48-1114(2)(b). Observe the statutory limits on job-related access, disclosure to competitors or the general public, working hours and protected information, subject to applicable state and federal rights.';
+                articles[8][1] += '\nNebraska public records. Where § 84-712.05(3) applies, the lawful custodian may withhold qualifying trade secrets subject to the statutory disclosure limits. For other commercial or proprietary material, assess both competitive advantage from release and absence of public purpose. A private designation alone does not decide access. Make reasonably segregable public portions available on request under § 84-712.06.';
+                articles[12][1] += '\nNebraska remedies. The Nebraska Trade Secrets Act supplies no exemplary damages multiplier or independent attorney-fee award. Any federal enhancement or fee request requires a separate legal basis. Preserve court-ordered safeguards for alleged secrets.';
+                articles[14][1] += '\nNebraska forum. Where §§ 25-414 and 25-415 apply, a proposed court alone does not establish jurisdiction or require exclusive proceedings elsewhere. Preserve statutory safeguards concerning service, convenience, effective relief, consent and fairness.';
+                articles[15][1] += '\nNebraska electronic delivery. Where §§ 86-632 and 86-635 apply, obtain each party’s agreement to transact electronically and provide a final record each recipient can store and print when received. Preserve mandatory presentation and delivery rules and the right to decline future electronic transactions.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

@@ -536,3 +536,21 @@ for (const text of expected) {
         'Montana enforcement','28-2-708','Montana electronic delivery','30-18-107'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const ne = mode.states.find(state=>state.code==='NE');
+assert.match(ne.limitation,/State trade secrets only .*4 years.*reasonable diligence.*87-506/);
+assert.match(ne.venue,/transaction.*25-403\.01/);
+for (const term of ['87-502','87-503','87-504','87-505','87-506','87-507','does not constitute abandonment',
+    'Continuing misappropriation is one claim','five years','25-205','four years','25-206','86-635(3)'])
+    assert.ok(ne.rider.includes(term),term);
+const nebraska = expected.find(text=>text.startsWith('STATE OF NEBRASKA (NE)'));
+assert.ok(nebraska);
+for (const text of expected) {
+    const covered = text===expected[1] || text===nebraska;
+    assert.equal(text.includes(ne.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Nebraska trade secret status','87-502(4)','even if difficult to obtain',
+        'Nebraska protected activity','48-1114(2)(b)','Nebraska public records','84-712.05(3)','84-712.06',
+        'Nebraska remedies','Nebraska forum','25-414 and 25-415','Nebraska electronic delivery','86-632 and 86-635'])
+        assert.equal(articles.includes(term),covered,term);
+}
