@@ -457,3 +457,23 @@ for (const text of expected) {
         'Michigan electronic delivery','450.835 and 450.838'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const mn = mode.states.find(state=>state.code==='MN');
+assert.match(mn.limitation,/State trade secrets only .*3 years.*reasonable diligence.*325C\.06/);
+assert.match(mn.venue,/542\.09.*181\.988/);
+for (const term of ['325C.01','325C.02','325C.03','325C.04','325C.05','325C.06','325C.07',
+    'Lack of express notice alone','twice the paragraph (a) award','Continuing misappropriation is one claim',
+    'six years','541.05','325L.08(c)'])
+    assert.ok(mn.rider.includes(term),term);
+const minnesota = expected.find(text=>text.startsWith('STATE OF MINNESOTA (MN)'));
+assert.ok(minnesota);
+for (const text of expected) {
+    const covered = text===expected[1] || text===minnesota;
+    assert.equal(text.includes(mn.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Minnesota employment mobility','181.9881','Minnesota employee inventions','181.78','statutory written notice at the time of contracting',
+        'Minnesota wage rights','181.172','Minnesota protected reports','181.932','Minnesota government data',
+        'Minnesota employment claims','181.988 only','Minnesota forum','adjudicated in Minnesota under Minnesota law',
+        'Minnesota electronic delivery','325L.08'])
+        assert.equal(articles.includes(term),covered,term);
+}

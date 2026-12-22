@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.22';
+    const version = '2.23';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -522,7 +522,21 @@
                     'Execution. Verify consent, attribution, retention and receipt under MCL 450.835, 450.837 to 450.839, 450.842 and 450.845. Sender interference with storage or printing makes the electronic record unenforceable against the recipient under MCL 450.838(3).'
                 ].join('\n')
             },
-            { code: 'MN', name: 'Minnesota', statute: 'Minnesota Uniform Trade Secrets Act, Minn. Stat. §§ 325C.01 to 325C.08', eSignStatute: 'Minnesota UETA, Minn. Stat. §§ 325L.01 to 325L.19', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'MN', name: 'Minnesota',
+                statute: 'Minnesota Uniform Trade Secrets Act, Minn. Stat. §§ 325C.01 to 325C.07 (short title § 325C.08)',
+                eSignStatute: 'Minnesota Uniform Electronic Transactions Act, Minn. Stat. §§ 325L.01 to 325L.19',
+                limitation: 'State trade secrets only • 3 years from discovery or when reasonable diligence should have revealed the misappropriation (Minn. Stat. § 325C.06)',
+                venue: 'Check defendant residence, where all or part of the cause arose and special rules for corporations and covered employee claims (§§ 542.09 and 181.988, subd. 3).',
+                rider: [
+                    'Minnesota law, if applicable',
+                    'Scope. Minn. Stat. § 325C.01 requires reasonable secrecy efforts and actual or potential independent economic value because others who could benefit do not generally know and cannot readily ascertain the information by proper means. Lack of express notice alone does not defeat protection if the recipient knew or had reason to know the owner expected secrecy. Assess acquisition, use, disclosure, duties, knowledge and consent separately.',
+                    'Relief. Section 325C.02 permits injunctions for actual or threatened misappropriation, affirmative protective measures and, exceptionally, a royalty for future use limited to the permissible prohibition period. Section 325C.03 allows actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized use or disclosure, subject to the inequitable change-of-position exception. For willful and malicious misappropriation a court may add exemplary damages up to twice the paragraph (a) award.',
+                    'Fees and secrecy. Section 325C.04 permits reasonable prevailing-party attorney fees for a bad-faith claim, bad faith seeking or opposing termination of an injunction, or willful and malicious misappropriation. Section 325C.05 requires reasonable judicial protection of alleged secrets.',
+                    'Deadlines. Continuing misappropriation is one claim (§ 325C.06). Section 325C.07 preserves contractual remedies even when based on misappropriation. Ordinary express or implied contract claims generally have six years under § 541.05, subd. 1(1), subject to the UCC and special periods.',
+                    'Execution. Check consent, recognition, attribution, retention and receipt under §§ 325L.05, 325L.07 to 325L.09, 325L.12 and 325L.15. A sender blocking printing or storage cannot enforce that electronic record against the recipient (§ 325L.08(c)).'
+                ].join('\n')
+            },
             { code: 'MS', name: 'Mississippi', statute: 'Mississippi Uniform Trade Secrets Act, Miss. Code Ann. §§ 75-26-1 to 75-26-19', eSignStatute: 'Mississippi UETA, Miss. Code Ann. §§ 75-12-1 to 75-12-39', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MO', name: 'Missouri', statute: 'Missouri Uniform Trade Secrets Act, Mo. Rev. Stat. §§ 417.450 to 417.467', eSignStatute: 'Missouri UETA, Mo. Rev. Stat. §§ 432.200 to 432.295', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MT', name: 'Montana', statute: 'Montana Uniform Trade Secrets Act, Mont. Code Ann. §§ 30-14-401 to 30-14-409', eSignStatute: 'Montana UETA, MCA §§ 30-18-101 to 30-18-118', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -657,6 +671,16 @@
                 articles[8][1] += '\nMichigan public records. A confidentiality label alone creates no exemption. MCL 15.243(1)(f) allows withholding only for qualifying voluntary policy submissions meeting its authorized confidentiality and public description requirements. That exemption excludes submissions required by law or as a condition of a government contract, license or other benefit. Separate exempt material and release nonexempt portions as MCL 15.244 requires.';
                 articles[12][1] += '\nMichigan damages. MCL 445.1904 supplies no exemplary damages multiplier. Any federal enhancement depends on a separate federal basis and its own requirements.';
                 articles[15][1] += '\nMichigan electronic delivery. Where MCL 450.835 and 450.838 apply, obtain each party’s agreement to transact electronically and provide a final copy each recipient can print and save when received. Preserve mandatory delivery and format rules and each party’s choice for future transactions.';
+            }
+            if (!st || st.code === 'MN') {
+                articles[2][1] += '\nMinnesota employment mobility. Where Minn. Stat. § 181.988 applies, this agreement imposes no restriction on competing work after employment, including for covered independent contractors. Where § 181.9881 applies, no term restricts a customer from directly or indirectly soliciting or hiring a service provider’s employees or contractors.';
+                articles[6][1] += '\nMinnesota employee inventions. Where Minn. Stat. § 181.78 applies, the output transfer excludes employee invention rights. This agreement requires no assignment or offer to assign employee inventions. Any separate covered employment agreement must preserve the statutory exclusions and the employer must provide the statutory written notice at the time of contracting.';
+                articles[8][1] += '\nMinnesota wage rights. Under Minn. Stat. § 181.172, employees may disclose their own wages and discuss another employee’s voluntarily disclosed wages without waiver or retaliation. Preserve statutory limits concerning protected information and disclosure of others’ wages to competitors, as well as independent federal rights.';
+                articles[8][1] += '\nMinnesota protected reports. Under Minn. Stat. §§ 181.931 and 181.932, preserve good-faith reports of actual, suspected or planned violations to an employer, government body or law enforcement, requested public inquiries, qualifying refusals and other protected communications without retaliation. This agreement adds no prior approval requirement. Preserve statutory limits on knowingly or recklessly false statements, legally protected data and confidential communications.';
+                articles[8][1] += '\nMinnesota government data. Where Minn. Stat. § 13.37 applies, qualifying trade secret data about individuals are private and qualifying trade secret data about others are nonpublic. A confidentiality label alone does not establish that classification or override legally required access.';
+                articles[13][1] += '\nMinnesota employment claims. For claims under Minn. Stat. § 181.988 only, no employer may require an employee who primarily resides and works in Minnesota, as a condition of employment, to surrender Minnesota substantive protections for a controversy arising there.';
+                articles[14][1] += '\nMinnesota forum. Under § 181.988, subd. 3, employees who primarily reside and work in Minnesota cannot be required as a condition of employment to litigate or arbitrate a Minnesota claim under that section outside Minnesota. The employee may void a prohibited choice of forum or law at any time. If voided at the employee’s request, the matter must be adjudicated in Minnesota under Minnesota law.';
+                articles[15][1] += '\nMinnesota electronic delivery. Where Minn. Stat. §§ 325L.05 and 325L.08 apply, obtain both parties’ agreement to transact electronically and give each recipient a final record it can save and print when received. Preserve mandatory delivery and format rules and each party’s right to decline electronic handling of other transactions.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;
