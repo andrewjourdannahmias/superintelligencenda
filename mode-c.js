@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.42';
+    const version = '2.43';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -805,7 +805,20 @@
                     'Procedure. Review the grounds for extending an injunction after secrecy ends, including residual commercial advantage, deterrence of willful and malicious misconduct or improper loss of secrecy. Distinguish exceptional royalty conditions on future use from a damages royalty (§§ 47-25-1703 and 47-25-1704).'
                 ].join('\n')
             },
-            { code: 'TX', name: 'Texas', statute: 'Texas Uniform Trade Secrets Act (TUTSA), Tex. Civ. Prac. & Rem. Code §§ 134A.001 to 134A.008', eSignStatute: 'Texas UETA, Tex. Bus. & Com. Code §§ 322.001 to 322.021', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'TX', name: 'Texas',
+                statute: 'Texas Uniform Trade Secrets Act (TUTSA), Tex. Civ. Prac. & Rem. Code §§ 134A.001 to 134A.008',
+                eSignStatute: 'Texas UETA, Tex. Bus. & Com. Code §§ 322.001 to 322.021',
+                limitation: 'File within 3 years after discovery or when reasonable diligence would have revealed the misappropriation. Continuing misappropriation is one cause of action and does not restart the period (Civil Practice and Remedies Code § 16.010).',
+                venue: 'Under Civil Practice and Remedies Code § 15.002, check special rules, substantial events or omissions, individual defendant residence at accrual or entity defendant principal office in Texas. Plaintiff residence at accrual is a fallback only.',
+                rider: [
+                    'Texas law, if applicable',
+                    'Claims. Section 134A.007 displaces conflicting Texas civil remedies for trade secret misappropriation. It preserves contractual remedies, independent civil remedies, criminal remedies and public information disclosure law.',
+                    'Timing. The residual period for ordinary contract claims is four years from accrual absent a specific period (§ 16.051). Section 16.070 generally voids contractual suit periods shorter than two years. Check the business sale exception. Under § 16.071, a damages notice required before suit must generally be reasonable and allow at least 90 days. Check special exceptions.',
+                    'Court filings. Under § 134A.0065, distinguish filings involving your own alleged trade secret from another person’s. Follow notice, affidavit or statement, sealed delivery and service requirements. An alleged secret holder receiving subsection (b) notice must file the required affidavit within 14 days after receipt. If late, the document is treated as public until the affidavit is filed.',
+                    'Public employees. Under Government Code §§ 554.005 and 554.006, check the 90-day grievance and suit deadlines from the violation or reasonably diligent discovery. Initiate the applicable procedure before suit. Account for excluded time and the election if no final decision issues before day 61.'
+                ].join('\n')
+            },
             { code: 'UT', name: 'Utah', statute: 'Utah Uniform Trade Secrets Act, Utah Code Ann. §§ 13-24-1 to 13-24-9', eSignStatute: 'Utah UETA, Utah Code Ann. §§ 46-4-101 to 46-4-503', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'VT', name: 'Vermont', statute: 'Vermont Uniform Trade Secrets Act, 9 V.S.A. §§ 4601 to 4609 & 12 V.S.A. § 523', eSignStatute: 'Vermont UETA, 9 V.S.A. §§ 270 to 290', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'VA', name: 'Virginia', statute: 'Virginia Uniform Trade Secrets Act (VUTSA), Va. Code Ann. §§ 59.1-336 to 59.1-343', eSignStatute: 'Virginia UETA, Va. Code Ann. §§ 59.1-479 to 59.1-497', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -1075,6 +1088,14 @@
                 articles[10][1] += '\nTennessee duration. A contractual duty to maintain trade secret confidentiality or limit trade secret use does not fail solely because it lacks a time or geographic limit (§ 47-25-1708(b)(1)). This rule does not confer trade secret status on all confidential information.';
                 articles[12][1] += '\nTennessee remedies. Courts may enjoin actual or threatened misappropriation and must reasonably protect alleged secrets in litigation (§§ 47-25-1703 and 47-25-1706). Subject to equitable limits, damages may include actual loss plus unjust enrichment not already counted, or an alternative reasonable royalty for unauthorized disclosure or use. For willful and malicious misappropriation, courts may award exemplary damages up to twice the § 47-25-1704(a) award. Section 47-25-1705 permits reasonable prevailing-party attorney fees for that misconduct, a bad-faith claim or bad faith in seeking or resisting termination of an injunction.';
                 articles[15][1] += '\nTennessee electronic records. Verify agreement to transact electronically, signing intent and attribution. Provide each recipient an accurate record they can save and print at receipt and retrieve later. A sender who inhibits saving or printing cannot enforce that electronic record against the recipient (§§ 47-10-105, 47-10-107 to 47-10-109 and 47-10-112).';
+            }
+            if (!st || st.code === 'TX') {
+                articles[2][1] += '\nTexas trade secrets. Under § 134A.002, the owner must take reasonable secrecy measures. Information must derive actual or potential independent economic value from being neither generally known nor readily ascertainable through proper means by others who could benefit. Proper means include independent development and, unless prohibited, reverse engineering of lawfully acquired products or devices.';
+                articles[2][1] += '\nTexas worker mobility. This agreement creates no noncompete. Review separate covenants under Business and Commerce Code §§ 15.50 and 15.501 for an otherwise enforceable agreement, reasonable limits on time, area and activity, necessity and any health care restrictions.';
+                articles[8][1] += '\nTexas public employees. Preserve protection against adverse personnel action for good-faith reports to an appropriate law enforcement authority of legal violations by the employing state or local government entity or another public employee (Government Code § 554.002).';
+                articles[8][1] += '\nTexas public information. A trade secret claim requires specific factual evidence under Government Code § 552.110(b), subject to § 552.0222. On receiving § 552.305(d) notice, submit withholding reasons and supporting material to the attorney general within a reasonable time, no later than the tenth business day after receipt.';
+                articles[12][1] += '\nTexas remedies. Under §§ 134A.003 to 134A.006, injunctions may address actual or threatened misappropriation while preserving use of general knowledge, skill and experience acquired during employment. Courts must reasonably protect alleged secrets in litigation. Damages may include actual loss and any unjust enrichment not counted in that loss, or an alternative reasonable royalty for unauthorized use or disclosure. Clear and convincing proof of willful and malicious misappropriation permits exemplary damages up to twice the § 134A.004(a) award. Courts may award reasonable prevailing-party attorney fees for such misconduct, a bad-faith claim or bad faith in seeking or resisting injunction termination.';
+                articles[15][1] += '\nTexas electronic records. Confirm agreement to transact electronically, signing intent and attribution. Give each recipient an accurate record they can print and save at receipt and retrieve later. A sender who inhibits printing or storage cannot enforce that electronic record against the recipient (Business and Commerce Code §§ 322.005, 322.007 to 322.009 and 322.012).';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';

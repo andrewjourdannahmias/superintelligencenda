@@ -841,3 +841,22 @@ for (const text of expected) {
         'twice the § 47-25-1704(a) award','Tennessee electronic records','47-10-112'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const tx = mode.states.find(state=>state.code==='TX');
+assert.match(tx.statute,/134A\.001 to 134A\.008/);
+assert.match(tx.eSignStatute,/322\.001 to 322\.021/);
+assert.match(tx.limitation,/3 years.*reasonable diligence.*one cause of action.*16\.010/);
+assert.ok(tx.venue.includes('15.002'));
+for (const term of ['134A.007','four years','16.051','16.070','16.071','134A.0065','14 days','554.006','day 61'])
+    assert.ok(tx.rider.includes(term),term);
+const texas = expected.find(text=>text.startsWith('STATE OF TEXAS (TX)'));
+assert.ok(texas);
+for (const text of expected) {
+    const covered = text===expected[1] || text===texas;
+    assert.equal(text.includes(tx.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Texas trade secrets','Texas worker mobility','Texas public employees',
+        'Texas public information','552.110(b)','Texas remedies','twice the § 134A.004(a) award',
+        'Texas electronic records','322.012'])
+        assert.equal(articles.includes(term),covered,term);
+}
