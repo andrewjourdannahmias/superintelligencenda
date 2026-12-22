@@ -938,3 +938,22 @@ for (const text of expected) {
         'Washington electronic records','1.80.110'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const wv = mode.states.find(state=>state.code==='WV');
+assert.match(wv.statute,/47-22-1 to 47-22-10/);
+assert.match(wv.eSignStatute,/39A-1-1 to 39A-1-17/);
+assert.match(wv.limitation,/3 years.*reasonable diligence.*one claim.*47-22-6/);
+assert.match(wv.venue,/56-1-1.*nonresident plaintiffs.*affidavit/);
+for (const term of ['47-22-7','55-2-6','ten years','five years','6C-1-4','two years'])
+    assert.ok(wv.rider.includes(term),term);
+const westVirginia = expected.find(text=>text.startsWith('STATE OF WEST VIRGINIA (WV)'));
+assert.ok(westVirginia);
+for (const text of expected) {
+    const covered = text===expected[1] || text===westVirginia;
+    assert.equal(text.includes(wv.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['West Virginia statutory protection','West Virginia public employees','6C-1-3',
+        'West Virginia public records','29B-1-4(a)(1)','West Virginia statutory remedies',
+        'twice the § 47-22-3(a) award','West Virginia electronic delivery','39A-1-12'])
+        assert.equal(articles.includes(term),covered,term);
+}

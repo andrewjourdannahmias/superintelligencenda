@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.47';
+    const version = '2.48';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -871,7 +871,19 @@
                     'Employment. Washington law governs nondisclosure and nondisparagement terms signed by Washington residents covered by RCW 49.44.211(9). Check the limited retroactivity rule for agreements predating June 9, 2022. Review any separate restraint under RCW 49.62.010.'
                 ].join('\n')
             },
-            { code: 'WV', name: 'West Virginia', statute: 'West Virginia Uniform Trade Secrets Act, W. Va. Code §§ 47-22-1 to 47-22-10', eSignStatute: 'West Virginia UETA, W. Va. Code §§ 39A-1-1 to 39A-1-17', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'WV', name: 'West Virginia',
+                statute: 'West Virginia Uniform Trade Secrets Act, W. Va. Code §§ 47-22-1 to 47-22-10',
+                eSignStatute: 'West Virginia UETA, W. Va. Code §§ 39A-1-1 to 39A-1-17',
+                limitation: 'File within 3 years after discovery or when reasonable diligence would have revealed the misappropriation. Continuing misappropriation is one claim (§ 47-22-6).',
+                venue: 'Check special rules, then defendant residence, where the claim arose, corporate venue and transfer (§ 56-1-1). For nonresident plaintiffs, check substantial in-state conduct, the West Virginia defendant exception and any required jurisdictional affidavit with the complaint.',
+                rider: [
+                    'West Virginia law, if applicable',
+                    'Claims. Section 47-22-7 displaces conflicting state civil remedies for trade secret misappropriation but preserves contractual remedies, independent civil remedies and criminal remedies. Check § 47-22-10 for misuse beginning before July 1, 1986.',
+                    'Timing. For money claims under § 55-2-6, generally allow ten years from accrual for sealed writings or written contracts signed by the party to be charged or its agent. Other express or implied contracts generally have five years. Check special statutes and account rules.',
+                    'Public employment. Section 6C-1-4 allows two years from the alleged violation to sue for injunctive relief, damages or both. Check public-body status, reporting requirements and civil service grievance options.'
+                ].join('\n')
+            },
             { code: 'WI', name: 'Wisconsin', statute: 'Wisconsin Uniform Trade Secrets Act, Wis. Stat. § 134.90', eSignStatute: 'Wisconsin UETA, Wis. Stat. §§ 137.11 to 137.26', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'WY', name: 'Wyoming', statute: 'Wyoming Uniform Trade Secrets Act, Wyo. Stat. Ann. §§ 40-24-101 to 40-24-110', eSignStatute: 'Wyoming UETA, Wyo. Stat. Ann. §§ 40-21-101 to 40-21-119', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' }
         ];
@@ -1176,6 +1188,13 @@
                 articles[8][1] += '\nWashington public records. Check the applicable exemption for each submission. Do not assume advance notice of release. For judicial relief, promptly assess the motion, affidavit, public interest and irreparable harm requirements of RCW 42.56.540.';
                 articles[12][1] += '\nWashington remedies. Courts may enjoin actual or threatened misappropriation. If prohibiting future use is unreasonable, an injunction may condition that use on royalties for no longer than the permissible prohibition period. Recoverable damages include actual loss and unjust enrichment not already counted. For willful and malicious misappropriation, courts may award exemplary damages up to twice the RCW 19.108.030(1) award. Reasonable prevailing-party attorney fees are discretionary for such misconduct, a bad-faith claim or bad faith in seeking or resisting injunction termination. Courts must reasonably protect alleged secrets in litigation (RCW 19.108.020 to 19.108.050).';
                 articles[15][1] += '\nWashington electronic records. Confirm consent to transact electronically, signing intent and attribution. Give each recipient an accurate record they can print and save upon receipt and retrieve later. A sender who inhibits printing or saving cannot enforce that electronic record against the recipient (RCW 1.80.040, 1.80.060 to 1.80.080 and 1.80.110).';
+            }
+            if (!st || st.code === 'WV') {
+                articles[2][1] += '\nWest Virginia statutory protection. Under § 47-22-1, a trade secret must derive actual or potential independent economic value from being neither generally known nor readily ascertainable by proper means to others who could benefit. Reasonable secrecy efforts are required. Assess improper means, duties, consent and knowledge or reason to know for each acquisition, disclosure or use.';
+                articles[8][1] += '\nWest Virginia public employees. Preserve protection against retaliation for covered good-faith reports or impending reports of wrongdoing or waste to the employer or an appropriate authority, including reports made on an employee’s behalf. Preserve participation requested or subpoenaed by an appropriate authority in investigations, hearings, inquiries or court actions (§§ 6C-1-2 and 6C-1-3).';
+                articles[8][1] += '\nWest Virginia public records. Assess the specific trade secret exemption in § 29B-1-4(a)(1) before submitting information to a public body. Document limited knowledge, commercial value and competitive advantage. A confidentiality label alone does not determine disclosure.';
+                articles[12][1] += '\nWest Virginia statutory remedies. Courts may enjoin actual or threatened misappropriation and must reasonably safeguard alleged trade secrets during litigation (§§ 47-22-2 and 47-22-5). Subject to equitable limits, damages may include actual loss and unjust enrichment caused by misuse, or an alternative reasonable royalty for unauthorized use or disclosure. For willful and malicious misappropriation, the court may award exemplary damages up to twice the § 47-22-3(a) award, subject to applicable law. Section 47-22-4 permits reasonable prevailing-party attorney fees for that misconduct, a bad-faith claim or bad faith in seeking or resisting injunction termination.';
+                articles[15][1] += '\nWest Virginia electronic delivery. Verify agreement to transact electronically, signing intent and attribution. Provide each recipient an accurate record they can print and save upon receipt and retrieve later. A sender who inhibits saving or printing cannot enforce the electronic record against that recipient (§§ 39A-1-5, 39A-1-7 to 39A-1-9 and 39A-1-12).';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';
