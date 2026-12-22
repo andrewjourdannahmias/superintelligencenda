@@ -918,3 +918,23 @@ for (const text of expected) {
         'Virginia electronic records','Electronic payment alone does not establish consent','59.1-483'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const wa = mode.states.find(state=>state.code==='WA');
+assert.match(wa.statute,/19\.108\.010 to 19\.108\.930/);
+assert.match(wa.eSignStatute,/1\.80\.010 to 1\.80\.900/);
+assert.match(wa.limitation,/3 years.*reasonable diligence.*one claim.*19\.108\.060/);
+assert.ok(wa.venue.includes('4.12.025'));
+for (const term of ['19.108.900','six years','three years','4.16.080','49.44.211(9)','49.62.010'])
+    assert.ok(wa.rider.includes(term),term);
+const washington = expected.find(text=>text.startsWith('STATE OF WASHINGTON (WA)'));
+assert.ok(washington);
+for (const text of expected) {
+    const covered = text===expected[1] || text===washington;
+    assert.equal(text.includes(wa.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Washington trade secrets','Washington employee invention notice','49.44.150',
+        'Washington workplace disclosures','existence of a related settlement','Washington wages',
+        'Washington public records','42.56.540','Washington remedies','twice the RCW 19.108.030(1) award',
+        'Washington electronic records','1.80.110'])
+        assert.equal(articles.includes(term),covered,term);
+}
