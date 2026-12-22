@@ -898,3 +898,23 @@ for (const text of expected) {
         'must award a substantially prevailing party','4603(b)','Vermont electronic records','287 and 288'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const va = mode.states.find(state=>state.code==='VA');
+assert.match(va.statute,/59\.1-336 to 59\.1-343/);
+assert.match(va.eSignStatute,/59\.1-479 to 59\.1-497/);
+assert.match(va.limitation,/3 years.*reasonable diligence.*one claim.*59\.1-340/);
+assert.ok(va.venue.includes('8.01-262'));
+for (const term of ['59.1-341','five years','three years','from breach','8.01-246','40.1-27.3(C)','one year','40.1-28.7:8'])
+    assert.ok(va.rider.includes(term),term);
+const virginia = expected.find(text=>text.startsWith('STATE OF VIRGINIA (VA)'));
+assert.ok(virginia);
+for (const text of expected) {
+    const covered = text===expected[1] || text===virginia;
+    assert.equal(text.includes(va.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Virginia trade secrets','Virginia workplace disclosures','40.1-28.01',
+        '40.1-28.7:9','Virginia protected activity','Virginia public procurement','2.2-4342(F)',
+        'Virginia remedies','lesser of twice the § 59.1-338(A) award or $350,000','59.1-338.1',
+        'Virginia electronic records','Electronic payment alone does not establish consent','59.1-483'])
+        assert.equal(articles.includes(term),covered,term);
+}
