@@ -477,3 +477,23 @@ for (const text of expected) {
         'Minnesota electronic delivery','325L.08'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const ms = mode.states.find(state=>state.code==='MS');
+assert.match(ms.limitation,/State trade secrets only .*3 years.*reasonable diligence.*75-26-13/);
+assert.match(ms.venue,/circuit court.*11-11-3/);
+for (const term of ['75-26-3','75-26-5','75-26-7','75-26-9','75-26-11','75-26-13','75-26-15',
+    'Continuing misappropriation is one claim','unwritten employment contracts generally have one year',
+    '15-1-49','15-1-29','75-12-15(c)'])
+    assert.ok(ms.rider.includes(term),term);
+const mississippi = expected.find(text=>text.startsWith('STATE OF MISSISSIPPI (MS)'));
+assert.ok(mississippi);
+for (const text of expected) {
+    const covered = text===expected[1] || text===mississippi;
+    assert.equal(text.includes(ms.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Mississippi reverse engineering','Mississippi public employees','25-9-171',
+        'Mississippi public records','25-61-9','within 21 days after notice','petitions chancery court',
+        'Mississippi exemplary damages','75-26-7(2)','Mississippi filing periods','§ 15-1-5 applies',
+        'Mississippi electronic delivery','75-12-15'])
+        assert.equal(articles.includes(term),covered,term);
+}

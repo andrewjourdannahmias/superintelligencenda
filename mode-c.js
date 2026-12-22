@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.23';
+    const version = '2.24';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -537,7 +537,21 @@
                     'Execution. Check consent, recognition, attribution, retention and receipt under §§ 325L.05, 325L.07 to 325L.09, 325L.12 and 325L.15. A sender blocking printing or storage cannot enforce that electronic record against the recipient (§ 325L.08(c)).'
                 ].join('\n')
             },
-            { code: 'MS', name: 'Mississippi', statute: 'Mississippi Uniform Trade Secrets Act, Miss. Code Ann. §§ 75-26-1 to 75-26-19', eSignStatute: 'Mississippi UETA, Miss. Code Ann. §§ 75-12-1 to 75-12-39', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'MS', name: 'Mississippi',
+                statute: 'Mississippi Uniform Trade Secrets Act, Miss. Code Ann. §§ 75-26-1 to 75-26-19',
+                eSignStatute: 'Mississippi Uniform Electronic Transactions Act, Miss. Code Ann. §§ 75-12-1 to 75-12-39',
+                limitation: 'State trade secrets only • 3 years from discovery or when reasonable diligence should have revealed the misappropriation (§ 75-26-13)',
+                venue: 'For circuit court, check defendant residence, corporate principal place of business or substantial acts, omissions or injury-causing events (§ 11-11-3). Verify special venue separately.',
+                rider: [
+                    'Mississippi law, if applicable',
+                    'Scope. Under Miss. Code Ann. § 75-26-3, information requires reasonable secrecy measures and independent actual or potential economic value because those who could benefit do not generally know and cannot readily ascertain it by proper means. Evaluate acquisition, disclosure or use, knowledge, duties and consent separately.',
+                    'Relief. Section 75-26-5 permits injunctions for actual or threatened misappropriation, affirmative protection and, exceptionally, a future-use royalty for no longer than the permissible prohibition. Section 75-26-7 allows actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized use or disclosure, subject to the inequitable change-of-position exception.',
+                    'Fees and secrecy. Section 75-26-9 permits discretionary reasonable prevailing-party attorney fees for a bad-faith claim, bad faith seeking or opposing termination of an injunction, or willful and malicious misappropriation. Section 75-26-11 requires reasonable judicial protection of alleged trade secrets.',
+                    'Deadlines. Continuing misappropriation is one claim (§ 75-26-13). Section 75-26-15 preserves contractual remedies even when based on misappropriation. From accrual, ordinary written and unwritten contract claims generally have three years, but unwritten employment contracts generally have one year (§§ 15-1-49 and 15-1-29). Check special statutes and UCC rules.',
+                    'Execution. Verify consent, recognition, attribution, retention and receipt under §§ 75-12-9, 75-12-13, 75-12-15, 75-12-17, 75-12-23 and 75-12-29. A sender blocking storage or printing cannot enforce the electronic record against that recipient (§ 75-12-15(c)).'
+                ].join('\n')
+            },
             { code: 'MO', name: 'Missouri', statute: 'Missouri Uniform Trade Secrets Act, Mo. Rev. Stat. §§ 417.450 to 417.467', eSignStatute: 'Missouri UETA, Mo. Rev. Stat. §§ 432.200 to 432.295', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MT', name: 'Montana', statute: 'Montana Uniform Trade Secrets Act, Mont. Code Ann. §§ 30-14-401 to 30-14-409', eSignStatute: 'Montana UETA, MCA §§ 30-18-101 to 30-18-118', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NE', name: 'Nebraska', statute: 'Nebraska Trade Secrets Act, Neb. Rev. Stat. §§ 87-501 to 87-507', eSignStatute: 'Nebraska UETA, Neb. Rev. Stat. §§ 86-612 to 86-643', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -681,6 +695,14 @@
                 articles[13][1] += '\nMinnesota employment claims. For claims under Minn. Stat. § 181.988 only, no employer may require an employee who primarily resides and works in Minnesota, as a condition of employment, to surrender Minnesota substantive protections for a controversy arising there.';
                 articles[14][1] += '\nMinnesota forum. Under § 181.988, subd. 3, employees who primarily reside and work in Minnesota cannot be required as a condition of employment to litigate or arbitrate a Minnesota claim under that section outside Minnesota. The employee may void a prohibited choice of forum or law at any time. If voided at the employee’s request, the matter must be adjudicated in Minnesota under Minnesota law.';
                 articles[15][1] += '\nMinnesota electronic delivery. Where Minn. Stat. §§ 325L.05 and 325L.08 apply, obtain both parties’ agreement to transact electronically and give each recipient a final record it can save and print when received. Preserve mandatory delivery and format rules and each party’s right to decline electronic handling of other transactions.';
+            }
+            if (!st || st.code === 'MS') {
+                articles[3][1] += '\nMississippi reverse engineering. Where Mississippi law applies, assess whether the information is readily ascertainable by proper means, including lawful reverse engineering. A contractual restriction alone does not establish statutory trade secret status. Preserve independently enforceable use restrictions.';
+                articles[8][1] += '\nMississippi public employees. Where Miss. Code Ann. §§ 25-9-171 to 25-9-175 apply, preserve the right to testify or provide information to a state investigative body, under oath or otherwise, without prior contractual notice, permission or retaliation. Preserve protections for covered perceived whistleblowers. This agreement does not excuse knowingly and intentionally false information.';
+                articles[8][1] += '\nMississippi public records. Under § 25-61-9, for covered third-party records containing trade secrets or confidential commercial or financial information, the public body must notify the third party before access and release the records within 21 days after notice unless the third party timely petitions chancery court for a protective order. The petitioner must notify the requester under the applicable civil rules. Preserve access to nonexempt portions and mandatory procurement disclosures. A confidentiality designation alone cannot prevent release.';
+                articles[12][1] += '\nMississippi exemplary damages. For willful and malicious misappropriation, § 75-26-7(2) permits a discretionary award without specifying a multiplier. The federal multiplier does not set the state award. All applicable limits and procedures remain in force.';
+                articles[14][1] += '\nMississippi filing periods. Where § 15-1-5 applies, no term alters any limitation period prescribed by Mississippi Code Title 15, Chapter 1.';
+                articles[15][1] += '\nMississippi electronic delivery. Where §§ 75-12-9 and 75-12-15 apply, obtain each party’s agreement to transact electronically and provide a final record each recipient can print and save when received. Preserve mandatory delivery and format requirements and each party’s choice for other transactions.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;
