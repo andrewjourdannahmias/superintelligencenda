@@ -803,3 +803,22 @@ for (const text of expected) {
         'South Carolina electronic records','26-6-120'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const sd = mode.states.find(state=>state.code==='SD');
+assert.match(sd.statute,/37-29-1 to 37-29-11/);
+assert.match(sd.eSignStatute,/53-12-17.*53-12-19.*53-12-25/);
+assert.match(sd.limitation,/3 years.*reasonable diligence.*one claim.*37-29-6/);
+assert.ok(sd.venue.includes('15-5-6'));
+for (const term of ['37-29-7','six years','15-2-13(1)','two-year limit','53-9-11.2'])
+    assert.ok(sd.rider.includes(term),term);
+const southDakota = expected.find(text=>text.startsWith('STATE OF SOUTH DAKOTA (SD)'));
+assert.ok(southDakota);
+for (const text of expected) {
+    const covered = text===expected[1] || text===southDakota;
+    assert.equal(text.includes(sd.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['South Dakota trade secrets','South Dakota mobility','South Dakota public employees',
+        'South Dakota public records','1-27-1.5(3)','South Dakota remedies','twice the § 37-29-3(a) award',
+        'South Dakota enforcement','South Dakota electronic records','53-12-19'])
+        assert.equal(articles.includes(term),covered,term);
+}

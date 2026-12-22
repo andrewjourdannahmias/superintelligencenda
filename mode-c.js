@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.40';
+    const version = '2.41';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -779,7 +779,19 @@
                     'Public employees. Check the 180-day reporting rule in § 8-27-10(4)(a), separate legislative testimony route, qualifying adverse actions, exhaustion, prior findings and one-year filing rule in § 8-27-30. The chapter excludes nonpublic private corporations (§ 8-27-50).'
                 ].join('\n')
             },
-            { code: 'SD', name: 'South Dakota', statute: 'South Dakota Uniform Trade Secrets Act, S.D. Codified Laws §§ 37-29-1 to 37-29-11', eSignStatute: 'South Dakota UETA, SDCL §§ 53-12-1 to 53-12-50', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'SD', name: 'South Dakota',
+                statute: 'South Dakota Uniform Trade Secrets Act, S.D. Codified Laws §§ 37-29-1 to 37-29-11',
+                eSignStatute: 'South Dakota Electronic Transactions, SDCL ch. 53-12, especially §§ 53-12-8, 53-12-13, 53-12-17, 53-12-19, 53-12-21 and 53-12-25',
+                limitation: 'File within 3 years after discovery or when reasonable diligence would have revealed the misappropriation. Continuing misappropriation is one claim (§ 37-29-6).',
+                venue: 'Check special rules including § 15-5-8 for property damage or conversion. Under § 15-5-6, generally use a defendant’s county of residence at commencement. If none resides in the state, the plaintiff may designate a county subject to transfer.',
+                rider: [
+                    'South Dakota law, if applicable',
+                    'Claims. Section 37-29-7 displaces conflicting state civil remedies for trade secret misappropriation. It preserves contractual remedies, other civil remedies independent of misappropriation and criminal remedies.',
+                    'Timing. Ordinary contract claims generally have six years from accrual, subject to special statutes and the exceptions in § 15-2-13(1).',
+                    'Employment. Check any separate employee covenant under § 53-9-11 for agreement timing, the two-year limit, geographic scope, existing customers and continued business. Review § 53-9-11.2 separately for practitioners and community services providers.'
+                ].join('\n')
+            },
             { code: 'TN', name: 'Tennessee', statute: 'Tennessee Uniform Trade Secrets Act, Tenn. Code Ann. §§ 47-25-1701 to 47-25-1709', eSignStatute: 'Tennessee UETA, T.C.A. §§ 47-10-101 to 47-10-123', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'TX', name: 'Texas', statute: 'Texas Uniform Trade Secrets Act (TUTSA), Tex. Civ. Prac. & Rem. Code §§ 134A.001 to 134A.008', eSignStatute: 'Texas UETA, Tex. Bus. & Com. Code §§ 322.001 to 322.021', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'UT', name: 'Utah', statute: 'Utah Uniform Trade Secrets Act, Utah Code Ann. §§ 13-24-1 to 13-24-9', eSignStatute: 'Utah UETA, Utah Code Ann. §§ 46-4-101 to 46-4-503', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -1035,6 +1047,15 @@
                 articles[12][1] += '\nSouth Carolina remedies. Courts may enjoin actual or threatened misappropriation (§ 39-8-50). Assess actual loss or nonduplicative unjust enrichment, or a reasonable royalty as an alternative for unauthorized use or disclosure. Prejudicial reliance before notice may reduce recovery. For willful, wanton or reckless disregard of the claimant’s rights, the court may award separate exemplary damages up to twice the § 39-8-40(A) award. Section 39-8-80 permits reasonable prevailing-party attorney fees for willful misappropriation, a bad-faith claim or bad faith in seeking or resisting termination of an injunction.';
                 articles[14][1] += '\nSouth Carolina forum. Section 15-7-120 preserves statutory venue alternatives despite a conflicting contract term. Before any separate arbitration election, review out-of-state hearing limits, the first-page notice rule and exceptions under § 15-48-10, and controlling federal law.';
                 articles[15][1] += '\nSouth Carolina electronic records. Confirm agreement to transact electronically, intent and attribution. Consent does not waive the right to decline electronic means for other transactions. Provide each recipient an accurate record they can print and save upon receipt and access later. A sender who prevents storage or printing cannot enforce the record against that recipient (§§ 26-6-50, 26-6-70 to 26-6-90 and 26-6-120).';
+            }
+            if (!st || st.code === 'SD') {
+                articles[2][1] += '\nSouth Dakota trade secrets. Section 37-29-1 requires actual or potential independent economic value from information being neither generally known nor readily ascertainable by proper means to others who could benefit. Reasonable secrecy measures are required. Assess improper acquisition, unauthorized disclosure or use, consent, duties and knowledge or reason to know.';
+                articles[2][1] += '\nSouth Dakota mobility. These terms impose no noncompete or customer solicitation ban. Section 53-9-8 generally voids restraints on a lawful profession, trade or business to that extent, subject to statutory exceptions.';
+                articles[8][1] += '\nSouth Dakota public employees. Preserve good-faith reports to appropriate authorities of actual or suspected legal or rule violations, abuse of funds or authority, or substantial and specific public health or safety dangers without retaliation. Section 3-16-9 excludes legally prohibited reports and reports known to be false or made with reckless disregard for truth.';
+                articles[8][1] += '\nSouth Dakota public records. Identify the trade secret or other qualifying proprietary or commercial material and document the basis for excluding it from public inspection under § 1-27-1.5(3). A confidentiality label alone does not determine disclosure.';
+                articles[12][1] += '\nSouth Dakota remedies. Courts may enjoin actual or threatened misappropriation and must reasonably safeguard alleged secrets in litigation (§§ 37-29-2 and 37-29-5). Subject to equitable limits, damages may include actual loss plus unjust enrichment not already counted, or an alternative reasonable royalty for unauthorized use or disclosure. For willful and malicious misappropriation the court may award additional exemplary damages up to twice the § 37-29-3(a) award. Section 37-29-4 permits reasonable prevailing-party attorney fees for such misconduct, a bad-faith claim or bad faith in seeking or opposing termination of an injunction.';
+                articles[14][1] += '\nSouth Dakota enforcement. Section 53-9-6 generally voids contractual limits on ordinary judicial enforcement or the time to enforce rights. Check authorized arbitration and surety exceptions. A venue stipulation outside the choices listed in § 15-5-6 requires a court order addressing juror fees and mileage.';
+                articles[15][1] += '\nSouth Dakota electronic records. Verify consent to electronic dealings, signing intent and attribution. Give each recipient an accurate record they can print and save on receipt and retrieve later. A sender who inhibits printing or storage cannot enforce that record against the recipient (§§ 53-12-8, 53-12-13, 53-12-17, 53-12-19, 53-12-21 and 53-12-25).';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';
