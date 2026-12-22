@@ -976,3 +976,27 @@ for (const text of expected) {
         'twice the subsection (4)(a) award','§ 137.16(3)'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const wy = mode.states.find(state=>state.code==='WY');
+assert.ok(wy.statute.includes('40-24-110'));
+assert.ok(wy.eSignStatute.includes('40-21-119'));
+assert.match(wy.limitation,/4 years.*reasonable diligence.*one claim.*10 years for written.*8 years for unwritten/);
+for (const term of ['1-5-105','1-5-107','1-5-108']) assert.ok(wy.venue.includes(term),term);
+for (const term of ['40-24-107','July 1, 2025','1-23-108','6-3-501(a)(xi)','16-4-203(d)(v)','40-21-108'])
+    assert.ok(wy.rider.includes(term),term);
+const wyoming = expected.find(text=>text.startsWith('STATE OF WYOMING (WY)'));
+assert.ok(wyoming);
+for (const text of expected) {
+    const covered = text===expected[1] || text===wyoming;
+    assert.equal(text.includes(wy.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Wyoming trade secrets','Wyoming employment','Wyoming public records',
+        'Wyoming remedies','Wyoming electronic records','twice the § 40-24-103(a) award','§ 40-21-108(c)'])
+        assert.equal(articles.includes(term),covered,term);
+}
+assert.equal(new Set(mode.states.map(state=>state.code)).size,50);
+for (const state of mode.states) {
+    assert.notEqual(state.limitation,'Check by claim',state.code);
+    assert.notEqual(state.venue,'Confirm jurisdiction',state.code);
+    assert.ok(state.rider && !state.rider.startsWith('Confirm applicable exceptions,'),state.code);
+}

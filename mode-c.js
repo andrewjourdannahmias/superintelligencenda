@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.49';
+    const version = '2.50';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -898,7 +898,19 @@
                     'Delivery. Check electronic consent and give each recipient a copy they can print and save at receipt under §§ 137.13 and 137.16.'
                 ].join('\n')
             },
-            { code: 'WY', name: 'Wyoming', statute: 'Wyoming Uniform Trade Secrets Act, Wyo. Stat. Ann. §§ 40-24-101 to 40-24-110', eSignStatute: 'Wyoming UETA, Wyo. Stat. Ann. §§ 40-21-101 to 40-21-119', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' }
+            {
+                code: 'WY', name: 'Wyoming',
+                statute: 'Wyoming Uniform Trade Secrets Act, Wyo. Stat. Ann. §§ 40-24-101 to 40-24-110',
+                eSignStatute: 'Wyoming UETA, Wyo. Stat. Ann. §§ 40-21-101 to 40-21-119',
+                limitation: 'Under § 40-24-106, sue within 4 years after discovery of misappropriation or when reasonable diligence would have revealed it, whichever comes first. Continuing misappropriation counts as one claim. Under § 1-3-105(a)(i)–(ii), contract actions generally run from accrual with 10 years for written contracts and 8 years for unwritten contracts. Check exceptions.',
+                venue: 'Check jurisdiction separately. Review domestic corporations under § 1-5-105 and nonresidents or foreign corporations under § 1-5-107. Unless a special rule applies, § 1-5-108 generally uses a county where a defendant resides or may be summoned.',
+                rider: [
+                    'Wyoming law, if applicable',
+                    'Claims. Section 40-24-107 preserves contractual remedies and displaces conflicting state civil remedies for trade-secret misappropriation. Check the basis of each claim.',
+                    'Work. For contracts entered into on or after July 1, 2025, review § 1-23-108. Its trade-secret exception uses § 6-3-501(a)(xi). Check physician protections separately.',
+                    'Records. Apply § 16-4-203(d)(v) to qualifying public records. Review § 40-21-108 before electronic delivery and allow printing and saving on receipt.'
+                ].join('\n')
+            }
         ];
 
         function domesticText(st, d) {
@@ -1216,6 +1228,13 @@
                 articles[8][1] += '\nWisconsin public records. A public authority decides disclosure under applicable law. Section 19.36(5) permits withholding a record or portion containing a qualifying trade secret. This agreement creates no independent exemption.';
                 articles[12][1] += '\nWisconsin remedies. Under § 134.90(3)–(5), the court may enjoin violations. For interim relief describe each secret in sufficient detail and comply with service rules. Subject to statutory limits, damages may cover loss and enrichment without double counting. A royalty alone may measure damages if no other method proves a higher amount. Willful and malicious conduct may support punitive damages up to twice the subsection (4)(a) award. The court may award reasonable prevailing-party attorney fees for a bad-faith claim, bad faith in making or resisting a motion to end an injunction, or a willful and deliberate violation.';
                 articles[15][1] += '\nWisconsin electronic records. Use electronic transactions only by mutual agreement. Under §§ 137.13–137.17, verify attribution and provide each recipient a record they can print and store on receipt. Under § 137.16(3), a sender who prevents either operation cannot enforce that electronic record against the recipient.';
+            }
+            if (!st || st.code === 'WY') {
+                articles[2][1] += '\nWyoming trade secrets. Under § 40-24-101, information must have actual or potential independent economic value because others who could benefit do not generally know it and cannot readily ascertain it by proper means. The holder must take reasonable steps to maintain secrecy. Assess improper acquisition, knowledge, consent and duties governing use or disclosure.';
+                articles[2][1] += '\nWyoming employment. This agreement leaves each person free to compete and earn compensation for work. For contracts made on or after July 1, 2025, § 1-23-108(a) generally voids noncompetes restricting paid labor, subject to exceptions. Subsection (a)(ii) applies only to the extent a restraint protects trade secrets defined by § 6-3-501(a)(xi). Preserve physician practice and patient communication rights under subsections (b) and (c).';
+                articles[8][1] += '\nWyoming public records. Unless another law provides otherwise, § 16-4-203(d)(v) requires custodians to deny inspection of trade secrets, privileged information and covered confidential commercial, financial, geological or geophysical data. A private designation alone does not establish coverage. Allow all legally required disclosures.';
+                articles[12][1] += '\nWyoming remedies. Under §§ 40-24-102 through 40-24-105, courts may enjoin actual or threatened misappropriation and must reasonably protect alleged secrets in litigation. Subject to statutory limits, damages may include loss and any enrichment excluded from that loss, or a reasonable royalty for unauthorized use or disclosure. Willful and malicious misappropriation may support exemplary damages up to twice the § 40-24-103(a) award. Courts may award reasonable attorney fees to the prevailing party for such misconduct, a bad-faith claim or bad faith in bringing or opposing a motion to terminate an injunction.';
+                articles[15][1] += '\nWyoming electronic records. Under §§ 40-21-105 and 40-21-107 through 40-21-109, confirm both parties agree to transact electronically and verify attribution. Give each recipient a copy they can immediately save and print when it arrives. Under § 40-21-108(c), if the sender prevents either operation, the electronic record is unenforceable against that recipient.';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';
