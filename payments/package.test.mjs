@@ -957,3 +957,22 @@ for (const text of expected) {
         'twice the § 47-22-3(a) award','West Virginia electronic delivery','39A-1-12'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const wi = mode.states.find(state=>state.code==='WI');
+assert.ok(wi.statute.includes('134.90'));
+assert.ok(wi.eSignStatute.includes('137.26'));
+assert.match(wi.limitation,/3 years.*reasonable diligence.*one claim.*6 years from accrual/);
+assert.ok(wi.venue.includes('801.50'));
+for (const term of ['103.465','111.322','19.36(5)','137.16','contractual remedies'])
+    assert.ok(wi.rider.includes(term),term);
+const wisconsin = expected.find(text=>text.startsWith('STATE OF WISCONSIN (WI)'));
+assert.ok(wisconsin);
+for (const text of expected) {
+    const covered = text===expected[1] || text===wisconsin;
+    assert.equal(text.includes(wi.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Wisconsin trade secrets','Wisconsin employment','Wisconsin workplace disclosures',
+        'Wisconsin public records','Wisconsin remedies','Wisconsin electronic records',
+        'twice the subsection (4)(a) award','§ 137.16(3)'])
+        assert.equal(articles.includes(term),covered,term);
+}

@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.48';
+    const version = '2.49';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -884,7 +884,20 @@
                     'Public employment. Section 6C-1-4 allows two years from the alleged violation to sue for injunctive relief, damages or both. Check public-body status, reporting requirements and civil service grievance options.'
                 ].join('\n')
             },
-            { code: 'WI', name: 'Wisconsin', statute: 'Wisconsin Uniform Trade Secrets Act, Wis. Stat. § 134.90', eSignStatute: 'Wisconsin UETA, Wis. Stat. §§ 137.11 to 137.26', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'WI', name: 'Wisconsin',
+                statute: 'Wisconsin Uniform Trade Secrets Act, Wis. Stat. § 134.90',
+                eSignStatute: 'Wisconsin electronic transactions, Wis. Stat. §§ 137.11 to 137.26',
+                limitation: 'Under § 893.51(2), bring a § 134.90 action within 3 years after actual discovery or when reasonable diligence would have revealed the misappropriation, whichever comes first. Continuing misappropriation is one claim. Contract actions generally have 6 years from accrual under § 893.43(1), subject to exceptions.',
+                venue: 'Check jurisdiction separately. Under § 801.50(2), subject to special rules, use the county where the claim arose, where real or tangible personal property at issue lies, or where a defendant resides or does substantial business. Only if none applies may the plaintiff designate any county under that subsection.',
+                rider: [
+                    'Wisconsin law, if applicable',
+                    'Claims. Section 134.90 covers actual or threatened misappropriation. Subsection (6) preserves contractual remedies. Assess displacement of overlapping civil claims separately.',
+                    'Employment. Check § 103.465 if confidentiality limits competition in practice. Preserve protected complaints and participation under § 111.322(2m) and (3).',
+                    'Records. An authority may withhold qualifying trade secrets under § 19.36(5). A confidentiality label alone cannot require withholding.',
+                    'Delivery. Check electronic consent and give each recipient a copy they can print and save at receipt under §§ 137.13 and 137.16.'
+                ].join('\n')
+            },
             { code: 'WY', name: 'Wyoming', statute: 'Wyoming Uniform Trade Secrets Act, Wyo. Stat. Ann. §§ 40-24-101 to 40-24-110', eSignStatute: 'Wyoming UETA, Wyo. Stat. Ann. §§ 40-21-101 to 40-21-119', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' }
         ];
 
@@ -1195,6 +1208,14 @@
                 articles[8][1] += '\nWest Virginia public records. Assess the specific trade secret exemption in § 29B-1-4(a)(1) before submitting information to a public body. Document limited knowledge, commercial value and competitive advantage. A confidentiality label alone does not determine disclosure.';
                 articles[12][1] += '\nWest Virginia statutory remedies. Courts may enjoin actual or threatened misappropriation and must reasonably safeguard alleged trade secrets during litigation (§§ 47-22-2 and 47-22-5). Subject to equitable limits, damages may include actual loss and unjust enrichment caused by misuse, or an alternative reasonable royalty for unauthorized use or disclosure. For willful and malicious misappropriation, the court may award exemplary damages up to twice the § 47-22-3(a) award, subject to applicable law. Section 47-22-4 permits reasonable prevailing-party attorney fees for that misconduct, a bad-faith claim or bad faith in seeking or resisting injunction termination.';
                 articles[15][1] += '\nWest Virginia electronic delivery. Verify agreement to transact electronically, signing intent and attribution. Provide each recipient an accurate record they can print and save upon receipt and retrieve later. A sender who inhibits saving or printing cannot enforce the electronic record against that recipient (§§ 39A-1-5, 39A-1-7 to 39A-1-9 and 39A-1-12).';
+            }
+            if (!st || st.code === 'WI') {
+                articles[2][1] += '\nWisconsin trade secrets. Section 134.90 requires reasonable secrecy measures and independent economic value, actual or potential, from information being neither generally known nor readily ascertainable by proper means to others who could benefit. Assess the means of acquisition, duties, knowledge and consent for each alleged misuse.';
+                articles[2][1] += '\nWisconsin employment. Workers may compete and draw on their general knowledge, experience and skills. If § 103.465 applies, any restraint must be reasonably necessary to protect the employer or principal and reasonable in time and territory. An unreasonable indivisible covenant fails in full, even as to otherwise reasonable parts.';
+                articles[8][1] += '\nWisconsin workplace disclosures. Neither party may require permission for or retaliate against protected opposition to discrimination, complaints, rights enforcement, testimony or assistance within § 111.322(2m) or (3).';
+                articles[8][1] += '\nWisconsin public records. A public authority decides disclosure under applicable law. Section 19.36(5) permits withholding a record or portion containing a qualifying trade secret. This agreement creates no independent exemption.';
+                articles[12][1] += '\nWisconsin remedies. Under § 134.90(3)–(5), the court may enjoin violations. For interim relief describe each secret in sufficient detail and comply with service rules. Subject to statutory limits, damages may cover loss and enrichment without double counting. A royalty alone may measure damages if no other method proves a higher amount. Willful and malicious conduct may support punitive damages up to twice the subsection (4)(a) award. The court may award reasonable prevailing-party attorney fees for a bad-faith claim, bad faith in making or resisting a motion to end an injunction, or a willful and deliberate violation.';
+                articles[15][1] += '\nWisconsin electronic records. Use electronic transactions only by mutual agreement. Under §§ 137.13–137.17, verify attribution and provide each recipient a record they can print and store on receipt. Under § 137.16(3), a sender who prevents either operation cannot enforce that electronic record against the recipient.';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';
