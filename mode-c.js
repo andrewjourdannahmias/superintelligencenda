@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.43';
+    const version = '2.44';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -819,7 +819,19 @@
                     'Public employees. Under Government Code §§ 554.005 and 554.006, check the 90-day grievance and suit deadlines from the violation or reasonably diligent discovery. Initiate the applicable procedure before suit. Account for excluded time and the election if no final decision issues before day 61.'
                 ].join('\n')
             },
-            { code: 'UT', name: 'Utah', statute: 'Utah Uniform Trade Secrets Act, Utah Code Ann. §§ 13-24-1 to 13-24-9', eSignStatute: 'Utah UETA, Utah Code Ann. §§ 46-4-101 to 46-4-503', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'UT', name: 'Utah',
+                statute: 'Utah Uniform Trade Secrets Act, Utah Code Ann. §§ 13-24-1 to 13-24-9',
+                eSignStatute: 'Utah UETA, Utah Code Ann. §§ 46-4-101 to 46-4-503',
+                limitation: 'File within 3 years after discovery or when reasonable diligence would have revealed the misappropriation. Continuing misappropriation is one claim (§ 13-24-7).',
+                venue: 'For an ordinary written NDA signed in Utah, check the county of performance, signing or defendant residence (§ 78B-3-304). For other claims check special rules before applying § 78B-3-307.',
+                rider: [
+                    'Utah law, if applicable',
+                    'Claims. Section 13-24-8 displaces conflicting state civil remedies for trade secret misappropriation but preserves contractual remedies, independent civil remedies and criminal remedies.',
+                    'Timing. Claims founded on a written instrument generally have six years (§ 78B-2-309(1)(b)). For unwritten obligations, check the four-year period and last charge or payment rule in § 78B-2-307(1)(a). Verify the trigger and exceptions separately.',
+                    'Workplace settlements. Under § 34A-5-114(2)(c), employees may withdraw from a settlement containing a covered sexual misconduct confidentiality clause within three business days after the day of agreement. Review the exceptions for monetary settlement amounts and employee-requested identity protections.'
+                ].join('\n')
+            },
             { code: 'VT', name: 'Vermont', statute: 'Vermont Uniform Trade Secrets Act, 9 V.S.A. §§ 4601 to 4609 & 12 V.S.A. § 523', eSignStatute: 'Vermont UETA, 9 V.S.A. §§ 270 to 290', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'VA', name: 'Virginia', statute: 'Virginia Uniform Trade Secrets Act (VUTSA), Va. Code Ann. §§ 59.1-336 to 59.1-343', eSignStatute: 'Virginia UETA, Va. Code Ann. §§ 59.1-479 to 59.1-497', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'WA', name: 'Washington', statute: 'Washington Uniform Trade Secrets Act, RCW 19.108.010 to 19.108.940', eSignStatute: 'Washington UETA, RCW 1.80.010 to 1.80.900', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -1096,6 +1108,14 @@
                 articles[8][1] += '\nTexas public information. A trade secret claim requires specific factual evidence under Government Code § 552.110(b), subject to § 552.0222. On receiving § 552.305(d) notice, submit withholding reasons and supporting material to the attorney general within a reasonable time, no later than the tenth business day after receipt.';
                 articles[12][1] += '\nTexas remedies. Under §§ 134A.003 to 134A.006, injunctions may address actual or threatened misappropriation while preserving use of general knowledge, skill and experience acquired during employment. Courts must reasonably protect alleged secrets in litigation. Damages may include actual loss and any unjust enrichment not counted in that loss, or an alternative reasonable royalty for unauthorized use or disclosure. Clear and convincing proof of willful and malicious misappropriation permits exemplary damages up to twice the § 134A.004(a) award. Courts may award reasonable prevailing-party attorney fees for such misconduct, a bad-faith claim or bad faith in seeking or resisting injunction termination.';
                 articles[15][1] += '\nTexas electronic records. Confirm agreement to transact electronically, signing intent and attribution. Give each recipient an accurate record they can print and save at receipt and retrieve later. A sender who inhibits printing or storage cannot enforce that electronic record against the recipient (Business and Commerce Code §§ 322.005, 322.007 to 322.009 and 322.012).';
+            }
+            if (!st || st.code === 'UT') {
+                articles[2][1] += '\nUtah trade secrets. Section 13-24-2 requires actual or potential independent economic value from information being neither generally known nor readily ascertainable by proper means to others who could benefit. Reasonable efforts to maintain secrecy are required. Assess consent, duties, improper means and knowledge or reason to know for each acquisition, disclosure or use.';
+                articles[6][1] += '\nUtah employee inventions. This agreement does not require assignment, licensing or an offer to assign or license an invention created entirely on personal time that is not an employment invention. Check scope of work, employer time or resources, work results, industry or trade, and current or demonstrably anticipated business, research or development. Review statutory exceptions and separate consideration under §§ 34-39-2 and 34-39-3.';
+                articles[8][1] += '\nUtah workplace disclosures. No term here restricts current or former employees from discussing sexual harassment, sexual assault or allegations of either. Covered confidentiality and nondisparagement terms imposed as employment conditions are void. Preserve protections against retaliation for allegations and covered refusals to sign. Respect legal privilege and independent data protections (§ 34A-5-114). This agreement creates no noncompete (§ 34-51-102).';
+                articles[8][1] += '\nUtah government records. For trade secret protection under § 63G-2-305(1), provide a written business confidentiality claim and concise reasons with the record or within a reasonable time afterward. Review the duty to defend and indemnify the governmental entity and staff before claiming protection. Monitor notice and appeal rights. Disclosure or acquisition under this records chapter is not statutory misappropriation (§ 63G-2-309).';
+                articles[12][1] += '\nUtah remedies. Courts may enjoin actual or threatened misappropriation and must reasonably protect alleged secrets in litigation (§§ 13-24-3 and 13-24-6). Subject to equitable limits, damages may include actual loss and unjust enrichment not already counted, or an alternative reasonable royalty for unauthorized use or disclosure. For willful and malicious misappropriation, the court may award exemplary damages up to twice the § 13-24-4(1) award. Section 13-24-5 permits reasonable prevailing-party attorney fees for that misconduct, a bad-faith claim or bad faith in seeking or opposing termination of an injunction.';
+                articles[15][1] += '\nUtah electronic records. Confirm agreement to transact electronically, signing intent and attribution. Provide each recipient an accurate record they can save and print at receipt and access later. A sender who prevents printing or saving cannot enforce the electronic record against that recipient (§§ 46-4-105, 46-4-201 to 46-4-203 and 46-4-301).';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';

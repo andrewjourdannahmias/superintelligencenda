@@ -860,3 +860,22 @@ for (const text of expected) {
         'Texas electronic records','322.012'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const ut = mode.states.find(state=>state.code==='UT');
+assert.match(ut.statute,/13-24-1 to 13-24-9/);
+assert.match(ut.eSignStatute,/46-4-101 to 46-4-503/);
+assert.match(ut.limitation,/3 years.*reasonable diligence.*one claim.*13-24-7/);
+assert.match(ut.venue,/78B-3-304.*78B-3-307/);
+for (const term of ['13-24-8','six years','78B-2-309(1)(b)','78B-2-307(1)(a)','three business days'])
+    assert.ok(ut.rider.includes(term),term);
+const utah = expected.find(text=>text.startsWith('STATE OF UTAH (UT)'));
+assert.ok(utah);
+for (const text of expected) {
+    const covered = text===expected[1] || text===utah;
+    assert.equal(text.includes(ut.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Utah trade secrets','Utah employee inventions','34-39-3','Utah workplace disclosures',
+        '34A-5-114','Utah government records','63G-2-309','Utah remedies','twice the § 13-24-4(1) award',
+        'Utah electronic records','46-4-301'])
+        assert.equal(articles.includes(term),covered,term);
+}
