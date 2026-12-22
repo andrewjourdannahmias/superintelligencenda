@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.28';
+    const version = '2.29';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -611,7 +611,21 @@
                     'Overlap. NRS 600A.090 displaces conflicting Nevada civil remedies for misappropriation but preserves contract remedies, independent civil claims and criminal remedies subject to NRS 600A.035. Avoid duplicative recovery.'
                 ].join('\n')
             },
-            { code: 'NH', name: 'New Hampshire', statute: 'New Hampshire Uniform Trade Secrets Act, N.H. Rev. Stat. Ann. §§ 350-B:1 to 350-B:9', eSignStatute: 'New Hampshire UETA, RSA §§ 294-E:1 to 294-E:20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'NH', name: 'New Hampshire',
+                statute: 'New Hampshire Uniform Trade Secrets Act, RSA 350-B:1 to 350-B:9',
+                eSignStatute: 'New Hampshire Uniform Electronic Transactions Act, RSA 294-E:1 to 294-E:20',
+                limitation: 'State trade secrets only • 3 years from discovery or when reasonable diligence should have revealed the misappropriation (RSA 350-B:6)',
+                venue: 'For transitory actions under RSA 507:9, use a county or judicial district where a party resides if any party inhabits the state. Otherwise any county or judicial district is available under that rule. Check jurisdiction and special rules separately.',
+                rider: [
+                    'New Hampshire law, if applicable',
+                    'Scope. RSA 350-B:1 covers acquisition with knowledge or reason to know of improper means. For use or disclosure without consent, assess improper acquisition, knowledge, duties of secrecy or limited use, and the special rules for accident or mistake.',
+                    'Relief. Under RSA 350-B:2, courts may enjoin actual or threatened misappropriation and compel protective steps. On application, the injunction ends once the secret ceases to exist, subject to a reasonable extension to eliminate commercial advantage. Exceptional royalties for future use cannot outlast the permissible prohibition. Courts must reasonably preserve alleged secrets under RSA 350-B:5.',
+                    'Damages. RSA 350-B:3 allows actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized disclosure or use. A material, prejudicial change of position before knowledge or reason to know may make monetary recovery inequitable.',
+                    'Timing. Continuing misappropriation is one claim under RSA 350-B:6. Ordinary contract claims generally run three years from the act or omission under RSA 508:4, subject to delayed discovery of injury and causation and other exceptions. Check RSA 508:5 separately for debt actions on sealed contracts.',
+                    'Employment. This NDA imposes no noncompete. Review any separate restraint for pre-acceptance delivery to new hires and the low-wage employee ban under RSA 275:70 and 275:70-a.'
+                ].join('\n')
+            },
             { code: 'NJ', name: 'New Jersey', statute: 'New Jersey Trade Secrets Act, N.J.S.A. 56:15-1 to 56:15-9', eSignStatute: 'New Jersey UETA, N.J.S.A. 12A:12-1 to 12A:12-26', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NM', name: 'New Mexico', statute: 'New Mexico Uniform Trade Secrets Act, N.M. Stat. Ann. §§ 57-3A-1 to 57-3A-7', eSignStatute: 'New Mexico UETA, NMSA 1978, §§ 14-16-1 to 14-16-21', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NY', name: 'New York', statute: 'New York Common Law Trade Secret Protection (Restatement of Torts § 757) & N.Y. CPLR §§ 213(2), 214(4), 6301', eSignStatute: 'New York Electronic Signatures and Records Act (ESRA), N.Y. State Tech. Law §§ 301 to 309', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -791,6 +805,15 @@
                 articles[8][1] += '\nNevada protected activity. Preserve lawful wage inquiries, discussions and voluntary disclosures, subject to the essential-job-function exception and its limits, and protected opposition to discrimination and participation in proceedings (NRS 613.330 and 613.340). Preserve factual disclosures protected in covered settlements under NRS 10.195. Public bodies must release accessible portions after required redactions under NRS 239.010(3).';
                 articles[12][1] += '\nNevada remedies. For willful, wanton or reckless misappropriation or disregard of the owner’s rights, the court may award exemplary damages up to twice the NRS 600A.050(1) award. Under NRS 600A.060, reasonable prevailing-party attorney fees are discretionary for a bad-faith misappropriation claim, bad faith in seeking or opposing termination of an injunction, or willful and malicious misappropriation.';
                 articles[15][1] += '\nNevada electronic delivery. Where NRS Chapter 719 applies, both parties must agree to transact electronically and may refuse later electronic transactions. Preserve attribution and required delivery methods. Provide each entitled recipient a record they can retain and accurately reproduce at receipt. Sender restrictions on storage or printing make the record unenforceable against the recipient (NRS 719.220, 719.240 to 719.260).';
+            }
+            if (!st || st.code === 'NH') {
+                articles[2][1] += '\nNew Hampshire trade secrets. Contractual confidentiality can cover information beyond RSA 350-B:1, IV. Statutory protection requires reasonable secrecy efforts and actual or potential independent economic value from information being neither generally known nor readily ascertainable by proper means by those who could benefit from its disclosure or use.';
+                articles[8][1] += '\nNew Hampshire pay disclosures. Employees may disclose the amount of their own wages, salary or paid benefits without waiver or retaliation. Preserve protected inquiries, discussions and disclosures about other employees’ wages, subject to the essential job access exception and its complaint and investigation safeguards (RSA 275:41-b and 275:38-a).';
+                articles[8][1] += '\nNew Hampshire whistleblowers. Preserve protected good-faith reports based on reasonable cause, objections or refusals based on good-faith belief in illegality, participation in government inquiries and refusal of actually unlawful directives (RSA 275-E:2 and 275-E:3). No contractual notice or consent is required for protected activity.';
+                articles[8][1] += '\nNew Hampshire public records. Honor mandatory public access, including covered settlement agreements. Evaluate any exemption for confidential, commercial or financial information independently of NDA labels (RSA 91-A:4 and 91-A:5, IV).';
+                articles[12][1] += '\nNew Hampshire remedies. For willful and malicious misappropriation the court may award exemplary damages up to twice the RSA 350-B:3, I award. Reasonable prevailing-party attorney fees are discretionary for that misconduct, a bad-faith misappropriation claim or bad faith seeking or resisting termination of an injunction (RSA 350-B:4).';
+                articles[12][1] += '\nNew Hampshire overlapping claims. RSA 350-B:7 preserves contractual and criminal remedies and independent civil claims. Conflicting noncontract civil claims based solely on misuse of information may be displaced even if the information falls short of trade secret status (Mortgage Specialists v. Davey, 153 N.H. 764).';
+                articles[15][1] += '\nNew Hampshire electronic delivery. Where RSA 294-E:5 through 294-E:9 apply, each party must agree to transact electronically and retains the right to decline future electronic transactions. Verify attribution and required delivery and format. Provide required writings in a form retainable on receipt. A sender who inhibits storage or printing cannot enforce the record against the recipient.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

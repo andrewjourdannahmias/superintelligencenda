@@ -573,3 +573,21 @@ for (const text of expected) {
         '600A.060','Nevada electronic delivery','719.240 to 719.260'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const nh = mode.states.find(state=>state.code==='NH');
+assert.match(nh.limitation,/State trade secrets only .*3 years.*reasonable diligence.*350-B:6/);
+assert.match(nh.venue,/507:9.*where a party resides/);
+for (const term of ['350-B:1','350-B:2','350-B:3','350-B:5','Continuing misappropriation is one claim',
+    '350-B:6','508:4','508:5','275:70 and 275:70-a'])
+    assert.ok(nh.rider.includes(term),term);
+const newHampshire = expected.find(text=>text.startsWith('STATE OF NEW HAMPSHIRE (NH)'));
+assert.ok(newHampshire);
+for (const text of expected) {
+    const covered = text===expected[1] || text===newHampshire;
+    assert.equal(text.includes(nh.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['350-B:1, IV','New Hampshire pay disclosures','salary or paid benefits','275:41-b and 275:38-a',
+        '275-E:2 and 275-E:3','91-A:4 and 91-A:5','twice the RSA 350-B:3, I award','350-B:4','350-B:7',
+        'Mortgage Specialists v. Davey','New Hampshire electronic delivery','294-E:5 through 294-E:9'])
+        assert.equal(articles.includes(term),covered,term);
+}
