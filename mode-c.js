@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.25';
+    const version = '2.26';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -566,7 +566,21 @@
                     'Execution. Check consent, recognition, attribution, retention and receipt under §§ 432.220, 432.230, 432.235, 432.240, 432.255 and 432.270. Sender interference with printing or storage makes the electronic record unenforceable against that recipient (§ 432.235.3).'
                 ].join('\n')
             },
-            { code: 'MT', name: 'Montana', statute: 'Montana Uniform Trade Secrets Act, Mont. Code Ann. §§ 30-14-401 to 30-14-409', eSignStatute: 'Montana UETA, MCA §§ 30-18-101 to 30-18-118', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'MT', name: 'Montana',
+                statute: 'Montana Uniform Trade Secrets Act, MCA §§ 30-14-401 to 30-14-409',
+                eSignStatute: 'Montana Uniform Electronic Transactions Act, MCA §§ 30-18-101 to 30-18-118',
+                limitation: 'State trade secrets only • 3 years from discovery or when reasonable diligence should have revealed the misappropriation (MCA § 30-14-407)',
+                venue: 'Check defendant residence or county of contract performance and separate tort rules (MCA §§ 25-2-121 and 25-2-122).',
+                rider: [
+                    'Montana law, if applicable',
+                    'Scope. Under MCA § 30-14-402, information or computer software must have actual or potential independent economic value because others who could benefit do not generally know and cannot readily ascertain it by proper means. Reasonable secrecy efforts are required. Assess acquisition, disclosure or use, consent, knowledge and duties separately.',
+                    'Relief. Section 30-14-403 permits injunctions for actual or threatened misappropriation, affirmative protection and, exceptionally, a future-use royalty limited to the permissible prohibition period. Section 30-14-404 allows actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized use, subject to the inequitable change-of-position exception.',
+                    'Fees and secrecy. Section 30-14-405 permits reasonable prevailing-party costs and attorney fees for a bad-faith claim, bad faith seeking or opposing termination of an injunction, or willful and malicious misappropriation. Section 30-14-406 requires reasonable judicial protection of alleged secrets.',
+                    'Deadlines. Continuing misappropriation is one claim (§ 30-14-407). Section 30-14-408 preserves contractual remedies even when based on misappropriation. Under § 27-2-202 and 2025 Mont. Laws ch. 174, § 3, covered written-contract damages actions filed on or after October 1, 2025 generally have six years. Unwritten contract claims generally have five years. Check accrual and special periods separately.',
+                    'Execution. Verify consent, recognition, attribution, retention and receipt under §§ 30-18-104, 30-18-106 to 30-18-108, 30-18-111 and 30-18-114. Blocking printing or storage makes the electronic record unenforceable against the affected recipient (§ 30-18-107(3)).'
+                ].join('\n')
+            },
             { code: 'NE', name: 'Nebraska', statute: 'Nebraska Trade Secrets Act, Neb. Rev. Stat. §§ 87-501 to 87-507', eSignStatute: 'Nebraska UETA, Neb. Rev. Stat. §§ 86-612 to 86-643', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NV', name: 'Nevada', statute: 'Nevada Uniform Trade Secrets Act, Nev. Rev. Stat. §§ 600A.010 to 600A.100', eSignStatute: 'Nevada UETA, NRS §§ 719.010 to 719.360', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'NH', name: 'New Hampshire', statute: 'New Hampshire Uniform Trade Secrets Act, N.H. Rev. Stat. Ann. §§ 350-B:1 to 350-B:9', eSignStatute: 'New Hampshire UETA, RSA §§ 294-E:1 to 294-E:20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -724,6 +738,14 @@
                 articles[12][1] += '\nMissouri punitive damages. Under § 417.457.2, a court may award punitive damages for outrageous misappropriation motivated by evil intent or showing reckless indifference to others’ rights. No federal multiplier or federal fee provision applies automatically to this state claim. Preserve applicable proof and pleading requirements, including § 510.261 where applicable.';
                 articles[14][1] += '\nMissouri filing periods. Where § 431.030 applies, no term directly or indirectly shortens the time to bring suit.';
                 articles[15][1] += '\nMissouri electronic delivery. Where §§ 432.220 and 432.235 apply, obtain each party’s agreement to transact electronically and provide each recipient a final record it can save and print at receipt. Preserve mandatory delivery and format rules and the right to decline electronic handling of other transactions.';
+            }
+            if (!st || st.code === 'MT') {
+                articles[2][1] += '\nMontana lawful work. Where MCA § 28-2-703 applies, this agreement imposes no noncompete and does not prevent anyone from practicing a lawful profession, trade or business. Duties against unauthorized use and disclosure remain subject to applicable law.';
+                articles[8][1] += '\nMontana protected activity. Where MCA §§ 39-2-903 and 39-2-904 apply, nothing here authorizes discharge in retaliation for refusing to violate public policy or reporting a public policy violation, or solely for lawful expression protected by that statute, including on social media. Preserve statutory coverage limits and exemptions (§ 39-2-912). Check the separate one-year filing period from discharge, internal appeals, tolling and service rules under § 39-2-911.';
+                articles[8][1] += '\nMontana public information. Where MCA §§ 2-6-1002 and 2-6-1003 apply, preserve legally required public access and protect information confidential under applicable law. Neither a private designation alone nor the prospect of litigation supplies authority to withhold public information.';
+                articles[12][1] += '\nMontana exemplary damages. Under MCA § 30-14-404(2), a court may award exemplary damages for willful and malicious misappropriation. This section specifies no multiplier. Apply any governing proof requirements and limits under §§ 27-1-220 and 27-1-221. A contract breach alone does not establish entitlement.';
+                articles[14][1] += '\nMontana enforcement. Where MCA § 28-2-708 applies, the proposed forum is nonexclusive. No term restricts ordinary judicial enforcement of contract rights or shortens the time to enforce them. Preserve any separate arbitration agreement enforceable under Title 27, chapter 5.';
+                articles[15][1] += '\nMontana electronic delivery. Where MCA §§ 30-18-104 and 30-18-107 apply, confirm both parties agree to transact electronically and provide a final record each can print and store at receipt. Preserve required presentation, delivery and formatting rules and each party’s right to decline future electronic transactions.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

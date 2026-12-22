@@ -517,3 +517,22 @@ for (const text of expected) {
         'Missouri electronic delivery','432.220 and 432.235'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const mt = mode.states.find(state=>state.code==='MT');
+assert.match(mt.limitation,/State trade secrets only .*3 years.*reasonable diligence.*30-14-407/);
+assert.match(mt.venue,/25-2-121 and 25-2-122/);
+for (const term of ['30-14-402','30-14-403','30-14-404','30-14-405','30-14-406','30-14-407','30-14-408',
+    'Continuing misappropriation is one claim','27-2-202','filed on or after October 1, 2025',
+    'six years','five years','30-18-107(3)'])
+    assert.ok(mt.rider.includes(term),term);
+const montana = expected.find(text=>text.startsWith('STATE OF MONTANA (MT)'));
+assert.ok(montana);
+for (const text of expected) {
+    const covered = text===expected[1] || text===montana;
+    assert.equal(text.includes(mt.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Montana lawful work','28-2-703','Montana protected activity','39-2-904','39-2-911',
+        'Montana public information','2-6-1003','Montana exemplary damages','30-14-404(2)',
+        'Montana enforcement','28-2-708','Montana electronic delivery','30-18-107'])
+        assert.equal(articles.includes(term),covered,term);
+}
