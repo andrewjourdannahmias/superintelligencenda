@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.31';
+    const version = '2.32';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -657,7 +657,21 @@
                     'Settlements. Under § 50-4-36 covered settlements may protect the amount, identifying facts at the employee’s request and underlying claim facts only at the employee’s sole request. Other covered confidentiality terms are void. This NDA is not a settlement or an employee request.'
                 ].join('\n')
             },
-            { code: 'NY', name: 'New York', statute: 'New York Common Law Trade Secret Protection (Restatement of Torts § 757) & N.Y. CPLR §§ 213(2), 214(4), 6301', eSignStatute: 'New York Electronic Signatures and Records Act (ESRA), N.Y. State Tech. Law §§ 301 to 309', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'NY', name: 'New York',
+                statute: 'New York common-law trade secrets, Ashland Management v. Janien, 82 N.Y.2d 395, and Schroeder v. Pinterest, 133 A.D.3d 12',
+                eSignStatute: 'New York Electronic Signatures and Records Act (ESRA), State Technology Law §§ 301 to 309',
+                limitation: 'State trade secret tort generally 3 years from accrual (CPLR 214(4)). Check injury and distinct later acts. Do not assume discovery restarts the period.',
+                venue: 'Check written venue terms, party residence at commencement, substantial events or omissions and the no-resident rule (CPLR 501 and 503). Confirm jurisdiction separately.',
+                rider: [
+                    'New York law, if applicable',
+                    'Timing. Ordinary contract claims generally have six years from accrual under CPLR 213(2), subject to exceptions. Check CPLR 202 for claims accruing elsewhere, including its resident exception. Distinguish new wrongs from lasting harm.',
+                    'Procedure. For a preliminary injunction assess likelihood of success, irreparable harm, equities and any required undertaking (CPLR 6301 and 6312). Seek appropriate discovery protection under CPLR 3103.',
+                    'Forum. General Obligations Law §§ 5-1401 and 5-1402 provide special routes for eligible transactions of at least $250,000 for law selection and $1 million for forum access. Check exclusions, covered defendants, New York law selection and consent to jurisdiction. Other agreements require separate analysis.',
+                    'Covered settlements. Confidentiality of underlying facts must reflect the complainant’s preference. Provide terms to all parties in plain written English and the complainant’s primary language if applicable. General Obligations Law § 5-336(1) allows up to 21 days to consider. Where CPLR 5003-b applies, wait the full 21 days before documenting the preference. All parties must sign. Allow at least seven days to revoke before effectiveness.',
+                    'Releases. Under § 5-336(3), a covered release is unenforceable if the complainant must pay liquidated damages or forfeit consideration for nondisclosure or non-disparagement breaches, or affirmatively deny the unlawful conduct.'
+                ].join('\n')
+            },
             { code: 'NC', name: 'North Carolina', statute: 'North Carolina Trade Secrets Protection Act, N.C. Gen. Stat. §§ 66-152 to 66-157', eSignStatute: 'North Carolina UETA, N.C.G.S. §§ 66-311 to 66-330', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'ND', name: 'North Dakota', statute: 'North Dakota Uniform Trade Secrets Act, N.D. Cent. Code §§ 47-25.1-01 to 47-25.1-08', eSignStatute: 'North Dakota UETA, N.D.C.C. §§ 9-16-01 to 9-16-19', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'OH', name: 'Ohio', statute: 'Ohio Uniform Trade Secrets Act, Ohio Rev. Code §§ 1333.61 to 1333.69', eSignStatute: 'Ohio UETA, O.R.C. §§ 1306.01 to 1306.23', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -861,6 +875,15 @@
                 articles[9][1] += '\nNew Mexico return of property. Loss of trade secret status does not by itself extinguish an independent duty to return another party’s property, including source code. Honor any applicable return order and legal preservation obligations.';
                 articles[12][1] += '\nNew Mexico remedies. For willful and malicious misappropriation the court may award exemplary damages up to twice the § 57-3A-4(A) award. Reasonable prevailing-party attorney fees are discretionary for that misconduct, a bad-faith misappropriation claim or bad faith seeking or resisting injunction termination (§ 57-3A-5). Courts must take reasonable measures to protect alleged secrets in actions under the Act (§ 57-3A-6).';
                 articles[15][1] += '\nNew Mexico electronic delivery. Where §§ 14-16-5 through 14-16-9 apply, each party must agree to transact electronically and may decline later electronic transactions. Verify attribution, format and delivery. Provide required writings in a form retainable on receipt. Sender interference with storage or printing makes a record unenforceable against the recipient. Preserve accuracy and accessibility where § 14-16-12 requires retention.';
+            }
+            if (!st || st.code === 'NY') {
+                articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';
+                articles[6][1] += '\nNew York employee inventions. No assignment or offer to assign is required for inventions developed entirely on personal time without employer equipment, supplies, facilities or trade secret information, except as Labor Law § 203-f permits for inventions related at conception or reduction to practice to the employer’s business or actual or demonstrably anticipated research or development, or resulting from work for the employer. No assignment arises from those exceptions alone.';
+                articles[8][1] += '\nNew York discrimination notice. Employees, potential employees and independent contractors may disclose facts about future discrimination claims. Nothing here prohibits speaking with law enforcement, the Equal Employment Opportunity Commission, the New York State Division of Human Rights, the Attorney General, a local human rights commission or your retained attorney (General Obligations Law § 5-336(2)). Preserve agency participation, subpoena compliance and disclosures necessary for public benefits. This NDA neither resolves a claim nor records a preference for settlement confidentiality.';
+                articles[8][1] += '\nNew York workplace protections. Preserve wage inquiries, discussions and disclosures subject to Labor Law § 194(4), including limits on written policies and the essential job access exception and its safeguards. Preserve protected reports, threatened reports, testimony, objections and refusals without retaliation. For public-body disclosures under Labor Law § 740(2)(a), check the good-faith supervisor notice effort, reasonable opportunity to correct and statutory exceptions in § 740(3). This NDA adds no notice condition.';
+                articles[8][1] += '\nNew York public records. Agencies must assess trade secrets and qualifying commercial information under Public Officers Law § 87(2)(d). A confidentiality designation alone does not compel withholding.';
+                articles[12][1] += '\nNew York damages. For common-law trade secret misappropriation, prove loss caused by the misuse. The defendant’s avoided development costs alone do not measure compensatory damages (E.J. Brooks Co. v. Cambridge Security Seals, 31 N.Y.3d 441). Assess federal remedies separately.';
+                articles[15][1] += '\nNew York electronic signatures. Use of electronic records and signatures is voluntary unless law requires otherwise. Verify intent to sign and the signature’s association with the record. Check exceptions before relying on electronic equivalence (State Technology Law §§ 302, 304, 305, 307 and 309).';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;

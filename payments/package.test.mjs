@@ -627,3 +627,24 @@ for (const text of expected) {
         '57-3A-6','New Mexico electronic delivery','14-16-5 through 14-16-9','14-16-12'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const ny = mode.states.find(state=>state.code==='NY');
+assert.match(ny.limitation,/3 years from accrual .*214\(4\).*distinct later acts/);
+assert.match(ny.venue,/501 and 503/);
+assert.match(ny.statute,/common-law.*Ashland.*Schroeder/);
+assert.match(ny.eSignStatute,/ESRA/);
+for (const term of ['six years','213(2)','CPLR 202','6301 and 6312','3103','5-1401 and 5-1402',
+    'up to 21 days','CPLR 5003-b','full 21 days','at least seven days','5-336(3)'])
+    assert.ok(ny.rider.includes(term),term);
+const newYork = expected.find(text=>text.startsWith('STATE OF NEW YORK (NY)'));
+assert.ok(newYork);
+for (const text of expected) {
+    const covered = text===expected[1] || text===newYork;
+    assert.equal(text.includes(ny.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['New York trade secrets','Labor Law § 203-f','New York discrimination notice',
+        'New York State Division of Human Rights','5-336(2)','Labor Law § 194(4)','740(2)(a)','740(3)',
+        'Public Officers Law § 87(2)(d)','New York damages','E.J. Brooks','New York electronic signatures',
+        'State Technology Law §§ 302, 304, 305, 307 and 309'])
+        assert.equal(articles.includes(term),covered,term);
+}
