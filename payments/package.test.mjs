@@ -822,3 +822,22 @@ for (const text of expected) {
         'South Dakota enforcement','South Dakota electronic records','53-12-19'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const tn = mode.states.find(state=>state.code==='TN');
+assert.match(tn.statute,/47-25-1701 to 47-25-1709/);
+assert.match(tn.eSignStatute,/47-10-101 to 47-10-123/);
+assert.match(tn.limitation,/3 years.*reasonable diligence.*one claim.*separately.*recipient.*47-25-1707/);
+assert.match(tn.venue,/20-4-101.*20-4-104/);
+for (const term of ['47-25-1708','written contract','six years','28-3-109(a)(3)','47-25-1703'])
+    assert.ok(tn.rider.includes(term),term);
+const tennessee = expected.find(text=>text.startsWith('STATE OF TENNESSEE (TN)'));
+assert.ok(tennessee);
+for (const text of expected) {
+    const covered = text===expected[1] || text===tennessee;
+    assert.equal(text.includes(tn.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Tennessee trade secrets','Tennessee workplace disclosures','50-1-108',
+        '50-1-304(a)(3)','Tennessee duration','47-25-1708(b)(1)','Tennessee remedies',
+        'twice the § 47-25-1704(a) award','Tennessee electronic records','47-10-112'])
+        assert.equal(articles.includes(term),covered,term);
+}

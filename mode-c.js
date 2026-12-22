@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.41';
+    const version = '2.42';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -792,7 +792,19 @@
                     'Employment. Check any separate employee covenant under § 53-9-11 for agreement timing, the two-year limit, geographic scope, existing customers and continued business. Review § 53-9-11.2 separately for practitioners and community services providers.'
                 ].join('\n')
             },
-            { code: 'TN', name: 'Tennessee', statute: 'Tennessee Uniform Trade Secrets Act, Tenn. Code Ann. §§ 47-25-1701 to 47-25-1709', eSignStatute: 'Tennessee UETA, T.C.A. §§ 47-10-101 to 47-10-123', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'TN', name: 'Tennessee',
+                statute: 'Tennessee Uniform Trade Secrets Act, Tenn. Code Ann. §§ 47-25-1701 to 47-25-1709',
+                eSignStatute: 'Tennessee UETA, T.C.A. §§ 47-10-101 to 47-10-123',
+                limitation: 'File within 3 years after discovery or when reasonable diligence would have revealed the misappropriation. Continuing misuse by one person is one claim against that person. Apply the deadline separately to claims against each other recipient from a misappropriator (§ 47-25-1707).',
+                venue: 'Check § 20-4-101 for transitory actions against individuals, including where the claim arose and residence. Under § 20-4-104, check substantial events or omissions, a Tennessee entity’s principal office or a foreign entity’s service agent.',
+                rider: [
+                    'Tennessee law, if applicable',
+                    'Claims. Section 47-25-1708 displaces conflicting state civil remedies for trade secret misappropriation but preserves contractual remedies, independent civil remedies and criminal remedies. A written contract is unnecessary to sue or recover damages for proven statutory misappropriation.',
+                    'Timing. Contract claims generally have six years from accrual under § 28-3-109(a)(3) unless another period specifically applies.',
+                    'Procedure. Review the grounds for extending an injunction after secrecy ends, including residual commercial advantage, deterrence of willful and malicious misconduct or improper loss of secrecy. Distinguish exceptional royalty conditions on future use from a damages royalty (§§ 47-25-1703 and 47-25-1704).'
+                ].join('\n')
+            },
             { code: 'TX', name: 'Texas', statute: 'Texas Uniform Trade Secrets Act (TUTSA), Tex. Civ. Prac. & Rem. Code §§ 134A.001 to 134A.008', eSignStatute: 'Texas UETA, Tex. Bus. & Com. Code §§ 322.001 to 322.021', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'UT', name: 'Utah', statute: 'Utah Uniform Trade Secrets Act, Utah Code Ann. §§ 13-24-1 to 13-24-9', eSignStatute: 'Utah UETA, Utah Code Ann. §§ 46-4-101 to 46-4-503', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'VT', name: 'Vermont', statute: 'Vermont Uniform Trade Secrets Act, 9 V.S.A. §§ 4601 to 4609 & 12 V.S.A. § 523', eSignStatute: 'Vermont UETA, 9 V.S.A. §§ 270 to 290', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -1056,6 +1068,13 @@
                 articles[12][1] += '\nSouth Dakota remedies. Courts may enjoin actual or threatened misappropriation and must reasonably safeguard alleged secrets in litigation (§§ 37-29-2 and 37-29-5). Subject to equitable limits, damages may include actual loss plus unjust enrichment not already counted, or an alternative reasonable royalty for unauthorized use or disclosure. For willful and malicious misappropriation the court may award additional exemplary damages up to twice the § 37-29-3(a) award. Section 37-29-4 permits reasonable prevailing-party attorney fees for such misconduct, a bad-faith claim or bad faith in seeking or opposing termination of an injunction.';
                 articles[14][1] += '\nSouth Dakota enforcement. Section 53-9-6 generally voids contractual limits on ordinary judicial enforcement or the time to enforce rights. Check authorized arbitration and surety exceptions. A venue stipulation outside the choices listed in § 15-5-6 requires a court order addressing juror fees and mileage.';
                 articles[15][1] += '\nSouth Dakota electronic records. Verify consent to electronic dealings, signing intent and attribution. Give each recipient an accurate record they can print and save on receipt and retrieve later. A sender who inhibits printing or storage cannot enforce that record against the recipient (§§ 53-12-8, 53-12-13, 53-12-17, 53-12-19, 53-12-21 and 53-12-25).';
+            }
+            if (!st || st.code === 'TN') {
+                articles[2][1] += '\nTennessee trade secrets. Under § 47-25-1702, information in any form must derive actual or potential independent economic value from being neither generally known nor readily ascertainable by proper means to others who could benefit. Reasonable secrecy measures are required. Assess the source, consent, duties and knowledge or reason to know for each acquisition, disclosure or use.';
+                articles[8][1] += '\nTennessee workplace disclosures. No employee or job applicant must sign or renew this agreement as a condition of employment to keep workplace sexual harassment confidential (§ 50-1-108). This agreement does not restrict reporting or discussing such harassment. Section 50-1-304(b) bars dismissal solely for refusing to participate in or remain silent about covered illegal activities. Apply the definition and exclusions in § 50-1-304(a)(3) without limiting separate discrimination protections.';
+                articles[10][1] += '\nTennessee duration. A contractual duty to maintain trade secret confidentiality or limit trade secret use does not fail solely because it lacks a time or geographic limit (§ 47-25-1708(b)(1)). This rule does not confer trade secret status on all confidential information.';
+                articles[12][1] += '\nTennessee remedies. Courts may enjoin actual or threatened misappropriation and must reasonably protect alleged secrets in litigation (§§ 47-25-1703 and 47-25-1706). Subject to equitable limits, damages may include actual loss plus unjust enrichment not already counted, or an alternative reasonable royalty for unauthorized disclosure or use. For willful and malicious misappropriation, courts may award exemplary damages up to twice the § 47-25-1704(a) award. Section 47-25-1705 permits reasonable prevailing-party attorney fees for that misconduct, a bad-faith claim or bad faith in seeking or resisting termination of an injunction.';
+                articles[15][1] += '\nTennessee electronic records. Verify agreement to transact electronically, signing intent and attribution. Provide each recipient an accurate record they can save and print at receipt and retrieve later. A sender who inhibits saving or printing cannot enforce that electronic record against the recipient (§§ 47-10-105, 47-10-107 to 47-10-109 and 47-10-112).';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';
