@@ -437,3 +437,23 @@ for (const text of expected) {
         'Massachusetts electronic delivery','M.G.L. c. 110G'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const mi = mode.states.find(state=>state.code==='MI');
+assert.match(mi.limitation,/State trade secrets only .*3 years.*reasonable diligence.*445\.1907/);
+assert.match(mi.venue,/600\.1621 and 600\.1629/);
+for (const term of ['445.1902','445.1903','445.1904','445.1905','445.1906','445.1907','445.1908',
+    'nonduplicative unjust enrichment','Continuing misappropriation is one claim','six years','600.5807(9)',
+    '90-day period','15.363','450.838(3)'])
+    assert.ok(mi.rider.includes(term),term);
+const michigan = expected.find(text=>text.startsWith('STATE OF MICHIGAN (MI)'));
+assert.ok(michigan);
+for (const text of expected) {
+    const covered = text===expected[1] || text===michigan;
+    assert.equal(text.includes(mi.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Michigan employment mobility','445.774a','Michigan wage disclosures','408.483a',
+        'Michigan protected reports','being about to report','employee knows the report is false',
+        'Michigan public records','15.243(1)(f)','15.244','445.1904 supplies no exemplary damages multiplier',
+        'Michigan electronic delivery','450.835 and 450.838'])
+        assert.equal(articles.includes(term),covered,term);
+}

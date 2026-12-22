@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.21';
+    const version = '2.22';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -507,7 +507,21 @@
                     'Execution. Confirm consent, attribution, retention and receipt under M.G.L. c. 110G, §§ 5, 7–9, 12 and 15. A sender blocking storage or printing cannot enforce that electronic record against the recipient (§ 8(c)).'
                 ].join('\n')
             },
-            { code: 'MI', name: 'Michigan', statute: 'Michigan Uniform Trade Secrets Act, Mich. Comp. Laws §§ 445.1901 to 445.1910', eSignStatute: 'Michigan UETA, MCL §§ 450.831 to 450.849', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'MI', name: 'Michigan',
+                statute: 'Michigan Uniform Trade Secrets Act, MCL 445.1901 to 445.1910',
+                eSignStatute: 'Michigan Uniform Electronic Transactions Act, MCL 450.831 to 450.849',
+                limitation: 'State trade secrets only • 3 years from discovery or when reasonable diligence should have revealed the misappropriation (MCL 445.1907)',
+                venue: 'Check defendant residence, business or corporate registered office, statutory fallback and claim-specific exceptions (MCL 600.1621 and 600.1629).',
+                rider: [
+                    'Michigan law, if applicable',
+                    'Scope. Under MCL 445.1902, information must have actual or potential independent economic value because others who could benefit do not generally know and cannot readily ascertain it by proper means. Reasonable secrecy efforts are required. Assess acquisition, disclosure or use, consent, knowledge and duties separately.',
+                    'Relief. MCL 445.1903 permits injunctions against actual or threatened misappropriation and affirmative protective steps. If prohibiting future use would be unreasonable, the court may condition use on a reasonable royalty for no longer than use could have been prohibited. MCL 445.1904 permits actual loss plus nonduplicative unjust enrichment or an alternative royalty for unauthorized disclosure or use, subject to the inequitable change-of-position exception.',
+                    'Fees and secrecy. MCL 445.1905 permits discretionary reasonable prevailing-party attorney fees for a bad-faith claim, bad faith seeking or opposing termination of an injunction, or willful and malicious misappropriation. MCL 445.1906 requires reasonable judicial protection of alleged trade secrets.',
+                    'Deadlines. Continuing misappropriation is one claim (MCL 445.1907). MCL 445.1908 preserves contractual remedies even when based on misappropriation. Ordinary breach claims for damages or money due generally have six years from accrual (MCL 600.5807(9) and 600.5827). The Whistleblowers’ Protection Act has a separate 90-day period from the alleged violation (MCL 15.363).',
+                    'Execution. Verify consent, attribution, retention and receipt under MCL 450.835, 450.837 to 450.839, 450.842 and 450.845. Sender interference with storage or printing makes the electronic record unenforceable against the recipient under MCL 450.838(3).'
+                ].join('\n')
+            },
             { code: 'MN', name: 'Minnesota', statute: 'Minnesota Uniform Trade Secrets Act, Minn. Stat. §§ 325C.01 to 325C.08', eSignStatute: 'Minnesota UETA, Minn. Stat. §§ 325L.01 to 325L.19', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MS', name: 'Mississippi', statute: 'Mississippi Uniform Trade Secrets Act, Miss. Code Ann. §§ 75-26-1 to 75-26-19', eSignStatute: 'Mississippi UETA, Miss. Code Ann. §§ 75-12-1 to 75-12-39', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MO', name: 'Missouri', statute: 'Missouri Uniform Trade Secrets Act, Mo. Rev. Stat. §§ 417.450 to 417.467', eSignStatute: 'Missouri UETA, Mo. Rev. Stat. §§ 432.200 to 432.295', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -635,6 +649,14 @@
                 articles[8][1] += '\nMassachusetts whistleblowing. Where M.G.L. c. 149, § 185 applies, covered public and utility employees may make protected reports, threaten disclosure, cooperate, testify, object or refuse participation without retaliation. For public-body disclosures under § 185(b)(1), preserve written notice to a supervisor and a reasonable opportunity to correct, subject to § 185(c)(2) exceptions for qualifying emergencies, fear of physical harm and specified crime reports. This agreement adds no reporting prerequisite.';
                 articles[12][1] += '\nMassachusetts contract remedies. Where M.G.L. c. 93, § 42F(b)(1) applies, to the extent a contractual remedy depends on the economic advantage of information claimed as confidential, assess confidentiality under the § 42 trade secret definition, considering the contract terms and circumstances. Designation alone does not establish that remedy.';
                 articles[15][1] += '\nMassachusetts electronic delivery. Where M.G.L. c. 110G applies, obtain both parties’ agreement to transact electronically and give each recipient a final record it can print and save at receipt. Preserve applicable delivery and format requirements and each party’s right to decline electronic handling of other transactions.';
+            }
+            if (!st || st.code === 'MI') {
+                articles[2][1] += '\nMichigan employment mobility. Where Michigan law applies, this agreement imposes no post-employment ban on competing work (MCL 445.774a). General claims about trade secrets known to an employee and a move to a competitor alone do not establish threatened misappropriation. Duties against unauthorized use and disclosure remain in force.';
+                articles[8][1] += '\nMichigan wage disclosures. Where MCL 408.483a applies, employees may disclose their own wages. No employee must promise wage secrecy or waive that right. No employer may discharge, formally discipline or discriminate in advancement for that disclosure.';
+                articles[8][1] += '\nMichigan protected reports. Where MCL 15.361 to 15.363 apply, no retaliation is permitted for reporting or being about to report an actual or suspected violation of law, rule or regulation to a public body, orally or in writing, directly or through a person acting for the employee, unless the employee knows the report is false. Preserve participation requested by a public body in an investigation, hearing, inquiry or court action. This agreement requires no prior permission or notice for those activities.';
+                articles[8][1] += '\nMichigan public records. A confidentiality label alone creates no exemption. MCL 15.243(1)(f) allows withholding only for qualifying voluntary policy submissions meeting its authorized confidentiality and public description requirements. That exemption excludes submissions required by law or as a condition of a government contract, license or other benefit. Separate exempt material and release nonexempt portions as MCL 15.244 requires.';
+                articles[12][1] += '\nMichigan damages. MCL 445.1904 supplies no exemplary damages multiplier. Any federal enhancement depends on a separate federal basis and its own requirements.';
+                articles[15][1] += '\nMichigan electronic delivery. Where MCL 450.835 and 450.838 apply, obtain each party’s agreement to transact electronically and provide a final copy each recipient can print and save when received. Preserve mandatory delivery and format rules and each party’s choice for future transactions.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;
