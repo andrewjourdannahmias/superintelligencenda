@@ -418,3 +418,22 @@ for (const text of expected) {
         '21-102(b)(3)','22-112'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const ma = mode.states.find(state=>state.code==='MA');
+assert.match(ma.limitation,/State trade secrets only .*3 years.*reasonable diligence.*42E/);
+assert.match(ma.venue,/223, §§ 1 and 8/);
+for (const term of ['42A','42B','42C','42D','42E','42F','twice the subsection (a) award',
+    'before related discovery','Continuing disclosure or use is one claim','six years','twenty years','§ 8(c)'])
+    assert.ok(ma.rider.includes(term),term);
+const massachusetts = expected.find(text=>text.startsWith('STATE OF MASSACHUSETTS (MA)'));
+assert.ok(massachusetts);
+for (const text of expected) {
+    const covered = text===expected[1] || text===massachusetts;
+    assert.equal(text.includes(ma.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Massachusetts employment mobility','§ 24L','Massachusetts reverse engineering',
+        'properly accessed materials','Massachusetts wage rights','§ 105A','Massachusetts whistleblowing',
+        '§ 185(c)(2)','Massachusetts contract remedies','§ 42F(b)(1)','considering the contract terms and circumstances',
+        'Massachusetts electronic delivery','M.G.L. c. 110G'])
+        assert.equal(articles.includes(term),covered,term);
+}

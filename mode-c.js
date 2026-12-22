@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.20';
+    const version = '2.21';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -492,7 +492,21 @@
                     'Execution. Review Com. Law §§ 21-102, 21-104, 21-106 through 21-108, 21-111 and 21-114. Blocking storage or printing defeats enforcement of the electronic record against the affected recipient under § 21-107(c).'
                 ].join('\n')
             },
-            { code: 'MA', name: 'Massachusetts', statute: 'Massachusetts Uniform Trade Secrets Act (MUTSA), Mass. Gen. Laws ch. 93, §§ 42 to 42G', eSignStatute: 'Massachusetts UETA, M.G.L. c. 110G, §§ 1 to 18', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'MA', name: 'Massachusetts',
+                statute: 'Massachusetts Uniform Trade Secrets Act, M.G.L. c. 93, §§ 42 to 42G',
+                eSignStatute: 'Massachusetts Uniform Electronic Transactions Act, M.G.L. c. 110G, §§ 1 to 18',
+                limitation: 'State trade secrets only • 3 years from discovery or when reasonable diligence should have revealed the misappropriation (M.G.L. c. 93, § 42E)',
+                venue: 'Check residence, usual place of business and special corporate venue rules (M.G.L. c. 223, §§ 1 and 8).',
+                rider: [
+                    'Massachusetts law, if applicable',
+                    'Scope. Under M.G.L. c. 93, § 42, identify specific information, recorded or otherwise. At the time of alleged misappropriation, it must offer actual or potential economic advantage because others who could benefit do not generally know and cannot readily ascertain it by proper means. Reasonable protective efforts are required. Assess acquisition, disclosure or use, duties, knowledge and consent separately.',
+                    'Relief. Section 42A permits equitable relief for actual or threatened misappropriation, affirmative protective steps and, exceptionally, a royalty for future use limited to the permissible injunction period. Section 42B allows actual loss plus nonduplicative unjust enrichment or an alternative reasonable royalty for unauthorized use or disclosure, subject to the inequitable change-of-position exception. For willful and malicious misappropriation, a court may add exemplary damages up to twice the subsection (a) award.',
+                    'Fees and procedure. Under § 42C, reasonable prevailing-party attorney fees and costs are discretionary for bad faith in bringing or defending a claim or seeking or resisting entry or termination of an injunction, or for willful and malicious misappropriation. Section 42D requires judicial secrecy safeguards, particularized allegations and sufficient identification of each secret before related discovery.',
+                    'Deadlines. Continuing disclosure or use is one claim (§ 42E). Check § 42F before pursuing contract relief. From accrual, ordinary contract claims generally have six years and contracts under seal twenty years (M.G.L. c. 260, §§ 1 and 2). Check exceptions and separate statutory periods.',
+                    'Execution. Confirm consent, attribution, retention and receipt under M.G.L. c. 110G, §§ 5, 7–9, 12 and 15. A sender blocking storage or printing cannot enforce that electronic record against the recipient (§ 8(c)).'
+                ].join('\n')
+            },
             { code: 'MI', name: 'Michigan', statute: 'Michigan Uniform Trade Secrets Act, Mich. Comp. Laws §§ 445.1901 to 445.1910', eSignStatute: 'Michigan UETA, MCL §§ 450.831 to 450.849', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MN', name: 'Minnesota', statute: 'Minnesota Uniform Trade Secrets Act, Minn. Stat. §§ 325C.01 to 325C.08', eSignStatute: 'Minnesota UETA, Minn. Stat. §§ 325L.01 to 325L.19', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'MS', name: 'Mississippi', statute: 'Mississippi Uniform Trade Secrets Act, Miss. Code Ann. §§ 75-26-1 to 75-26-19', eSignStatute: 'Mississippi UETA, Miss. Code Ann. §§ 75-12-1 to 75-12-39', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -613,6 +627,14 @@
                 articles[8][1] += '\nMaryland employee rights. Where Labor & Employment § 3-715 applies, no term waives substantive or procedural rights or remedies for future sexual harassment claims or related retaliation claims. No adverse action may follow refusal to accept a prohibited waiver. Preserve protected wage inquiries, discussions, disclosures, requests for explanations and assistance to others under § 3-304.1 without retaliation, subject to lawful limits and statutory exceptions.';
                 articles[8][1] += '\nMaryland public records. Where General Provisions § 4-335 applies, the custodian must deny inspection of portions containing trade secrets or confidential commercial, financial, geological or geophysical information. A label alone does not decide access. Preserve all mandatory disclosures.';
                 articles[15][1] += '\n\nMARYLAND — OPTIONAL SEPARATE CONSENT TO ELECTRONIC TRANSACTIONS\nWhere Com. Law § 21-104 applies, use paper unless each party separately consents below or in a separate optional authorization. Payment or acceptance of the NDA alone supplies no consent. Each party may decline electronic processing for other transactions.\nI agree to conduct this transaction electronically.\nDisclosing Party consent signature and date ____________________\nReceiving Party consent signature and date ____________________\nProvide each recipient a final record it can save and print when received. Preserve mandatory delivery and format requirements (§ 21-107). To the extent Maryland’s Uniform Computer Information Transactions Act governs, apply its rules instead of Title 21 (§ 21-102(b)(3)). Confirm scope and assent under §§ 22-102, 22-103 and 22-112.';
+            }
+            if (!st || st.code === 'MA') {
+                articles[2][1] += '\nMassachusetts employment mobility. Where M.G.L. c. 149, § 24L applies, this confidentiality agreement imposes no noncompetition covenant. It does not prevent lawful work for a competitor or use of general professional skills.';
+                articles[3][1] += '\nMassachusetts reverse engineering. Under M.G.L. c. 93, § 42, reverse engineering of properly accessed materials or information is not itself an improper means. Article IV restricts that conduct only to the extent independently enforceable by contract. This distinction grants no additional access or training rights.';
+                articles[8][1] += '\nMassachusetts wage rights. Preserve protected inquiries, discussions and disclosures concerning an employee’s own or another employee’s wages without retaliation (M.G.L. c. 149, § 105A). Preserve lawful limits on disclosure of others’ compensation by personnel with job-related access, subject to prior written consent and public-record exceptions.';
+                articles[8][1] += '\nMassachusetts whistleblowing. Where M.G.L. c. 149, § 185 applies, covered public and utility employees may make protected reports, threaten disclosure, cooperate, testify, object or refuse participation without retaliation. For public-body disclosures under § 185(b)(1), preserve written notice to a supervisor and a reasonable opportunity to correct, subject to § 185(c)(2) exceptions for qualifying emergencies, fear of physical harm and specified crime reports. This agreement adds no reporting prerequisite.';
+                articles[12][1] += '\nMassachusetts contract remedies. Where M.G.L. c. 93, § 42F(b)(1) applies, to the extent a contractual remedy depends on the economic advantage of information claimed as confidential, assess confidentiality under the § 42 trade secret definition, considering the contract terms and circumstances. Designation alone does not establish that remedy.';
+                articles[15][1] += '\nMassachusetts electronic delivery. Where M.G.L. c. 110G applies, obtain both parties’ agreement to transact electronically and give each recipient a final record it can print and save at receipt. Preserve applicable delivery and format requirements and each party’s right to decline electronic handling of other transactions.';
             }
             articles[17][1] = articles[17][1].replace('seat and language','judicial forum and language');
             const references = st ? [st] : US_STATES_LEGAL_DB;
