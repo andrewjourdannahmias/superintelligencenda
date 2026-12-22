@@ -688,3 +688,21 @@ for (const text of expected) {
         '9-08-04','North Dakota electronic records','9-16-08'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const oh = mode.states.find(state=>state.code==='OH');
+assert.match(oh.statute,/1333\.61 to 1333\.69/);
+assert.match(oh.eSignStatute,/1306\.01 to 1306\.15/);
+assert.match(oh.limitation,/4 years.*reasonable diligence.*one claim.*1333\.66/);
+assert.ok(oh.venue.includes('Civ.R. 3(C)'));
+for (const term of ['1333.67','six years','four years','2305.07','4113.52(A)(1)(f)','24 hours','180 days','124.341(A)'])
+    assert.ok(oh.rider.includes(term),term);
+const ohio = expected.find(text=>text.startsWith('STATE OF OHIO (OH)'));
+assert.ok(ohio);
+for (const text of expected) {
+    const covered = text===expected[1] || text===ohio;
+    assert.equal(text.includes(oh.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Ohio trade secrets','Ohio protected reports','Ohio public records',
+        'Ohio remedies','three times the § 1333.63(A) award','Ohio electronic records','1306.11'])
+        assert.equal(articles.includes(term),covered,term);
+}

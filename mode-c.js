@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.34';
+    const version = '2.35';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -699,7 +699,20 @@
                     'Retaliation. Under § 34-01-20(3) and (4), calendar 180 days for an employee civil action from the latest applicable event: violation, completion of department proceedings or completion of a qualifying grievance procedure. Exhaust required remedies and check whether statutory appeal forecloses this action. A complaint for optional department assistance is due within 300 days of the alleged wrongdoing. Do not wait for that deadline to assess suit.'
                 ].join('\n')
             },
-            { code: 'OH', name: 'Ohio', statute: 'Ohio Uniform Trade Secrets Act, Ohio Rev. Code §§ 1333.61 to 1333.69', eSignStatute: 'Ohio UETA, O.R.C. §§ 1306.01 to 1306.23', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'OH', name: 'Ohio',
+                statute: 'Ohio Uniform Trade Secrets Act, Ohio Rev. Code §§ 1333.61 to 1333.69',
+                eSignStatute: 'Ohio Uniform Electronic Transactions Act, Ohio Rev. Code §§ 1306.01 to 1306.15 (§ 1306.05)',
+                limitation: 'File within 4 years after discovery or when reasonable diligence would have revealed the misappropriation. Continuing misappropriation is one claim (§ 1333.66).',
+                venue: 'Ohio Civ.R. 3(C) options include the defendant’s residence, principal place of business, relevant activities or where all or part of the claim arose. Check special rules and transfer.',
+                rider: [
+                    'Ohio law, if applicable',
+                    'Claims. Section 1333.67 displaces conflicting state civil remedies for trade secret misappropriation. It preserves contractual remedies, civil remedies independent of misappropriation and criminal remedies.',
+                    'Timing. From accrual, ordinary written contract claims generally have six years and unwritten contract claims four years (§§ 2305.06 and 2305.07). Check consumer transactions, special statutes and transition rules separately.',
+                    'Reporting. For qualifying violations under § 4113.52(A)(1)(f), notify a supervisor or responsible officer orally, then provide a detailed written report. If the employer neither corrects nor makes a reasonable good-faith effort within 24 hours from the earlier of oral notice or receipt of the report, that provision permits detailed written reporting to specified authorities. Other reporting rights remain independent.',
+                    'Retaliation. Section 4113.52(D) generally allows 180 days from discipline or retaliation to sue in common pleas court. Check the exclusion for appointing-authority action following a § 124.341(A) report.'
+                ].join('\n')
+            },
             { code: 'OK', name: 'Oklahoma', statute: 'Oklahoma Uniform Trade Secrets Act, 78 Okla. Stat. §§ 85 to 94', eSignStatute: 'Oklahoma UETA, 12A O.S. §§ 15-101 to 15-121', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'OR', name: 'Oregon', statute: 'Oregon Uniform Trade Secrets Act, Or. Rev. Stat. §§ 646.461 to 646.475', eSignStatute: 'Oregon UETA, ORS §§ 84.001 to 84.061', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'PA', name: 'Pennsylvania', statute: 'Pennsylvania Uniform Trade Secrets Act (PUTSA), 12 Pa. C.S. §§ 5301 to 5308', eSignStatute: 'Pennsylvania Electronic Transactions Act, 73 P.S. §§ 2260.101 to 2260.5101', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -916,6 +929,13 @@
                 articles[8][1] += '\nNorth Dakota public records. Under § 44-04-18.4, check the statutory category, privileged nature and absence of prior public disclosure. Review permit, licensing and law enforcement exceptions before relying on confidentiality.';
                 articles[12][1] += '\nNorth Dakota remedies. Under §§ 47-25.1-02 to 47-25.1-05, a court may enjoin actual or threatened misappropriation and must reasonably safeguard alleged secrets in litigation. Subject to equitable limits, damages may include actual loss plus nonduplicative unjust enrichment, or an alternative reasonable royalty for unauthorized disclosure or use. For willful and malicious misappropriation, the court may award exemplary damages up to twice the § 47-25.1-03(1) award. Reasonable prevailing-party fees are discretionary for such misconduct, a bad-faith claim or bad faith in seeking or resisting injunction termination. Sections 9-08-03 and 9-08-04 void contractual penalties and generally bar preset damages unless actual damages would be impracticable or extremely difficult to determine.';
                 articles[15][1] += '\nNorth Dakota electronic records. Confirm coverage, agreement to transact electronically, intent and attribution. Give each recipient an accurate record they can save and print upon receipt and access later. A sender who inhibits saving or printing cannot enforce that electronic record against the recipient (§§ 9-16-02, 9-16-04, 9-16-06 to 9-16-08 and 9-16-11).';
+            }
+            if (!st || st.code === 'OH') {
+                articles[2][1] += '\nOhio trade secrets. Under § 1333.61, information must derive actual or potential independent economic value from being neither generally known nor readily ascertainable by proper means to others who could benefit. Reasonable secrecy efforts are required. Assess improper means, consent, duties and knowledge or reason to know for each acquisition, disclosure or use.';
+                articles[8][1] += '\nOhio protected reports. Preserve required and protected reports and related accuracy inquiries without retaliation. Check the reporting route and reasonable good-faith verification requirements under § 4113.52. No internal process here delays or restricts independently protected disclosures.';
+                articles[8][1] += '\nOhio public records. Identify specific material claimed as a trade secret and substantiate its economic value and secrecy safeguards. An NDA label alone cannot establish an exception under §§ 149.43 and 1333.61(D). Release nonexempt portions as required by law.';
+                articles[12][1] += '\nOhio remedies. Under §§ 1333.62 to 1333.65, courts may enjoin actual or threatened misappropriation and must reasonably protect alleged secrets in litigation. Subject to equitable limits, recoverable damages may include actual loss and unjust enrichment not already counted, or an alternative equitable royalty for unauthorized disclosure or use. For willful and malicious misappropriation the court may award additional punitive or exemplary damages up to three times the § 1333.63(A) award. Reasonable prevailing-party fees are discretionary for that misconduct, a bad-faith claim or bad faith in seeking or opposing injunction termination.';
+                articles[15][1] += '\nOhio electronic records. Confirm scope, agreement to transact electronically, signing intent and attribution. Consent to one transaction does not waive the right to decline electronic means for others. Provide an accurate, complete record each recipient can save and print at receipt and access later. A sender who prevents the recipient from saving or printing the record cannot enforce it against that recipient (§§ 1306.04, 1306.06 to 1306.08 and 1306.11).';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';
