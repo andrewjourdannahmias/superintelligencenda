@@ -744,3 +744,23 @@ for (const text of expected) {
         'willful or malicious misappropriation, punitive damages may reach twice','Oregon electronic records','84.022'])
         assert.equal(articles.includes(term),covered,term);
 }
+
+const pa = mode.states.find(state=>state.code==='PA');
+assert.match(pa.statute,/5301 to 5308/);
+assert.match(pa.eSignStatute,/Act 69 of 1999.*901/);
+assert.match(pa.limitation,/3 years.*reasonable diligence.*5307.*each act separately/);
+assert.match(pa.venue,/1006.*2179/);
+for (const term of ['Heraeus Medical','separate accrual','four years','5525(a)(3)','5308','180 days'])
+    assert.ok(pa.rider.includes(term),term);
+const pennsylvania = expected.find(text=>text.startsWith('STATE OF PENNSYLVANIA (PA)'));
+assert.ok(pennsylvania);
+for (const text of expected) {
+    const covered = text===expected[1] || text===pennsylvania;
+    assert.equal(text.includes(pa.rider),covered);
+    const articles=text.split('EXHIBIT A —')[0];
+    for (const term of ['Pennsylvania trade secrets','Pennsylvania whistleblowers',
+        'Pennsylvania public records','Right-to-Know Law § 707(b)','708(b)(11)',
+        'Pennsylvania remedies','twice the § 5304(a) award','Pennsylvania electronic records',
+        'Act 69 of 1999'])
+        assert.equal(articles.includes(term),covered,term);
+}

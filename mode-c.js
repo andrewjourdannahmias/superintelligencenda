@@ -66,7 +66,7 @@
         ];
     }
     const status = 'UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED';
-    const version = '2.37';
+    const version = '2.38';
     const registry = '74-r28';
     function metadata(id) {
         return [status, 'Instrument: SNDA-' + id, 'Template version: ' + version + ' | Registry baseline: ' + registry,
@@ -739,7 +739,19 @@
                     'Medical licensees. Review ORS 653.297 and 653.298 before use. Check the parties, statutory definition of an NDA, protected proprietary material, exceptions and applicable dates. Covered restrictions may be void.'
                 ].join('\n')
             },
-            { code: 'PA', name: 'Pennsylvania', statute: 'Pennsylvania Uniform Trade Secrets Act (PUTSA), 12 Pa. C.S. §§ 5301 to 5308', eSignStatute: 'Pennsylvania Electronic Transactions Act, 73 P.S. §§ 2260.101 to 2260.5101', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
+            {
+                code: 'PA', name: 'Pennsylvania',
+                statute: 'Pennsylvania Uniform Trade Secrets Act (PUTSA), 12 Pa.C.S. §§ 5301 to 5308',
+                eSignStatute: 'Pennsylvania Electronic Transactions Act, Act 69 of 1999, §§ 301, 303 to 305, 308 and 901',
+                limitation: 'File within 3 years after discovery or when reasonable diligence would have revealed the misappropriation (12 Pa.C.S. § 5307). Assess each act separately.',
+                venue: 'Check Pa.R.Civ.P. 1006 for individuals and 2179 for corporations and similar entities. Review where the claim arose, relevant transactions, service on individuals and corporate office or regular business locations.',
+                rider: [
+                    'Pennsylvania law, if applicable',
+                    'Timing. In Heraeus Medical GmbH v. Esschem, Inc., the Third Circuit applied separate accrual to continuing misappropriation under Pennsylvania law. Later acts do not revive expired claims. Check current controlling authority. Ordinary written and express oral contract claims generally have four years from accrual, subject to exceptions (42 Pa.C.S. §§ 5502 and 5525(a)(3), (8)).',
+                    'Claims. Under 12 Pa.C.S. § 5308, PUTSA displaces conflicting state civil remedies for trade secret misappropriation. It preserves contractual remedies, other civil remedies independent of trade secret misappropriation and criminal remedies.',
+                    'Protected reports. Check public body status, funding, covered work and statutory definitions. Under § 4(a) of the Pennsylvania Whistleblower Law, a civil action must be brought within 180 days after the alleged violation. Review civil service procedures separately.'
+                ].join('\n')
+            },
             { code: 'RI', name: 'Rhode Island', statute: 'Rhode Island Uniform Trade Secrets Act, R.I. Gen. Laws §§ 6-41-1 to 6-41-11', eSignStatute: 'Rhode Island UETA, R.I.G.L. §§ 42-127.1-1 to 42-127.1-20', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'SC', name: 'South Carolina', statute: 'South Carolina Trade Secrets Act, S.C. Code Ann. §§ 39-8-10 to 39-8-130', eSignStatute: 'South Carolina UETA, S.C. Code Ann. §§ 26-6-10 to 26-6-210', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
             { code: 'SD', name: 'South Dakota', statute: 'South Dakota Uniform Trade Secrets Act, S.D. Codified Laws §§ 37-29-1 to 37-29-11', eSignStatute: 'South Dakota UETA, SDCL §§ 53-12-1 to 53-12-50', limitation: 'Check by claim', venue: 'Confirm jurisdiction', rider: 'Confirm applicable exceptions, deadlines, venue and available relief before signing.' },
@@ -975,6 +987,13 @@
                 articles[8][1] += '\nOregon public records. The trade secret exemption under ORS 192.345(2) is conditional. Assess whether public interest requires disclosure in the particular case. Preserve statutory immunity for qualifying public disclosures under ORS 646.473(3).';
                 articles[12][1] += '\nOregon remedies. Courts may enjoin actual or threatened misappropriation and must reasonably protect alleged secrets in litigation (ORS 646.463 and 646.469). Subject to ORS 646.465(1), damages may include actual loss plus unjust enrichment not already counted. A reasonable royalty is the minimum for unauthorized disclosure or use. For willful or malicious misappropriation, punitive damages may reach twice the award under ORS 646.465(1) and (2). Courts may award reasonable prevailing-party fees for that misconduct, a bad-faith claim or bad faith in seeking or opposing termination of an injunction (ORS 646.467).';
                 articles[15][1] += '\nOregon electronic records. Confirm agreement to transact electronically, intent and attribution. Give each recipient an accurate record they can print and save at receipt and access later. A sender who inhibits printing or storage cannot enforce the electronic record against that recipient (ORS 84.013, 84.019, 84.022, 84.025 and 84.034).';
+            }
+            if (!st || st.code === 'PA') {
+                articles[2][1] += '\nPennsylvania trade secrets. Under 12 Pa.C.S. § 5302, even a customer list must derive actual or potential independent economic value from being neither generally known nor readily ascertainable by proper means to others who could benefit. Reasonable secrecy measures are required. Assess improper means, consent, duties and what the recipient knew or had reason to know for each acquisition, disclosure or use.';
+                articles[8][1] += '\nPennsylvania whistleblowers. Preserve covered employees’ protection from retaliation for good-faith reports or impending reports to an employer or appropriate authority of public-body wrongdoing or waste, or waste by another covered employer. Preserve protection when an appropriate authority requests participation in an investigation, hearing, inquiry or court action (Whistleblower Law §§ 2 and 3).';
+                articles[8][1] += '\nPennsylvania public records. For Right-to-Know Law § 707(b) notice, submit a signed statement from the submitting party’s representative with records containing trade secrets or confidential proprietary information. The submitter has five business days from receipt of notice to provide input. Substantiate the exemption under § 708(b)(11). A designation alone does not decide disclosure.';
+                articles[12][1] += '\nPennsylvania remedies. Courts may enjoin actual or threatened misappropriation and must reasonably protect alleged secrets in litigation (12 Pa.C.S. §§ 5303 and 5306). Subject to equitable limits, damages may include actual loss plus unjust enrichment not already counted, or an alternative reasonable royalty for unauthorized use or disclosure. For willful and malicious misappropriation as defined in § 5302, the court may award exemplary damages up to twice the § 5304(a) award. Under § 5305, reasonable attorney fees, expenses and costs may go to the prevailing party for that misconduct, a bad-faith claim or bad faith in seeking or opposing termination of an injunction.';
+                articles[15][1] += '\nPennsylvania electronic records. Confirm agreement to transact electronically, signing intent and attribution. Provide an accurate record each recipient can save and print upon receipt and access later. A sender who inhibits storage or printing cannot enforce that electronic record against the recipient. For electronic steps authorized in a nonelectronic consumer agreement, obtain separate express acknowledgment and specify which steps and how they will occur (Act 69 of 1999, §§ 301, 303 to 305, 308 and 901).';
             }
             if (!st || st.code === 'NY') {
                 articles[2][1] += '\nNew York trade secrets. Assess knowledge outside and inside the business, secrecy measures, competitive value, development effort or cost and ease of lawful acquisition or duplication. A common-law claim requires possession of a trade secret and another’s use in breach of an agreement, confidence or duty or following discovery by improper means. A label alone does not establish secrecy.';
