@@ -10,6 +10,7 @@ const shaHandler=html.slice(html.indexOf("        document.getElementById('navCo
 const setup=`
 const assert=(ok,message)=>{if(!ok)throw new Error(message);};
 const elements=new Map();let copies=0,verifiedServiceKey='',currentStatus='pending',hasOrder=false;
+const contractMode='omnibus', updateLiveCryptographicHash=async()=>{};
 const latestSha256Hash='a'.repeat(64);
 const document={
  documentElement:{setAttribute(){}},body:{appendChild(){},removeChild(){}},

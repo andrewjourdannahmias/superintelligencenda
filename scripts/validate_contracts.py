@@ -16,49 +16,29 @@ STATES = dict(item.split(":") for item in (
     "WA:Washington|WV:West Virginia|WI:Wisconsin|WY:Wyoming"
 ).split("|"))
 TITLE = re.compile(r"^ *STATE OF (.+?) \(([A-Z]{2})\) STANDALONE SUPERINTELLIGENCE NDA & IP AGREEMENT *$", re.M)
-FIELDS = ("TRADE SECRET STATUTE", "E-SIGN / UETA STATUTE", "LIMITATION PERIOD",
-          "DESIGNATED VENUE", "EFFECTIVE DATE", "DISCLOSING PARTY",
-          "COMMERCIAL PORTFOLIO", "REGISTERED CONTACT", "PRIMARY DOMICILE",
-          "AUTHORIZED SIGNATORY")
-ARTICLES = ["I", "II", "III", "IV", "V", "VI", "VII"]
+ARTICLES = "I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII".split()
 
 
 def validate(text):
     titles = list(TITLE.finditer(text))
-    seen = set()
     errors = []
-    for i, title in enumerate(titles):
-        name, code = title.groups()
-        end = titles[i + 1].start() if i + 1 < len(titles) else len(text)
-        rule = "=" * 80
-        section = text[title.end():end]
-        lines = section.splitlines()[1:]
-        number = f"[INDIVIDUAL STATE CONTRACT #{i + 1:02d} OF 50]"
-        if len(lines) < 3 or lines[0].strip() != number or lines[1] != rule or rule not in lines[2:]:
-            errors.append(f"{code}: check numbering and document boundaries")
-            continue
-        lines = lines[2:lines.index(rule, 2)]
-        content = "\n".join(lines)
-        if code in seen or i >= 50 or code != list(STATES)[i] or name != STATES.get(code, "").upper():
-            errors.append(f"{code}: duplicate or incorrect state")
-        seen.add(code)
-        identifier = "SNDA-2026-STATE-" + code
-        for field, expected in [("INSTRUMENT ID", identifier), ("State Instrument ID", identifier),
-                                *((label, None) for label in FIELDS)]:
-            values = [line.strip().split(":", 1)[1].strip() for line in lines
-                      if line.strip().startswith(field + ":")]
-            if len(values) != 1 or values[0] in ("", "undefined", "null") or (
-                    expected is not None and values[0] != expected):
-                errors.append(f"{code}: check {field}")
-        articles = re.findall(r"^ARTICLE ([IVX]+) — .+$", content, re.M)
-        if articles != ARTICLES or "PREAMBLE:" not in lines:
-            errors.append(f"{code}: check preamble and articles I–VII")
-        clauses = re.findall(r"^  (\d+\.\d+) \S", content, re.M)
-        if clauses != "1.1 1.2 2.1 2.2 3.1 4.1 4.2 4.3 4.4 5.1 5.2".split():
-            errors.append(f"{code}: check numbered clauses")
-        if not re.search(r"^  Disclosing Party Signatory: +\S", content, re.M):
-            errors.append(f"{code}: missing signature field")
-    errors.extend(f"{code}: missing state" for code in sorted(STATES.keys() - seen))
+    if len(titles) != 50:
+        errors.append("Expected exactly 50 state documents")
+    for i, (title, code) in enumerate(zip(titles, STATES)):
+        end = titles[i+1].start() if i+1 < len(titles) else len(text)
+        body = text[title.end():end]
+        if title.groups() != (STATES[code].upper(), code):
+            errors.append(f"{code}: incorrect state or order")
+        if re.findall(r"^Instrument: (.*)$", body, re.M) != ["SNDA-STATE-" + code]:
+            errors.append(f"{code}: incorrect instrument")
+        if re.findall(r"^([IVX]+)\. .+$", body, re.M) != ARTICLES:
+            errors.append(f"{code}: check articles I–XVIII")
+        for field in ("UNSIGNED TEMPLATE — MUTUAL EXECUTION REQUIRED", "Disclosing Party:",
+                      "Receiving Party:", "Contact:", "Domicile:", "Brand:", "DTSA notice",
+                      "Disclosing Party signature:", "Receiving Party signature:",
+                      "EXHIBIT A", "EXHIBIT B", STATES[code]+" | ", "H. Deletion certificate"):
+            if field not in body:
+                errors.append(f"{code}: missing {field}")
     return errors
 
 

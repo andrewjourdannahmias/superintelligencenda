@@ -1,0 +1,23 @@
+# Oklahoma statutory source review
+
+December 22, 2026 • Template 2.36 • Master and Oklahoma agreements
+
+Articles III, IX, XIII and XVI apply conditionally. Exhibit B is informational. Listing Oklahoma does not select its law. The links include official Oklahoma texts and 2025 code reproductions. Counsel should verify intervening amendments and applicability before release.
+
+## Trade secrets
+
+- Title 78, [§ 86](https://law.justia.com/codes/oklahoma/title-78/section-78-86/). Identify the information, value from secrecy, reasonable protection, route of acquisition, consent, duties and knowledge. Review mistake and any material change of position. Check [§ 94](https://law.justia.com/codes/oklahoma/title-78/section-78-94/) for conduct predating the Act.
+- [§ 87](https://law.justia.com/codes/oklahoma/title-78/section-78-87/) permits relief against threatened or actual misuse. Review residual commercial advantage, duration and exceptional future-use royalties separately from [§ 88](https://govt.westlaw.com/okjc/Document/NDA7CE9D0C8CA11DB8F04FB3E68C8F4C5) damages. Consider detrimental reliance before notice. Avoid double counting loss and enrichment. The discretionary two-times limit applies to the additional exemplary award. Check fee grounds under [§ 89](https://law.justia.com/codes/oklahoma/title-78/section-78-89/) and litigation safeguards under [§ 90](https://law.justia.com/codes/oklahoma/title-78/section-78-90/).
+- [§ 91](https://govt.westlaw.com/okjc/Document/NDAEFF6F0C8CA11DB8F04FB3E68C8F4C5) uses actual or reasonably diligent discovery and treats continuing misuse as one claim. [§ 92](https://law.justia.com/codes/oklahoma/title-78/section-78-92/) preserves contract remedies despite displacement of conflicting state civil remedies.
+
+## Deadlines, venue and mobility
+
+- [12 O.S. § 95(A)](https://govt.westlaw.com/okjc/Document/N683A2BA0C68E11DB8F04FB3E68C8F4C5) generally allows five years for written and three for unwritten contracts from accrual. Review [15 O.S. § 216](https://law.justia.com/codes/oklahoma/title-15/section-15-216/) before relying on shortened deadlines or restrictions on enforcement. Assess arbitration and controlling federal law separately.
+- Title 12, [§ 134](https://law.justia.com/codes/oklahoma/title-12/section-12-134/), [§ 137](https://law.justia.com/codes/oklahoma/title-12/section-12-137/) and [§ 139](https://law.justia.com/codes/oklahoma/title-12/section-12-139/). Check special rules first. For Oklahoma companies check entity type, principal office, relevant individuals, where the claim arose and codefendants. For nonresidents and foreign corporations consider property, debts, presence and codefendants. Confirm jurisdiction independently.
+- Title 15, [§ 217](https://law.justia.com/codes/oklahoma/title-15/section-15-217/), [§ 218](https://law.justia.com/codes/oklahoma/title-15/section-15-218/) and [§ 219](https://law.justia.com/codes/oklahoma/title-15/section-15-219/). Check transaction and geographic limits on goodwill and dissolution exceptions. Distinguish [§ 219A](https://govt.westlaw.com/okjc/Document/N9F4A1550C69911DB8F04FB3E68C8F4C5) on direct sales solicitation of established customers from [§ 219B](https://law.justia.com/codes/oklahoma/title-15/section-15-219b/) on personnel solicitation. No additional restriction is imposed here.
+
+## Public submissions and electronic records
+
+- [51 O.S. § 24A.10](https://law.justia.com/codes/oklahoma/title-51/section-51-24a-10/). Check specific competitive and timing conditions under B. Under C, confirm the receiving body and submission purpose before relying on discretionary confidentiality.
+- Title 12A, [§ 15-103](https://law.justia.com/codes/oklahoma/title-12a/section-12a-15-103/), [§ 15-105](https://law.justia.com/codes/oklahoma/title-12a/section-12a-15-105/), [§ 15-107](https://law.justia.com/codes/oklahoma/title-12a/section-12a-15-107/), [§ 15-109](https://law.justia.com/codes/oklahoma/title-12a/section-12a-15-109/) and [§ 15-112](https://law.justia.com/codes/oklahoma/title-12a/section-12a-15-112/) address scope, agreement, recognition, attribution and retention. Distinguish the original enactment through [§ 15-120](https://law.justia.com/codes/oklahoma/title-12a/section-12a-15-120/) from the later certification authority provision in [§ 15-121](https://law.justia.com/codes/oklahoma/title-12a/section-12a-15-121/).
+- **Before release** have counsel assess [§ 15-108](https://law.justia.com/codes/oklahoma/title-12a/section-12a-15-108/)(a) and (c) for the locked preview. Keep execution separate from preview. Test immediate printing and saving by each recipient at delivery. Sender restrictions can prevent enforcement against that recipient. Payment controls remain unchanged.
