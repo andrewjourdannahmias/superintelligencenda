@@ -174,6 +174,32 @@ for (const law of ['New South Wales, Australia','Singapore']) {
         }
     }
 }
+// New Zealand privacy coverage can be independent of both the seat and governing law.
+for (const law of ['New Zealand','New South Wales, Australia']) {
+    for (const seat of ['Auckland, New Zealand','Sydney, Australia']) {
+        for (const training of [true,false]) {
+            lawField.value=law;
+            seatField.value=seat;
+            document.getElementById('intlTrainingConsent').checked=training;
+            assert.equal(api.validation(),'');
+            await api.render();
+            const draft=api.text();
+            assert.equal(shownHash,createHash('sha256').update(draft).digest('hex'));
+            const bodies=api.articles({law,seat,training});
+            assert.equal(bodies.length,18);
+            assert.equal(bodies[6][1].includes('sections 114 and 116'),law==='New Zealand');
+            assert.equal(bodies[6][1].includes('qualifying computer-generated work'),law==='New Zealand');
+            assert.equal(bodies[15][1].includes('sections 226–228'),law==='New Zealand');
+            assert.equal(bodies[14][1].includes('court proceedings are generally public'),seat==='Auckland, New Zealand');
+            assert.equal(bodies[14][1].includes('For Sydney, check'),seat==='Sydney, Australia');
+            assert.match(draft,/New Zealand Privacy Commissioner and affected individuals as soon as practicable/);
+            assert.match(draft,/IPP 3A notices/);
+            assert.match(draft,/provider reusing data for its own training/);
+            assert.match(draft,/IPP 12 basis/);
+            assert.match(draft,training ? /proposal alone authorizes no training/ : /No model training/);
+        }
+    }
+}
 lawField.value=details.intlGoverningLaw;
 seatField.value=details.intlSeat;
 assert.equal(api.text(),alpha);
