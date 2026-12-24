@@ -223,6 +223,29 @@ for (const law of ['DIFC, United Arab Emirates','ADGM, United Arab Emirates','Si
         }
     }
 }
+// Selecting Korean substantive law must preserve each independently chosen seat.
+lawField.value='Republic of Korea';
+for (const seat of api.seats) {
+    seatField.value=seat;
+    for (const training of [true,false]) {
+        document.getElementById('intlTrainingConsent').checked=training;
+        assert.equal(api.validation(),'');
+        await api.render();
+        const draft=api.text();
+        assert.equal(shownHash,createHash('sha256').update(draft).digest('hex'));
+        assert.ok(draft.includes('The legal seat shall be '+seat+';'));
+        assert.match(draft,/independent economic value/);
+        assert.match(draft,/Articles 22 and 45 of the Korean Copyright Act/);
+        assert.match(draft,/Article 3 of the Korean Electronic Signature Act/);
+        assert.match(draft,/Article 39 of the Korean Arbitration Act/);
+        assert.match(draft,/separately assess whether a report/);
+        assert.match(draft,/Korean National Core Technology/);
+        assert.match(draft,/assess high-impact status before provision/);
+        assert.match(draft,training ? /proposal alone authorizes no training/ : /No model training/);
+    }
+}
+assert.doesNotMatch(alpha,/Articles 22 and 45 of the Korean Copyright Act/);
+assert.match(alpha,/Where Korean PIPA applies/);
 lawField.value=details.intlGoverningLaw;
 seatField.value=details.intlSeat;
 assert.equal(api.text(),alpha);
