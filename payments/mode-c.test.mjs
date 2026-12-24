@@ -200,6 +200,29 @@ for (const law of ['New Zealand','New South Wales, Australia']) {
         }
     }
 }
+// DIFC procedure is independent of the substantive law. No implicit mainland or ADGM seat.
+for (const law of ['DIFC, United Arab Emirates','ADGM, United Arab Emirates','Singapore']) {
+    for (const seat of ['DIFC, Dubai, United Arab Emirates','Singapore']) {
+        for (const training of [true,false]) {
+            lawField.value=law;
+            seatField.value=seat;
+            document.getElementById('intlTrainingConsent').checked=training;
+            assert.equal(api.validation(),'');
+            await api.render();
+            const draft=api.text();
+            assert.equal(shownHash,createHash('sha256').update(draft).digest('hex'));
+            assert.equal(draft.includes('DIFC Electronic Transactions Law'),law.startsWith('DIFC'));
+            assert.equal(draft.includes('ADGM Electronic Transactions Regulations'),law.startsWith('ADGM'));
+            assert.equal(draft.includes('each right, purpose, duration and territory'),law!=='Singapore');
+            assert.equal(draft.includes('Receiving Party assigns'),law==='Singapore');
+            assert.equal(draft.includes('under the DIFC Arbitration Law'),seat.startsWith('DIFC'));
+            assert.equal(draft.includes('writing under section 2A'),seat==='Singapore');
+            assert.match(draft,/DIFC Data Protection Regulation 10/);
+            assert.match(draft,/Under ADGM rules, the controller/);
+            assert.match(draft,training ? /proposal alone authorizes no training/ : /No model training/);
+        }
+    }
+}
 lawField.value=details.intlGoverningLaw;
 seatField.value=details.intlSeat;
 assert.equal(api.text(),alpha);
