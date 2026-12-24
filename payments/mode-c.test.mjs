@@ -318,10 +318,59 @@ for (const seat of api.seats) {
 assert.match(alpha,/immediately inform affected individuals/);
 assert.match(alpha,/consent or an Article 36 exception/);
 assert.doesNotMatch(alpha,/Article 103 separately for software/);
+// Mainland governing law must not overwrite the independent legal seat.
+lawField.value='China';
+for (const seat of api.seats) {
+    seatField.value=seat;
+    for (const training of [true,false]) {
+        document.getElementById('intlTrainingConsent').checked=training;
+        assert.equal(api.validation(),'');
+        await api.render();
+        const draft=api.text();
+        assert.equal(shownHash,createHash('sha256').update(draft).digest('hex'));
+        assert.ok(draft.includes('The legal seat shall be '+seat+';'));
+        assert.match(draft,/as applied in mainland China/);
+        assert.match(draft,/Article 10 of the Anti-Unfair Competition Law/);
+        assert.match(draft,/Articles 27 and 29 of the PRC Copyright Law/);
+        assert.doesNotMatch(draft,/Receiving Party assigns/);
+        assert.match(draft,/Article 88 of the PRC Arbitration Law/);
+        assert.match(draft,/visible and embedded labeling/);
+        assert.match(draft,/exclusive signer control/);
+        assert.match(document.getElementById('intlDraftStatus').textContent,/verify the foreign seat/);
+        assert.match(draft,training ? /proposal alone authorizes no training/ : /No model training/);
+    }
+}
+assert.match(alpha,/PIPL Article 57/);
+assert.match(alpha,/PRC Data Security Law Article 36/);
+assert.doesNotMatch(alpha,/as applied in mainland China/);
+// Verify every offered law, seat and training choice, including restoration of the original preview below.
+let combinations=0;
+for (const law of api.laws) {
+    for (const seat of api.seats) {
+        for (const training of [true,false]) {
+            lawField.value=law;
+            seatField.value=seat;
+            document.getElementById('intlTrainingConsent').checked=training;
+            assert.equal(api.validation(),'');
+            await api.render();
+            const draft=api.text();
+            assert.equal(document.getElementById('intlContractText').textContent,draft);
+            assert.equal(shownHash,createHash('sha256').update(draft).digest('hex'));
+            assert.equal(api.articles({law,seat,training}).length,18);
+            assert.ok(api.regimes.every(r=>draft.includes('['+r.code+']')));
+            assert.ok(draft.includes('The legal seat shall be '+seat+';'));
+            assert.ok(draft.includes('substantive law of '+(law==='China'?'the People’s Republic of China as applied in mainland China':law)+','));
+            assert.match(draft,training ? /proposal alone authorizes no training/ : /No model training/);
+            assert.equal(draft.includes('Article 88 of the PRC Arbitration Law'),law==='China');
+            combinations++;
+        }
+    }
+}
+assert.equal(combinations,api.laws.length*api.seats.length*2);
 lawField.value=details.intlGoverningLaw;
 seatField.value=details.intlSeat;
 await api.render();
-assert.doesNotMatch(document.getElementById('intlDraftStatus').textContent,/Check stamp duty|separate arbitration assent|Mexico: specify/);
+assert.doesNotMatch(document.getElementById('intlDraftStatus').textContent,/Check stamp duty|separate arbitration assent|Mexico: specify|verify the foreign seat/);
 assert.equal(api.text(),alpha);
 who={name:'Beta <img src=x onerror=alert(1)>',org:'Beta Brand',email:'beta@example.test'};
 await api.render();
@@ -339,4 +388,4 @@ paid=true;await document.getElementById('intlDownloadBtn').handlers.click();asse
 paid=false;await document.getElementById('intlDownloadBtn').handlers.click();assert.equal(downloads,1,'revoked export denied');
 assert.ok(JSON.parse(html.match(/const PAID_EXPORT_BUTTONS = (\[[^;]+\])/)[1]).includes("intlDownloadBtn"));
 assert.match(html,/SNDAModeC\.text\(\)/,'new order snapshots include the standalone document');
-console.log('PASS: Mode C isolation, 18 articles/regimes, non-U.S. forum validation, per-user text safety, exact SHA-256, training consent, filtering, mode switching and fresh paid/revoked export checks');
+console.log('PASS: '+combinations+' combinations, Mode C isolation, 18 articles/regimes, non-U.S. forum validation, per-user text safety, exact SHA-256, training consent, filtering, mode switching and fresh paid/revoked export checks');
