@@ -39,6 +39,20 @@ for (const training of [false,true]) {
     assert.match(restriction,/sign a separate written schedule|separate written schedule signed by both parties/);
     assert.match(restriction,/Neither this agreement nor a training schedule permits model distillation, public or shared-model training/);
 }
+assert.match(alpha,/at the controller’s choice/);
+assert.match(alpha,/processor shall notify the controller without undue delay/);
+assert.match(alpha,/where feasible within 72 hours/);
+assert.match(alpha,/Article 48 for foreign orders/);
+for (const [law, expected] of [['France',/each right transferred/],['Germany',/Copyright remains with the author/]]) {
+    document.getElementById('intlGoverningLaw').value=law;
+    const draft=api.text();
+    assert.match(draft,expected);
+    assert.doesNotMatch(draft,/Receiving Party assigns/);
+    assert.equal(api.articles({law}).length,18);
+}
+document.getElementById('intlGoverningLaw').value='Singapore';
+assert.equal(api.text(),alpha);
+assert.match(alpha,/Receiving Party assigns/);
 who={name:'Beta <img src=x onerror=alert(1)>',org:'Beta Brand',email:'beta@example.test'};
 await api.render();
 assert.ok(!api.text().includes('Alpha User'));
