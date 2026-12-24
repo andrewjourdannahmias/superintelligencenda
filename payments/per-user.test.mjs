@@ -109,6 +109,11 @@ assert.match(warning,/domicile state/);
 assert.equal(requestCount,0);
 checkoutContext.userDomicileSelect.value='State of Florida';
 await clickCheckout();
+assert.match(warning,/accept the purchase terms/);
+assert.equal(requestCount,0);
+assert.equal(redirected,false);
+checkoutElements.get('purchaseConsent').checked=true;
+await clickCheckout();
 assert.equal(requestCount,1);
 assert.equal(redirected,true);
 for (const id of ['userNameInput','userEmailInput','userDomicileSelect']) {

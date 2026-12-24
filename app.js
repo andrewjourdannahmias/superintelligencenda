@@ -1151,6 +1151,12 @@
                 localStorage.setItem('snda.storage.check','1');
                 localStorage.removeItem('snda.storage.check');
                 if (!validateNdaRequirements()) return;
+                const consent = document.getElementById('purchaseConsent');
+                if (!consent.checked) {
+                    showStatusMessage('Please review and accept the purchase terms before continuing.', 'warning');
+                    consent.focus?.();
+                    return;
+                }
                 if (!intelligenceEntities.some(entity => entity.checked)) {
                     showStatusMessage('Select at least one entity for your document snapshot.', 'warning'); return;
                 }
@@ -1159,6 +1165,7 @@
                 await updateLiveCryptographicHash();
                 const draft = orderDraft();
                 const expected = await Promise.all(SNDAModeC.documentsFor(draft).map(([,value])=>computeSha256(value)));
+                if (!consent.checked) throw new Error('Please accept the purchase terms before continuing.');
                 const response = await fetch(DELIVERY_API + '/v1/orders', {
                     method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({draft})
                 });
@@ -1166,9 +1173,11 @@
                 const order = await response.json();
                 if (JSON.stringify(order.hashes)!==JSON.stringify(expected) || JSON.stringify(draft)!==JSON.stringify(orderDraft()))
                     throw new Error('Draft changed or the saved documents differ. Review and try again.');
+                if (!consent.checked) throw new Error('Checkout canceled. Review the purchase terms and try again.');
                 localStorage.setItem(ORDER_STORAGE, JSON.stringify({
                     order_id:order.order_id, access_token:order.access_token, downloaded:false, awaitingCheckout:true
                 }));
+                consent.checked = false;
                 window.location.assign(order.checkout_url);
             } catch (error) {
                 showStatusMessage(error.message || 'Please enable browser storage before checkout.', 'warning');

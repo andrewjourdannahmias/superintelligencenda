@@ -44,11 +44,15 @@ for(const id of ['domesticText','domesticText','intlContractText','domesticText'
     get('toggleModeQuickBtn').handlers.click();
 }
 const checkout=get('executeNdaBtn').handlers.click;
+assert.doesNotMatch(read('index.html').match(/<input id="purchaseConsent"[^>]*>/)[0], /checked/i);
+get('purchaseConsent').checked=true;
 await checkout();
 assert.equal(redirects,0);
 corrupt=false;
 await checkout();
 assert.equal(redirects,1);
+assert.equal(get('purchaseConsent').checked,false);
+get('purchaseConsent').checked=true;
 get('modeCardInternational').handlers.click();
 await checkout();
 assert.equal(redirects,1);
