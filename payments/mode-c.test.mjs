@@ -30,6 +30,15 @@ assert.equal(shownHash,createHash('sha256').update(alpha).digest('hex'));
 assert.match(alpha,/Alpha User/);assert.match(alpha,/Example Receiver/);assert.match(alpha,/Example Provider/);
 assert.ok(!/18 U\.S\.C|15 U\.S\.C|Fla\. Stat|snda_live_|SERVICE-CREDENTIAL/.test(alpha));
 assert.match(alpha,/No model training/);assert.match(alpha,/UNSIGNED DRAFT/);
+assert.doesNotMatch(html,/Binds across|172\+ nations|WORLDWIDE TREATY ENGINE/i);
+assert.match(alpha,/foreign demand alone does not establish permission/i);
+assert.match(alpha,/do not apply to legally protected reporting/);
+assert.match(alpha,/Suspend the affected processing or transfer/);
+for (const training of [false,true]) {
+    const restriction=api.articles({training})[3][1];
+    assert.match(restriction,/sign a separate written schedule|separate written schedule signed by both parties/);
+    assert.match(restriction,/Neither this agreement nor a training schedule permits model distillation, public or shared-model training/);
+}
 who={name:'Beta <img src=x onerror=alert(1)>',org:'Beta Brand',email:'beta@example.test'};
 await api.render();
 assert.ok(!api.text().includes('Alpha User'));
