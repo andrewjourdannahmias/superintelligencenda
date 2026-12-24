@@ -308,7 +308,7 @@ for (const seat of api.seats) {
         assert.ok(draft.includes('The legal seat shall be '+seat+';'));
         assert.match(draft,/lawful acquisition exceptions under Article 164/);
         assert.match(draft,/prior written agreement under Articles 87 and 121/);
-        assert.match(draft,/proportional revenue share or fixed, determined remuneration/);
+        assert.match(draft,/proportional revenue share or a flat fee specified in advance/);
         assert.match(draft,/Article 103 separately for software/);
         assert.doesNotMatch(draft,/Receiving Party assigns/);
         assert.match(draft,/Commercial Code Articles 93 and 97/);
@@ -336,7 +336,7 @@ for (const seat of api.seats) {
         assert.match(draft,/Articles 27 and 29 of the PRC Copyright Law/);
         assert.doesNotMatch(draft,/Receiving Party assigns/);
         assert.match(draft,/Article 88 of the PRC Arbitration Law/);
-        assert.match(draft,/visible and embedded labeling/);
+        assert.match(draft,/clearly displayed and embedded labeling/);
         assert.match(draft,/exclusive signer control/);
         assert.match(document.getElementById('intlDraftStatus').textContent,/verify the foreign seat/);
         assert.match(draft,training ? /proposal alone authorizes no training/ : /No model training/);
