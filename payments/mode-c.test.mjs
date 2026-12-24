@@ -14,6 +14,8 @@ const api=context.window.SNDAModeC;
 let active=true,paid=false,downloads=0,shownHash='',who={name:'Alpha User',org:'Alpha Brand',email:'alpha@example.test'};
 api.init({identity:()=>who,providers:()=>[{parent:'Example Provider',models:'Example model'}],active:()=>active,setDigest:h=>shownHash=h,paid:async()=>paid,download:()=>downloads++,select:()=>{active=true;api.activate();}});
 assert.equal(api.regimes.length,18);
+assert.equal(api.laws.length,17);
+assert.equal(api.seats.length,10);
 assert.equal(new Set(api.regimes.map(r=>r.code)).size,18);
 assert.equal(api.articles({}).length,18);
 assert.match(api.validation(),/governing law/);
@@ -362,11 +364,27 @@ for (const law of api.laws) {
             assert.ok(draft.includes('substantive law of '+(law==='China'?'the People’s Republic of China as applied in mainland China':law)+','));
             assert.match(draft,training ? /proposal alone authorizes no training/ : /No model training/);
             assert.equal(draft.includes('Article 88 of the PRC Arbitration Law'),law==='China');
+            assert.match(draft,/Mode C revision: C-2\.51/);
+            assert.match(draft,/Execution record IDs/);
+            assert.match(draft,/latest mutually signed revision/);
+            assert.match(draft,/Emergency relief may be requested/);
+            assert.match(draft,/unless both parties sign a different period/);
+            assert.match(draft,/Neither this agreement nor a training schedule permits model distillation/);
+            for (const [letter, label] of Object.entries({
+                D:'Training authorization', E:'Earlier disclosures', F:'Background IP',
+                G:'Approved processors', H:'Deletion certificate'
+            })) {
+                assert.ok(draft.includes('Exhibit '+letter),letter);
+                assert.equal(draft.split('\n'+letter+'. '+label+' •').length,2);
+            }
             combinations++;
         }
     }
 }
-assert.equal(combinations,api.laws.length*api.seats.length*2);
+assert.equal(combinations,340);
+await import('./mode-c-package.mjs');
+assert.throws(()=>api.text({domicile:'',providers:[]}),/Unexpected U.S. domicile/);
+console.log('PASS: 340 international combinations, C-2.51 and Exhibits D–H');
 lawField.value=details.intlGoverningLaw;
 seatField.value=details.intlSeat;
 await api.render();
@@ -388,4 +406,4 @@ paid=true;await document.getElementById('intlDownloadBtn').handlers.click();asse
 paid=false;await document.getElementById('intlDownloadBtn').handlers.click();assert.equal(downloads,1,'revoked export denied');
 assert.ok(JSON.parse(html.match(/const PAID_EXPORT_BUTTONS = (\[[^;]+\])/)[1]).includes("intlDownloadBtn"));
 assert.match(html,/SNDAModeC\.text\(\)/,'new order snapshots include the standalone document');
-console.log('PASS: '+combinations+' combinations, Mode C isolation, 18 articles/regimes, non-U.S. forum validation, per-user text safety, exact SHA-256, training consent, filtering, mode switching and fresh paid/revoked export checks');
+console.log('PASS: Mode C isolation, 18 articles/regimes, non-U.S. forum validation, per-user text safety, exact SHA-256, training consent, filtering, mode switching and fresh paid/revoked export checks');

@@ -2,6 +2,17 @@
 
 Review date 2026-12-24. This is a drafting checklist for the standalone B2B agreement. It is outside the signed text. The sources below support specific checks. They do not establish clearance for a particular transaction. Recheck authoritative local-language texts, amendments and territorial scope before signing.
 
+## International revision C-2.51
+
+The package format remains at 2.50. The international revision appears inside the hashed Mode C document. It leaves earlier paid snapshots unchanged. The U.S. package supplies a domicile field even for a blank draft. The international renderer rejects that field so a mixed order cannot select domestic clauses for Mode C.
+
+- Article IV requires a signed Exhibit D for limited training. Its prohibitions and mandatory statutory exceptions continue to apply.
+- Identify earlier disclosures in E and background rights in F. Obtain any separate local assignments. For a different ordinary confidentiality period, sign an amendment under XVII.
+- Use G for processor approval and incident deadlines. Use H to certify deletion and document any lawful retention. Mandatory deadlines prevail.
+- Retain the signed revision, execution record IDs and both parties’ acceptance. Confirm arbitration requirements for the chosen seat.
+
+Run `node payments/mode-c.test.mjs` for all 340 combinations with the full provider list. When the package Worker is present, the same command checks all 52 documents per order against the browser output, manifest byte lengths and hashes. Run `node payments/package.test.mjs` and `node payments/preview.test.mjs` with the domestic package implementation for the state-specific checks and checkout simulation.
+
 ## Steps for each transaction
 
 1. Record both legal entities, representative authority, purpose, dates, locations and existing provider terms. Obtain both signatures on the same final version. Stop if the intended provider has not accepted.
