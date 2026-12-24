@@ -106,6 +106,27 @@ for (const law of ['Ontario, Canada','Québec, Canada','Singapore']) {
         assert.match(draft,/Moral rights cannot be assigned/);
     }
 }
+// Japanese substantive terms and Tokyo procedure are independent.
+for (const law of ['Japan','Singapore']) {
+    for (const seat of ['Tokyo, Japan','Singapore']) {
+        for (const training of [true,false]) {
+            lawField.value=law;
+            seatField.value=seat;
+            document.getElementById('intlTrainingConsent').checked=training;
+            assert.equal(api.validation(),'');
+            await api.render();
+            const draft=api.text();
+            assert.equal(shownHash,createHash('sha256').update(draft).digest('hex'));
+            for (const clause of ['managed as secret','Articles 27 and 28 of the Japanese Copyright Act','moral rights protected by Article 59','Article 30-4','authenticity presumption under Article 3']) {
+                assert.equal(draft.includes(clause),law==='Japan',clause);
+            }
+            assert.equal(draft.includes('Article 13 of the Japanese Arbitration Act'),seat==='Tokyo, Japan');
+            assert.match(draft,/APPI applies, specify the use purpose/);
+            assert.match(draft,/actual or suspected leakage/);
+            assert.match(draft,training ? /proposal alone authorizes no training/ : /No model training/);
+        }
+    }
+}
 lawField.value=details.intlGoverningLaw;
 seatField.value=details.intlSeat;
 assert.equal(api.text(),alpha);
