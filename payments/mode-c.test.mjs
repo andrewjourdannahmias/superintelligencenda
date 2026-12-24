@@ -127,6 +127,28 @@ for (const law of ['Japan','Singapore']) {
         }
     }
 }
+assert.match(html,/separate schedule to grant training permission/);
+for (const law of ['Singapore','Ontario, Canada']) {
+    for (const seat of ['Singapore','Toronto, Ontario, Canada']) {
+        for (const training of [true,false]) {
+            lawField.value=law;
+            seatField.value=seat;
+            document.getElementById('intlTrainingConsent').checked=training;
+            assert.equal(api.validation(),'');
+            await api.render();
+            const draft=api.text();
+            assert.equal(shownHash,createHash('sha256').update(draft).digest('hex'));
+            assert.equal(draft.includes('circumstances giving rise to the duty of confidence'),law==='Singapore');
+            assert.equal(draft.includes('section 140 of the Copyright Act 2021'),law==='Singapore');
+            assert.equal(draft.includes('section 8 of the Singapore Electronic Transactions Act'),law==='Singapore');
+            assert.equal(draft.includes('writing under section 2A'),seat==='Singapore');
+            assert.match(draft,/section 187 of the Singapore Copyright Act/);
+            assert.match(draft,/computational data analysis meeting sections 243 and 244/);
+            assert.match(draft,/three calendar days after the day it determines/);
+            assert.match(draft,training ? /proposal alone authorizes no training/ : /No model training/);
+        }
+    }
+}
 lawField.value=details.intlGoverningLaw;
 seatField.value=details.intlSeat;
 assert.equal(api.text(),alpha);
