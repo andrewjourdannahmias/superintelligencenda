@@ -246,8 +246,33 @@ for (const seat of api.seats) {
 }
 assert.doesNotMatch(alpha,/Articles 22 and 45 of the Korean Copyright Act/);
 assert.match(alpha,/Where Korean PIPA applies/);
+// All existing seats remain foreign for an Indian governing-law choice.
+lawField.value='India';
+for (const seat of api.seats) {
+    seatField.value=seat;
+    for (const training of [true,false]) {
+        document.getElementById('intlTrainingConsent').checked=training;
+        assert.equal(api.validation(),'');
+        await api.render();
+        const draft=api.text();
+        assert.equal(shownHash,createHash('sha256').update(draft).digest('hex'));
+        assert.ok(draft.includes('The legal seat shall be '+seat+';'));
+        assert.match(draft,/section 27 of the Indian Contract Act/);
+        assert.match(draft,/duration, territory, royalty and other consideration/);
+        assert.doesNotMatch(draft,/Receiving Party assigns/);
+        assert.match(draft,/notified reciprocal territory/);
+        assert.match(draft,/Check state stamp duty/);
+        assert.match(document.getElementById('intlDraftStatus').textContent,/separate signed assignment/);
+        assert.match(draft,training ? /proposal alone authorizes no training/ : /No model training/);
+    }
+}
+assert.match(alpha,/listed cyber incidents within six hours/);
+assert.match(alpha,/when applicable and in force, Indian DPDP Rule 7/);
+assert.doesNotMatch(alpha,/section 27 of the Indian Contract Act/);
 lawField.value=details.intlGoverningLaw;
 seatField.value=details.intlSeat;
+await api.render();
+assert.doesNotMatch(document.getElementById('intlDraftStatus').textContent,/Check stamp duty/);
 assert.equal(api.text(),alpha);
 who={name:'Beta <img src=x onerror=alert(1)>',org:'Beta Brand',email:'beta@example.test'};
 await api.render();
