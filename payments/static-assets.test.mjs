@@ -44,16 +44,26 @@ for (const [name, values] of Object.entries(directives)) {
 const apiHost = read('app.js').match(/const DELIVERY_API = '([^']+)'/)[1];
 assert.ok(directives['connect-src'].includes(apiHost), 'connect-src must allow the delivery API ' + apiHost);
 
-// 3. Third-party stylesheets: cdnjs files carry an integrity hash; Google Fonts (generated per browser) is the only exception.
+// 3. Stylesheets and fonts load only from this site, so no visitor IP address goes to Google or a CDN.
+for (const host of ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com']) {
+    assert.ok(!hostsIn(head).has(host), host + ' must not be loaded; self-host the file instead');
+}
 const stylesheets = [...head.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>|<link\b[^>]*href="[^"]+"[^>]*rel="stylesheet"[^>]*>/gi)].map(m => m[0]);
 const localStyles = [];
 for (const tag of stylesheets) {
     const href = tag.match(/\shref="([^"]+)"/)[1];
-    if (!/^https?:\/\//i.test(href)) { localStyles.push(href.replace(/^\.?\//, '')); continue; }
-    if (href.startsWith('https://fonts.googleapis.com/')) continue;
-    assert.match(tag, /\sintegrity="sha(256|384|512)-[A-Za-z0-9+/=]+"/, 'integrity hash required on ' + href);
-    assert.match(tag, /\scrossorigin="anonymous"/, 'crossorigin="anonymous" required with integrity on ' + href);
+    assert.ok(!/^(https?:)?\/\//i.test(href), 'third-party stylesheet not allowed: ' + href);
+    const file = href.replace(/^\.?\//, '');
+    localStyles.push(file);
+    // A vendored stylesheet that carries an integrity hash must still match it byte for byte.
+    const integrity = tag.match(/\sintegrity="(sha(?:256|384|512))-([A-Za-z0-9+/=]+)"/);
+    if (integrity) {
+        const digest = createHash(integrity[1]).update(readFileSync(new URL('../' + file, import.meta.url))).digest('base64');
+        assert.equal(digest, integrity[2], file + ' must match its integrity hash');
+    }
 }
+assert.ok(localStyles.includes('assets/fonts/fonts.css'), 'self-hosted Google Fonts stylesheet linked');
+assert.ok(localStyles.some(file => /^assets\/vendor\/fontawesome-[\d.]+\/css\/all\.min\.css$/.test(file)), 'self-hosted Font Awesome stylesheet linked');
 assert.ok(localStyles.includes('assets/site.css'), 'compiled Tailwind stylesheet linked');
 const tailwindLink = head.indexOf('href="assets/site.css"');
 assert.ok(tailwindLink > head.lastIndexOf('</style>'), 'compiled Tailwind CSS must load after the page <style> block (same order the CDN used)');
@@ -65,20 +75,32 @@ const pdfModule = read('payments/document-pdf.mjs');
 assert.ok(html.includes("import('./payments/document-pdf.mjs')") || read('app.js').includes("import('./payments/document-pdf.mjs')"), 'PDF module import found');
 const vendorPath = pdfModule.match(/new URL\('\.\.\/(assets\/vendor\/[^']+)', import\.meta\.url\)/)?.[1];
 assert.ok(vendorPath, 'PDF module must load jsPDF from this site');
-assert.deepEqual([...hostsIn(pdfModule.replace(/^\s*\/\/.*$/gm, ''))], ['fonts.gstatic.com'], 'PDF module may reach only its Google Fonts file; jsPDF must load from this site');
+assert.deepEqual([...hostsIn(pdfModule.replace(/^\s*\/\/.*$/gm, ''))], [], 'PDF module must load jsPDF and its font from this site');
+const pdfFontPath = pdfModule.match(/FONT_URL = new URL\('\.\.\/(assets\/fonts\/[^']+\.ttf)', import\.meta\.url\)/)?.[1];
+assert.ok(pdfFontPath, 'PDF module must load its font from this site');
 const expected = pdfModule.match(/SCRIPT_INTEGRITY = '(sha384-[^']+)'/)[1];
 const actual = 'sha384-' + createHash('sha384').update(readFileSync(new URL('../' + vendorPath, import.meta.url))).digest('base64');
 assert.equal(actual, expected, 'vendored jsPDF must match SCRIPT_INTEGRITY');
 
 // 5. The Pages workflow publishes every local file the page loads (a missing file is a 404 on the live site).
 const workflow = read('.github/workflows/publish-pages.yml');
-const published = workflow.match(/cp --parents ([^\n]+) _site\//)[1].trim().split(/\s+/);
-for (const file of [...new Set([...scriptFiles, ...localStyles, 'payments/document-pdf.mjs', vendorPath])]) {
+const copyLines = [...workflow.matchAll(/cp( -r)? --parents ([^\n]+) _site\//g)];
+assert.ok(copyLines.length, 'publish-pages.yml copy step found');
+const publishedFiles = copyLines.filter(m => !m[1]).flatMap(m => m[2].trim().split(/\s+/));
+const publishedDirs = copyLines.filter(m => m[1]).flatMap(m => m[2].trim().split(/\s+/).map(dir => dir.replace(/\/$/, '') + '/'));
+const isPublished = file => publishedFiles.includes(file) || publishedDirs.some(dir => file.startsWith(dir));
+// Font and image files that the local stylesheets point to (fonts.css, Font Awesome webfonts) must ship too.
+const cssAssets = localStyles.flatMap(sheet => [...read(sheet).matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)]
+    .map(([, ref]) => ref.split(/[?#]/)[0])
+    .filter(ref => ref && !/^(data:|https?:|\/\/)/i.test(ref))
+    .map(ref => new URL(ref, new URL(sheet, 'file:///site/')).pathname.replace(/^\/site\//, '')));
+assert.ok(cssAssets.length > 0, 'local stylesheets reference their font files');
+for (const file of [...new Set([...scriptFiles, ...localStyles, ...cssAssets, 'payments/document-pdf.mjs', vendorPath, pdfFontPath])]) {
     assert.ok(existsSync(new URL('../' + file, import.meta.url)), file + ' exists');
-    assert.ok(published.includes(file), file + ' must be listed in publish-pages.yml');
+    assert.ok(isPublished(file), file + ' must be listed in publish-pages.yml');
 }
 for (const privateFile of ['payments/worker.mjs', 'payments/schema.sql', 'package.json', 'tailwind.config.js']) {
-    assert.ok(!published.includes(privateFile), privateFile + ' must not be published');
+    assert.ok(!isPublished(privateFile), privateFile + ' must not be published');
 }
 
-console.log('Passed: scripts load only from this site, the policy blocks inline and third-party scripts, Font Awesome is hash-pinned, jsPDF is self-hosted and verified, and every loaded file is published.');
+console.log('Passed: scripts load only from this site, the policy blocks inline and third-party scripts, fonts and Font Awesome are self-hosted (Font Awesome still hash-checked), jsPDF and the PDF font are self-hosted and verified, and every loaded file is published.');

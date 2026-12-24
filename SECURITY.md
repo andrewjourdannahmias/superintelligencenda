@@ -129,14 +129,14 @@ The checkout keeps each buyer's order access token and verified service API key 
 
 - index.html sets a Content-Security-Policy meta tag with `script-src 'self'`. Scripts run only from files served by www.superintelligencenda.com: app.js, mode-c.js, payments/document-pdf.mjs and the self-hosted jsPDF copy in assets/vendor/. Inline scripts, inline event handlers, `eval` and scripts from any other host are blocked.
 - Tailwind CSS is compiled into assets/site.css. The in-browser Tailwind compiler from cdn.tailwindcss.com is no longer loaded.
-- The Font Awesome stylesheet from cdnjs carries a SHA-512 integrity hash, so the browser rejects a changed file. Google Fonts CSS is generated per browser and cannot be hash-pinned; the policy allows it as a stylesheet only, never as a script.
+- Fonts and icons are self-hosted, so visitors' browsers never contact Google or cdnjs. Inter, Libre Baskerville, JetBrains Mono and Great Vibes are in assets/fonts/ (fonts.css plus the .woff2 files Google Fonts serves). Font Awesome Free 6.5.1 is an unmodified copy in assets/vendor/fontawesome-6.5.1/; its stylesheet keeps the SHA-512 integrity hash, so the browser rejects a changed file.
 - jsPDF is served from this site and still checked against its SHA-384 integrity hash before it runs.
-- `connect-src` allows only this site, the delivery API (api.superintelligencenda.com) and the Google Fonts file the PDF generator embeds. `object-src` is `'none'`, and `base-uri` and `form-action` are limited to this site.
+- `style-src` and `font-src` allow only this site. `connect-src` allows only this site and the delivery API (api.superintelligencenda.com); the Noto Serif font the PDF generator embeds is served from assets/fonts/. `object-src` is `'none'`, and `base-uri` and `form-action` are limited to this site.
 - A meta tag cannot set `frame-ancestors`. Framing protection stays in Cloudflare's `Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY` headers. Browsers enforce both policies together.
 
 Cloudflare JavaScript detections inject an inline script on this zone. The policy blocks it, which logs a console error and skips that bot signal. Visitors are not blocked. To silence the error, turn off JavaScript detections in the zone's bot settings. Do not add `'unsafe-inline'` to `script-src`.
 
-Before adding any outside resource, prefer a self-hosted copy. Never add a third-party script. A third-party stylesheet needs an `integrity` hash and `crossorigin="anonymous"`. If the page needs a new host for styles, fonts, images or API calls, update the policy in index.html and the expectations in payments/static-assets.test.mjs. Add every new file the page loads to the copy list in .github/workflows/publish-pages.yml.
+Before adding any outside resource, prefer a self-hosted copy. Never add a third-party script or stylesheet. Do not load fonts from Google Fonts or a CDN, because every page view would send the visitor's IP address to that provider. If the page needs a new host for styles, fonts, images or API calls, update the policy in index.html and the expectations in payments/static-assets.test.mjs. Add every new file the page loads to the copy list in .github/workflows/publish-pages.yml (files on the first `cp` line, whole folders such as assets/fonts on the `cp -r` line).
 
 ## Document and header checks
 
