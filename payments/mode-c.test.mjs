@@ -70,6 +70,23 @@ for(const law of ['England and Wales','France']) {
         assert.equal(draft.includes('each right transferred'),law==='France');
     }
 }
+// Swiss processing duties can apply independently of the law and seat.
+for (const law of ['Switzerland','England and Wales']) {
+    for (const seat of ['Geneva, Switzerland','London, England']) {
+        lawField.value=law;
+        seatField.value=seat;
+        assert.equal(api.validation(),'');
+        const draft=api.text();
+        assert.match(draft,/Swiss FADP Article 24/);
+        assert.match(draft,/as quickly as possible if a breach is likely to result in a high risk/);
+        assert.match(draft,/specific Article 17 exception/);
+        assert.equal(draft.includes('qualified electronic timestamp'),law==='Switzerland');
+        assert.equal(draft.includes('author retains moral rights'),law==='Switzerland');
+        assert.equal(draft.includes('Swiss PILA Article 176'),seat==='Geneva, Switzerland');
+        assert.equal(draft.includes('section 6A of the Arbitration Act'),seat==='London, England');
+        assert.equal(api.articles({law,seat}).length,18);
+    }
+}
 lawField.value=details.intlGoverningLaw;
 seatField.value=details.intlSeat;
 assert.equal(api.text(),alpha);
