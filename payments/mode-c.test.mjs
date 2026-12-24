@@ -293,10 +293,35 @@ for (const seat of api.seats) {
 assert.match(alpha,/complete, unmodified Annex II/);
 assert.match(alpha,/three business days of learning/);
 assert.doesNotMatch(alpha,/five years of future production/);
+// Test the Mexico variant with both training choices at each available seat.
+lawField.value='Mexico';
+for (const seat of api.seats) {
+    seatField.value=seat;
+    for (const training of [true,false]) {
+        document.getElementById('intlTrainingConsent').checked=training;
+        assert.equal(api.validation(),'');
+        await api.render();
+        const draft=api.text();
+        assert.equal(shownHash,createHash('sha256').update(draft).digest('hex'));
+        assert.ok(draft.includes('The legal seat shall be '+seat+';'));
+        assert.match(draft,/lawful acquisition exceptions under Article 164/);
+        assert.match(draft,/prior written agreement under Articles 87 and 121/);
+        assert.match(draft,/proportional revenue share or fixed, determined remuneration/);
+        assert.match(draft,/Article 103 separately for software/);
+        assert.doesNotMatch(draft,/Receiving Party assigns/);
+        assert.match(draft,/Commercial Code Articles 93 and 97/);
+        assert.match(draft,/official expert translation into Spanish/);
+        assert.match(document.getElementById('intlDraftStatus').textContent,/Mexico: specify/);
+        assert.match(draft,training ? /proposal alone authorizes no training/ : /No model training/);
+    }
+}
+assert.match(alpha,/immediately inform affected individuals/);
+assert.match(alpha,/consent or an Article 36 exception/);
+assert.doesNotMatch(alpha,/Article 103 separately for software/);
 lawField.value=details.intlGoverningLaw;
 seatField.value=details.intlSeat;
 await api.render();
-assert.doesNotMatch(document.getElementById('intlDraftStatus').textContent,/Check stamp duty|separate arbitration assent/);
+assert.doesNotMatch(document.getElementById('intlDraftStatus').textContent,/Check stamp duty|separate arbitration assent|Mexico: specify/);
 assert.equal(api.text(),alpha);
 who={name:'Beta <img src=x onerror=alert(1)>',org:'Beta Brand',email:'beta@example.test'};
 await api.render();
