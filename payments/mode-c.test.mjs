@@ -53,6 +53,26 @@ for (const [law, expected] of [['France',/each right transferred/],['Germany',/C
 document.getElementById('intlGoverningLaw').value='Singapore';
 assert.equal(api.text(),alpha);
 assert.match(alpha,/Receiving Party assigns/);
+assert.match(alpha,/EU GDPR or UK GDPR/);
+assert.match(alpha,/UK data protection test/);
+assert.match(alpha,/UK Addendum/);
+assert.match(alpha,/section 17 of the Victims and Prisoners Act 2024/);
+const lawField=document.getElementById('intlGoverningLaw');
+const seatField=document.getElementById('intlSeat');
+for(const law of ['England and Wales','France']) {
+    for(const seat of ['London, England','Singapore']) {
+        lawField.value=law;
+        seatField.value=seat;
+        assert.equal(api.validation(),'');
+        const draft=api.text();
+        assert.equal(draft.includes('sections 90 and 91'),law==='England and Wales');
+        assert.equal(draft.includes('section 6A of the Arbitration Act'),seat==='London, England');
+        assert.equal(draft.includes('each right transferred'),law==='France');
+    }
+}
+lawField.value=details.intlGoverningLaw;
+seatField.value=details.intlSeat;
+assert.equal(api.text(),alpha);
 who={name:'Beta <img src=x onerror=alert(1)>',org:'Beta Brand',email:'beta@example.test'};
 await api.render();
 assert.ok(!api.text().includes('Alpha User'));
