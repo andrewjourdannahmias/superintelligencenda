@@ -149,6 +149,31 @@ for (const law of ['Singapore','Ontario, Canada']) {
         }
     }
 }
+// Privacy scope depends on the transaction. NSW law and the Sydney seat are separate choices.
+for (const law of ['New South Wales, Australia','Singapore']) {
+    for (const seat of ['Sydney, Australia','Singapore']) {
+        for (const training of [true,false]) {
+            lawField.value=law;
+            seatField.value=seat;
+            document.getElementById('intlTrainingConsent').checked=training;
+            assert.equal(api.validation(),'');
+            await api.render();
+            const draft=api.text();
+            assert.equal(shownHash,createHash('sha256').update(draft).digest('hex'));
+            for (const clause of ['For New South Wales','sections 196 and 197','section 9 of the Electronic Transactions Act 2000']) {
+                assert.equal(draft.includes(clause),law==='New South Wales, Australia',clause);
+            }
+            assert.equal(draft.includes('For Sydney, check'),seat==='Sydney, Australia');
+            assert.equal(draft.includes('writing under section 2A'),seat==='Singapore');
+            assert.match(draft,/assessment within 30 days/);
+            assert.match(draft,/notify individuals as soon as practicable/);
+            assert.match(draft,/training under APP 6/);
+            assert.match(draft,/accountability under section 16C/);
+            assert.match(draft,/does not replace stricter return or deletion duties/);
+            assert.match(draft,training ? /proposal alone authorizes no training/ : /No model training/);
+        }
+    }
+}
 lawField.value=details.intlGoverningLaw;
 seatField.value=details.intlSeat;
 assert.equal(api.text(),alpha);
