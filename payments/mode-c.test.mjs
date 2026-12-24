@@ -269,10 +269,34 @@ for (const seat of api.seats) {
 assert.match(alpha,/listed cyber incidents within six hours/);
 assert.match(alpha,/when applicable and in force, Indian DPDP Rule 7/);
 assert.doesNotMatch(alpha,/section 27 of the Indian Contract Act/);
+// Brazilian substantive law does not move the seat or supply adhesion-contract assent.
+lawField.value='Brazil';
+for (const seat of api.seats) {
+    seatField.value=seat;
+    for (const training of [true,false]) {
+        document.getElementById('intlTrainingConsent').checked=training;
+        assert.equal(api.validation(),'');
+        await api.render();
+        const draft=api.text();
+        assert.equal(shownHash,createHash('sha256').update(draft).digest('hex'));
+        assert.ok(draft.includes('The legal seat shall be '+seat+';'));
+        assert.match(draft,/Article 195 XI of Law/);
+        assert.match(draft,/five years of future production/);
+        assert.match(draft,/software ownership separately/);
+        assert.doesNotMatch(draft,/Receiving Party assigns/);
+        assert.match(draft,/ICP-Brasil certification or an alternative/);
+        assert.match(draft,/Superior Tribunal de Justiça/);
+        assert.match(document.getElementById('intlDraftStatus').textContent,/separate arbitration assent/);
+        assert.match(draft,training ? /proposal alone authorizes no training/ : /No model training/);
+    }
+}
+assert.match(alpha,/complete, unmodified Annex II/);
+assert.match(alpha,/three business days of learning/);
+assert.doesNotMatch(alpha,/five years of future production/);
 lawField.value=details.intlGoverningLaw;
 seatField.value=details.intlSeat;
 await api.render();
-assert.doesNotMatch(document.getElementById('intlDraftStatus').textContent,/Check stamp duty/);
+assert.doesNotMatch(document.getElementById('intlDraftStatus').textContent,/Check stamp duty|separate arbitration assent/);
 assert.equal(api.text(),alpha);
 who={name:'Beta <img src=x onerror=alert(1)>',org:'Beta Brand',email:'beta@example.test'};
 await api.render();
