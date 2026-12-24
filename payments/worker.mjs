@@ -1,3 +1,43 @@
+import '../mode-c.js';
+const SNDAModeC = globalThis.SNDAModeC;
+
+export async function assemblePackage(draft) {
+    const {us,international,providers,mode,version} = draft;
+    const valid = value => typeof value === 'string' && value.length <= 8192 && !/[\x00-\x1f]/.test(value);
+    const email = value => valid(value) && /^[^@\s]+@[^@\s]+$/.test(value);
+    if (version !== SNDAModeC.version || !['omnibus','state','international'].includes(mode) ||
+        !Array.isArray(providers) || !providers.length || providers.length>200 ||
+        !providers.every(p=>valid(p.parent) && p.parent.trim() && valid(p.models)) ||
+        !['name','email','org','receiver','purpose','effective','domicile'].every(k=>valid(us[k])) ||
+        !us.name.trim() || !email(us.email) || (mode!=='international' && !us.domicile.trim()))
+        throw new TypeError('Invalid draft');
+    if (mode==='international' || Object.keys(international).length) {
+        if (!['name','email','address','country','receiver','receiverEmail','receiverAddress','purpose','law','seat','language','effective']
+                .every(k=>valid(international[k]) && international[k].trim()) ||
+            !valid(international.org) || !valid(international.region) || typeof international.training!=='boolean' ||
+            !email(international.receiverEmail) || international.name!==us.name || international.email!==us.email ||
+            !SNDAModeC.laws.includes(international.law) || !SNDAModeC.seats.includes(international.seat))
+            throw new TypeError('Invalid international particulars');
+    }
+    const documents = SNDAModeC.documentsFor(draft);
+    const models = providers.map(e=>e.parent+' — '+e.models).join('\n');
+    const batch = crypto.randomUUID();
+    const generated = new Date().toISOString();
+    const records = await Promise.all(documents.map(async ([code,value])=>({
+        id:batch+'-'+code, bytes:new TextEncoder().encode(value).length,
+        sha256:await hash(value)
+    })));
+    const manifest = JSON.stringify({generated,status:SNDAModeC.status,template:SNDAModeC.version,
+        registry:SNDAModeC.registry,records,modelIndex:models});
+    const result = ['SUPERINTELLIGENCENDA.COM — COMPLETE NDA DOCUMENT PACKAGE',
+        'UTF-8 / LF. Each entry starts after a blank line. Hash exactly the recorded byte count. Payment and hashes do not prove assent.',
+        'Manifest SHA-256: '+await hash(manifest),manifest].join('\n')+
+        documents.map(([,value])=>'\n\n'+value).join('');
+    if (new TextEncoder().encode(result).length>1500000) throw new Error('Package exceeds the order size limit. Shorten custom entries.');
+    return {bundle:result, hashes:records.map(r=>r.sha256)};
+}
+
+
 const encoder = new TextEncoder();
 const ORIGIN = 'https://www.superintelligencenda.com';
 const PAYMENT_LINK = 'https://buy.stripe.com/eVq6oJefs4aRcxGf6OfYY00';
@@ -57,14 +97,15 @@ async function createOrder(request,env) {
   const rate=await env.DB.prepare('INSERT INTO rate_limits (bucket,key,count) VALUES (?,?,1) ON CONFLICT(bucket,key) DO UPDATE SET count=count+1 RETURNING count').bind(bucket,ip).first();
   if(rate.count>10) return json({error:'too_many_orders_try_later'},429);
   let body;try{body=JSON.parse(await boundedBody(request));}catch{return json({error:'invalid_or_oversized_order'},400);}
-  if(typeof body.bundle!=='string' || body.bundle.length<100 || encoder.encode(body.bundle).length>1500000 ||
-      !body.bundle.includes('SUPERINTELLIGENCENDA.COM') || !body.bundle.includes('OMNIBUS')) return json({error:'invalid_document_bundle'},400);
+  let snapshot;
+  try { snapshot=await assemblePackage(body.draft); }
+  catch { return json({error:'invalid_document_draft'},400); }
   const id=crypto.randomUUID(), token=crypto.randomUUID()+crypto.randomUUID();
   const key=await license(env,id);
   await env.DB.prepare('INSERT INTO orders (id,token_hash,license_hash,bundle,created_at,status) VALUES (?,?,?,?,?,?)')
-    .bind(id,await hash(token),await hash(key),body.bundle,Math.floor(Date.now()/1000),'pending').run();
+    .bind(id,await hash(token),await hash(key),snapshot.bundle,Math.floor(Date.now()/1000),'pending').run();
   const checkout=new URL(PAYMENT_LINK);checkout.searchParams.set('client_reference_id',id);
-  return json({order_id:id,access_token:token,checkout_url:checkout.href},201);
+  return json({order_id:id,access_token:token,checkout_url:checkout.href,hashes:snapshot.hashes},201);
 }
 async function webhook(request,env) {
   let raw;try{raw=await boundedBody(request,1500000);}catch{return json({error:'payload_too_large'},413);}

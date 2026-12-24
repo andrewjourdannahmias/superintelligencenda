@@ -26,15 +26,14 @@ const context = vm.createContext({
     latestSha256Hash:'test-hash', syncJurisdictionUI(){},
     showStatusMessage(){}, canvas:{getBoundingClientRect(){throw new Error('Blank Auto-Sign must not draw');}}
 });
+context.window = {};
+vm.runInContext(readFileSync(new URL('../mode-c.js', import.meta.url),'utf8'),context);
+context.SNDAModeC = context.window.SNDAModeC;
 vm.runInContext(states + '\n' + [
     'syncDisclosingPartyInputs', 'generateOmnibusContractText',
-    'generateSingleStateContractText', 'renderScriptSignatureOnCanvas'
+    'generateSingleStateContractText','domesticText','domesticDetails','selectedProviders'
 ].map(extract).join('\n'), context);
-vm.runInContext(`
-    syncDisclosingPartyInputs();
-    renderScriptSignatureOnCanvas();
-    if (document.getElementById('sigBlockUserName').textContent !== '[DISCLOSING PARTY]') throw new Error('Blank identity');
-`, context);
+assert.match(context.generateOmnibusContractText(), /\[DISCLOSING PARTY\]/);
 for (const person of [
     {name:'User Alpha', org:'Alpha Brand', email:'alpha@example.test', domicile:'State of New York'},
     {name:'User Beta', org:'Beta Brand', email:'beta@example.test', domicile:'State of California'}
@@ -44,7 +43,6 @@ for (const person of [
     Object.assign(context.userEmailInput, {value:person.email});
     Object.assign(context.userDomicileSelect, {value:person.domicile});
     vm.runInContext('syncDisclosingPartyInputs()', context);
-    assert.equal(elements.get('sigBlockUserName').textContent, person.name);
     const contracts = vm.runInContext('[generateOmnibusContractText(), ...US_STATES_LEGAL_DB.map(generateSingleStateContractText)]', context);
     assert.equal(contracts.length, 51);
     const validate = input => spawnSync('python3', [
@@ -56,8 +54,8 @@ for (const person of [
     if (person.name === 'User Alpha') {
         assert.equal(validate(contracts.slice(0, -1).join('\n\n')).status, 1);
         assert.equal(validate(bundle + '\n\n' + contracts[1]).status, 1);
-        assert.equal(validate(bundle.replace('ARTICLE IV — STATE OF ALABAMA', 'MISSING')).status, 1);
-        assert.equal(validate(bundle.replace('SNDA-2026-STATE-AL', 'INVALID')).status, 1);
+        assert.equal(validate(bundle.replaceAll('IV. Restricted use and AI training', 'MISSING')).status, 1);
+        assert.equal(validate(bundle.replace('SNDA-STATE-AL', 'INVALID')).status, 1);
     }
     for (const contract of contracts) {
         for (const value of Object.values(person)) assert.ok(contract.includes(value), value);
@@ -67,10 +65,10 @@ for (const person of [
 }
 for (const input of ['userNameInput','userOrgInput','userEmailInput','userDomicileSelect']) context[input].value = '';
 vm.runInContext('syncDisclosingPartyInputs()', context);
-assert.equal(elements.get('sigBlockUserName').textContent, '[DISCLOSING PARTY]');
+assert.match(context.generateOmnibusContractText(), /\[DISCLOSING PARTY\]/);
 assert.ok(!html.includes('PRE-SIGNED:'));
 assert.ok(html.includes('SECTION 03 • PER-USER NDA REQUIREMENTS'));
-console.log('Passed: blank intake, explicit Auto-Sign, two independent users, all 51 contracts, cleared identity, JavaScript syntax.');
+console.log('Passed: blank intake, unsigned status, two independent users, all 51 contracts, cleared identity, JavaScript syntax.');
 
 const checkoutElements = new Map();
 let requestCount = 0, redirected = false, warning = '';
@@ -86,10 +84,10 @@ const checkoutContext = vm.createContext({
     localStorage:{setItem(){},removeItem(){}},
     intelligenceEntities:[{checked:true}], US_STATES_LEGAL_DB:[],
     updateLiveCryptographicHash:async()=>{},
-    generateOmnibusContractText:()=>'TEST NDA',
+    orderDraft:()=>({}), SNDAModeC:{documentsFor:()=>[]},
     setDocumentAccess(){},
     DELIVERY_API:'https://example.test', ORDER_STORAGE:'test-order',
-    fetch:async()=>{requestCount++;return {ok:true,json:async()=>({order_id:'test',access_token:'test',checkout_url:'https://example.test/checkout'})};},
+    fetch:async()=>{requestCount++;return {ok:true,json:async()=>({hashes:[],order_id:'test',access_token:'test',checkout_url:'https://example.test/checkout'})};},
     window:{location:{assign(){redirected=true;}}}
 });
 vm.runInContext(extract('validateNdaRequirements'),checkoutContext);

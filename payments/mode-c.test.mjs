@@ -19,6 +19,7 @@ assert.equal(api.seats.length,10);
 assert.equal(new Set(api.regimes.map(r=>r.code)).size,18);
 assert.equal(api.articles({}).length,18);
 assert.match(api.validation(),/governing law/);
+assert.equal(JSON.stringify(api.packageDetails()),'{}');
 const details={intlCountry:'Singapore',intlDisclosingAddress:'2 Example Road, Singapore',intlReceivingParty:'Example Receiver',intlReceivingAddress:'1 Example Road, Singapore',intlReceivingEmail:'receiver@example.test',intlPurpose:'Private research',intlGoverningLaw:'Singapore',intlSeat:'Singapore',intlLanguage:'English',intlEffectiveDate:'2026-11-20'};
 for(const [id,value] of Object.entries(details))document.getElementById(id).value=value;
 assert.equal(api.validation(),'');
@@ -28,6 +29,7 @@ document.getElementById('intlGoverningLaw').value='Florida';assert.match(api.val
 document.getElementById('intlGoverningLaw').value='Singapore';
 await api.render();
 const alpha=api.text();
+assert.equal(api.text({...api.packageDetails(),providers:[{parent:'Example Provider',models:'Example model'}]}),alpha);
 assert.equal(shownHash,createHash('sha256').update(alpha).digest('hex'));
 assert.match(alpha,/Alpha User/);assert.match(alpha,/Example Receiver/);assert.match(alpha,/Example Provider/);
 assert.ok(!/18 U\.S\.C|15 U\.S\.C|Fla\. Stat|snda_live_|SERVICE-CREDENTIAL/.test(alpha));
@@ -405,5 +407,5 @@ await document.getElementById('intlDownloadBtn').handlers.click();assert.equal(d
 paid=true;await document.getElementById('intlDownloadBtn').handlers.click();assert.equal(downloads,1,'verified export allowed');
 paid=false;await document.getElementById('intlDownloadBtn').handlers.click();assert.equal(downloads,1,'revoked export denied');
 assert.ok(JSON.parse(html.match(/const PAID_EXPORT_BUTTONS = (\[[^;]+\])/)[1]).includes("intlDownloadBtn"));
-assert.match(html,/SNDAModeC\.text\(\)/,'new order snapshots include the standalone document');
+assert.match(html,/SNDAModeC\.packageDetails\(\)/,'new order snapshots include the standalone document');
 console.log('PASS: Mode C isolation, 18 articles/regimes, non-U.S. forum validation, per-user text safety, exact SHA-256, training consent, filtering, mode switching and fresh paid/revoked export checks');

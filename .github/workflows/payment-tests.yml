@@ -34,6 +34,8 @@ jobs:
           node payments/export-lock.test.mjs
           node payments/frontend.test.mjs
           node payments/mode-c.test.mjs
+          node payments/package.test.mjs
+          node payments/preview.test.mjs
           node payments/payment-resume.test.mjs
           node payments/per-user.test.mjs
           node payments/worker.test.mjs

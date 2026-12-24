@@ -1,0 +1,27 @@
+# New York statutory and common-law source review
+
+December 22, 2026 • Template 2.32 • Master and New York agreements
+
+Articles III, VII, IX, XIII and XVI apply conditionally. Exhibit B supplies references only. Inclusion in the master does not select New York law. Independent legal review remains outstanding.
+
+## Trade secrets, timing and relief
+
+- [S5336](https://www.nysenate.gov/legislation/bills/2025/S5336) remains in committee. Use New York common law. Under [Ashland Management v. Janien](https://www.law.cornell.edu/nyctap/I93_0237.htm), consider internal and external knowledge, precautions, competitive value, development investment and ease of lawful duplication. [Schroeder v. Pinterest](https://www.nycourts.gov/reporter/3dseries/2015/2015_07232.htm) addresses possession and use in breach of an agreement, confidence or duty or after improper acquisition.
+- [CPLR 214(4)](https://www.nysenate.gov/legislation/laws/CVP/214) and [Andrew Greenberg v. Svane](https://www.nycourts.gov/Reporter/3dseries/2007/2007_00350.htm). Generally three years for the tort. Check injury and independent later wrongs under [Continental Industrial Group v. Ustuntas](https://law.justia.com/cases/new-york/appellate-division-first-department/2022/index-no-653215-12-appeal-no-16671-16671a-case-no-2022-02163-2022-02178.html). Do not assume discovery or continuing harm extends time. [CPLR 213(2)](https://www.nysenate.gov/legislation/laws/CVP/213) generally gives six years for contract claims subject to exceptions. For out-of-state accrual check both periods and the resident exception under [CPLR 202](https://www.nysenate.gov/legislation/laws/CVP/202).
+- [E.J. Brooks v. Cambridge Security Seals](https://www.nycourts.gov/REPORTER/3dseries/2018/2018_03171.htm). Tie compensation to the claimant’s loss. The defendant’s avoided development costs alone cannot supply the measure. Assess federal damages separately.
+- [CPLR 6301](https://www.nysenate.gov/legislation/laws/CVP/6301), [6312](https://www.nysenate.gov/legislation/laws/CVP/6312) and [3103](https://www.nysenate.gov/legislation/laws/CVP/3103). Check likelihood of success, irreparable injury, balance of equities, undertaking and discovery safeguards. No automatic injunction.
+
+## Employment and reporting
+
+- [General Obligations Law § 5-336](https://www.nysenate.gov/legislation/laws/GOB/5-336). Preserve the full set of reporting channels in subdivision 2 for employees, potential employees and independent contractors. This NDA does not restrict disclosure of future discrimination facts. Preserve agency participation and public benefit disclosures.
+- For covered discrimination, harassment or retaliation resolutions, verify complainant preference, written plain English and applicable primary language, up to 21 days for review and signatures of all parties. Where [CPLR 5003-b](https://www.nysenate.gov/legislation/laws/CVP/5003-B) applies, wait the full 21 days. Allow at least seven days for revocation before effectiveness. Check subdivision 3 release restrictions on liquidated damages, forfeitures and compelled denials. This NDA supplies no settlement or release.
+- [Labor Law § 203-f](https://www.nysenate.gov/legislation/laws/LAB/203-F). Preserve own-time inventions developed without employer resources or secrets. Check business and research connections at conception or reduction to practice and work performed for the employer before any separate assignment.
+- [Labor Law § 194(4)](https://www.nysenate.gov/legislation/laws/LAB/194) protects pay discussions. Review reasonable written time, place and manner rules, permission for others’ wages, essential job access and complaint or investigation exceptions.
+- [Labor Law § 740](https://www.nysenate.gov/legislation/laws/LAB/740) includes former employees and qualifying individual contractors. Preserve protected reporting, participation, objections and refusals. For public-body reports check supervisor notification and opportunity to correct. Exceptions cover urgent public danger, evidence concealment, risk to minors, physical harm and supervisor awareness without correction, subject to statutory conditions.
+- [Public Officers Law § 87(2)(d)](https://www.nysenate.gov/legislation/laws/PBO/87). Separate trade secrets from other qualifying commercial submissions and derivatives. Assess substantial competitive injury for the commercial information branch.
+
+## Forum and electronic execution
+
+- [CPLR 501](https://www.nysenate.gov/legislation/laws/CVP/501) and [503](https://www.nysenate.gov/legislation/laws/CVP/503). Check written venue agreements and exceptions, residence at filing, substantial events or omissions and plaintiff selection if no party resides in New York.
+- [GOL § 5-1401](https://www.nysenate.gov/legislation/laws/GOB/5-1401) and [§ 5-1402](https://www.nysenate.gov/legislation/laws/GOB/5-1402). The special $250,000 choice-of-law route excludes labor or personal services, personal, family or household services and specified UCC conflicts. The $1 million forum route also requires qualifying New York law selection and jurisdiction terms. These thresholds do not invalidate other agreements.
+- [State Technology Law Article 3](https://www.nysenate.gov/legislation/laws/STT/A3). Check intent, association with the record, legal equivalence, exceptions and voluntary use under §§ 302, 304, 305, 307 and 309. Verify authority and retain execution evidence.

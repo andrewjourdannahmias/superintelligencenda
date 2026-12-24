@@ -1,57 +1,4 @@
-        // --- 1. COMPLETE 50-STATE TRADE SECRET, UETA E-SIGN & NDA STATUTORY DATABASE (ALABAMA THROUGH WYOMING) ---
-        const US_STATES_LEGAL_DB = [
-            { code: 'AL', name: 'Alabama', statute: 'Alabama Trade Secrets Act, Ala. Code §§ 8-27-1 to 8-27-6', eSignStatute: 'Alabama UETA, Ala. Code §§ 8-1A-1 to 8-1A-20', limitation: '2 Years (Ala. Code § 8-27-5)', venue: 'U.S. District Court (N.D./M.D./S.D. Ala.) & Alabama Circuit Courts', rider: 'Enforces Ala. Code § 8-27-3 injunctive and compensatory remedies for unauthorized third-party AI disclosure and preserves trade secret status across all digital transmissions.' },
-            { code: 'AK', name: 'Alaska', statute: 'Alaska Uniform Trade Secrets Act, Alaska Stat. §§ 45.50.910 to 45.50.945', eSignStatute: 'Alaska UETA, Alaska Stat. §§ 09.80.010 to 09.80.195', limitation: '3 Years (Alaska Stat. § 45.50.925)', venue: 'U.S. District Court for the District of Alaska & Alaska Superior Courts', rider: 'Incorporates Alaska Stat. § 45.50.915 exemplary damages for willful model weight leakage or unauthorized commercial syndication of User Inputs and Outputs.' },
-            { code: 'AZ', name: 'Arizona', statute: 'Arizona Uniform Trade Secrets Act, Ariz. Rev. Stat. §§ 44-401 to 44-407', eSignStatute: 'Arizona Electronic Transactions Act, A.R.S. §§ 44-7001 to 44-7052', limitation: '3 Years (A.R.S. § 44-406)', venue: 'U.S. District Court for the District of Arizona & Maricopa County Superior Court (Commercial Court)', rider: 'Binds electronic agent signatures under A.R.S. §§ 44-7001 et seq. and mandates protective sealing of proprietary prompts under A.R.S. § 44-405.' },
-            { code: 'AR', name: 'Arkansas', statute: 'Arkansas Trade Secrets Act, Ark. Code Ann. §§ 4-75-601 to 4-75-607', eSignStatute: 'Arkansas UETA, Ark. Code Ann. §§ 25-32-101 to 25-32-121', limitation: '3 Years (Ark. Code Ann. § 4-75-603)', venue: 'U.S. District Court (E.D./W.D. Ark.) & Arkansas Circuit Courts', rider: 'Strictly bars unauthorized third-party disclosure under Ark. Code Ann. § 4-75-604 and preserves 100% Disclosing Party title over generated artifacts under § 4-75-606.' },
-            { code: 'CA', name: 'California', statute: 'California Uniform Trade Secrets Act (CUTSA), Cal. Civ. Code §§ 3426 to 3426.11', eSignStatute: 'California UETA, Cal. Civ. Code §§ 1633.1 to 1633.17', limitation: '3 Years (Cal. Civ. Code § 3426.6)', venue: 'U.S. District Court (N.D./C.D./S.D./E.D. Cal.) & California Superior Courts (San Francisco / Santa Clara / Los Angeles)', rider: 'Expressly structured as a non-employment Intellectual Property and Trade Secret Protection Agreement fully compliant with Cal. Bus. & Prof. Code § 16600, directly binding California-headquartered AI parent laboratories against third-party data sharing.' },
-            { code: 'CO', name: 'Colorado', statute: 'Colorado Uniform Trade Secrets Act, Colo. Rev. Stat. §§ 7-74-101 to 7-74-110', eSignStatute: 'Colorado UETA, C.R.S. §§ 24-71.3-101 to 24-71.3-121', limitation: '3 Years (C.R.S. § 7-74-107)', venue: 'U.S. District Court for the District of Colorado & Denver District Court', rider: 'Enforces C.R.S. § 7-74-103 injunctive relief, § 7-74-104 exemplary damages, and C.R.S. § 24-71.3-107 electronic signature non-repudiation for all AI sessions.' },
-            { code: 'CT', name: 'Connecticut', statute: 'Connecticut Uniform Trade Secrets Act, Conn. Gen. Stat. §§ 35-50 to 35-58', eSignStatute: 'Connecticut UETA, Conn. Gen. Stat. §§ 1-266 to 1-286', limitation: '3 Years (Conn. Gen. Stat. § 35-56)', venue: 'U.S. District Court for the District of Connecticut & Connecticut Superior Courts (Complex Litigation Docket)', rider: 'Applies Conn. Gen. Stat. § 35-52 affirmative protective orders and § 35-53 punitive damages to ring-fence Disclosing Party data strictly to internal model training.' },
-            { code: 'DE', name: 'Delaware', statute: 'Delaware Uniform Trade Secrets Act, 6 Del. C. §§ 2001 to 2009', eSignStatute: 'Delaware UETA, 6 Del. C. §§ 12A-101 to 12A-117', limitation: '3 Years (6 Del. C. § 2006)', venue: 'U.S. District Court for the District of Delaware & Delaware Court of Chancery', rider: 'Directly binds all Delaware-incorporated Superintelligence Corporate Parent Entities (including Alphabet Inc., OpenAI Inc., Anthropic PBC, Meta Platforms Inc., NVIDIA Corp., Perplexity AI Inc.) in their corporate domicile and vests equitable jurisdiction in the Delaware Court of Chancery.' },
-            { code: 'FL', name: 'Florida', statute: 'Florida Uniform Trade Secrets Act (FUTSA), Fla. Stat. §§ 688.001 to 688.009', eSignStatute: 'Florida UETA, Fla. Stat. § 668.50', limitation: '3 Years (Fla. Stat. § 688.007)', venue: 'U.S. District Court (M.D./S.D./N.D. Fla.) & Florida Circuit Courts (Complex Business Litigation Sections)', rider: 'Florida Protective Rider: Enforces immediate injunctive relief under Fla. Stat. § 688.003, exemplary damages under § 688.004(2), preservation of secrecy under § 688.006, and electronic signature binding under Fla. Stat. § 668.50.' },
-            { code: 'GA', name: 'Georgia', statute: 'Georgia Trade Secrets Act of 1990, O.C.G.A. §§ 10-1-760 to 10-1-767', eSignStatute: 'Georgia UETA, O.C.G.A. §§ 10-12-1 to 10-12-20', limitation: '5 Years (O.C.G.A. § 10-1-766)', venue: 'U.S. District Court (N.D./M.D./S.D. Ga.) & Georgia State-Wide Business Court / Superior Courts', rider: 'Provides an extended 5-year statute of limitations under O.C.G.A. § 10-1-766 and protects all electronic data streams without temporal expiration regardless of non-trade-secret status.' },
-            { code: 'HI', name: 'Hawaii', statute: 'Hawaii Uniform Trade Secrets Act, Haw. Rev. Stat. §§ 482B-1 to 482B-9', eSignStatute: 'Hawaii UETA, Haw. Rev. Stat. §§ 489E-1 to 489E-19', limitation: '3 Years (HRS § 482B-7)', venue: 'U.S. District Court for the District of Hawaii & Hawaii Circuit Courts', rider: 'Protects Confidential Information under HRS § 482B-3 injunctive relief and § 482B-4 exemplary damages, barring any external syndication of prompts or outputs.' },
-            { code: 'ID', name: 'Idaho', statute: 'Idaho Trade Secrets Act, Idaho Code §§ 48-801 to 48-807', eSignStatute: 'Idaho UETA, Idaho Code §§ 28-50-101 to 28-50-120', limitation: '3 Years (Idaho Code § 48-805)', venue: 'U.S. District Court for the District of Idaho & Idaho District Courts', rider: 'Applies Idaho Code § 48-802 injunctive remedies and § 48-803 double exemplary damages to prevent cross-session leakage of proprietary engineering and business inputs.' },
-            { code: 'IL', name: 'Illinois', statute: 'Illinois Trade Secrets Act (ITSA), 765 ILCS 1065/1 to 1065/9', eSignStatute: 'Illinois UETA, 815 ILCS 333/1 to 333/20', limitation: '5 Years (765 ILCS 1065/7)', venue: 'U.S. District Court (N.D./C.D./S.D. Ill.) & Circuit Court of Cook County (Commercial Calendar)', rider: 'Provides a 5-year statutory limitation period under 765 ILCS 1065/7 and enforces strict trade secret preservation across cloud data centers under 765 ILCS 1065/3.' },
-            { code: 'IN', name: 'Indiana', statute: 'Indiana Uniform Trade Secrets Act, Ind. Code §§ 24-2-3-1 to 24-2-3-8', eSignStatute: 'Indiana UETA, Ind. Code §§ 26-2-8-101 to 26-2-8-302', limitation: '3 Years (Ind. Code § 24-2-3-7)', venue: 'U.S. District Court (N.D./S.D. Ind.) & Indiana Commercial Courts', rider: 'Enforces Ind. Code § 24-2-3-3 affirmative acts to compel model isolation and purge unauthorized third-party caches.' },
-            { code: 'IA', name: 'Iowa', statute: 'Iowa Uniform Trade Secrets Act, Iowa Code §§ 550.1 to 550.8', eSignStatute: 'Iowa UETA, Iowa Code §§ 554D.101 to 554D.125', limitation: '3 Years (Iowa Code § 550.8)', venue: 'U.S. District Court (N.D./S.D. Iowa) & Iowa Business Specialty Court / District Courts', rider: 'Secures agricultural, biological, and technological trade secrets under Iowa Code § 550.3 injunctive relief and § 550.4 exemplary damages, barring third-party disclosure.' },
-            { code: 'KS', name: 'Kansas', statute: 'Kansas Uniform Trade Secrets Act, Kan. Stat. Ann. §§ 60-3320 to 60-3330', eSignStatute: 'Kansas UETA, K.S.A. §§ 16-1601 to 16-1620', limitation: '3 Years (K.S.A. § 60-3325)', venue: 'U.S. District Court for the District of Kansas & Kansas District Courts', rider: 'Preserves full Disclosing Party ownership of inputs and outputs under K.S.A. § 60-3321 injunctive relief and § 60-3322 damages.' },
-            { code: 'KY', name: 'Kentucky', statute: 'Kentucky Uniform Trade Secrets Act, Ky. Rev. Stat. §§ 365.880 to 365.900', eSignStatute: 'Kentucky UETA, KRS §§ 369.101 to 369.120', limitation: '3 Years (KRS § 365.890)', venue: 'U.S. District Court (E.D./W.D. Ky.) & Kentucky Circuit Courts (Business Court Docket)', rider: 'Enforces KRS § 365.882 injunctive relief and § 365.884 exemplary damages against unauthorized commercial exploitation of AI chat histories.' },
-            { code: 'LA', name: 'Louisiana', statute: 'Louisiana Uniform Trade Secrets Act, La. Rev. Stat. §§ 51:1431 to 51:1439', eSignStatute: 'Louisiana UETA, La. R.S. §§ 9:2601 to 9:2621', limitation: '3 Years (La. R.S. § 51:1436)', venue: 'U.S. District Court (E.D./M.D./W.D. La.) & Louisiana Civil District Courts', rider: 'Harmonizes Louisiana civil law obligations (La. Civ. Code art. 1983) with La. R.S. § 51:1432 to enforce strict training-only ring-fencing.' },
-            { code: 'ME', name: 'Maine', statute: 'Maine Uniform Trade Secrets Act, 10 M.R.S. §§ 1541 to 1548', eSignStatute: 'Maine UETA, 10 M.R.S. §§ 9401 to 9420', limitation: '4 Years (10 M.R.S. § 1547)', venue: 'U.S. District Court for the District of Maine & Maine Business and Consumer Court', rider: 'Grants an extended 4-year limitation period under 10 M.R.S. § 1547 and protects all proprietary digital files under § 1543.' },
-            { code: 'MD', name: 'Maryland', statute: 'Maryland Uniform Trade Secrets Act, Md. Code, Com. Law §§ 11-1201 to 11-1209', eSignStatute: 'Maryland UETA, Md. Code, Com. Law §§ 21-101 to 21-120', limitation: '3 Years (Md. Code, Com. Law § 11-1206)', venue: 'U.S. District Court for the District of Maryland & Maryland Circuit Courts (Business and Technology Case Management Program)', rider: 'Enforces Md. Code, Com. Law § 11-1202 injunctive remedies and UCITA/UETA electronic contract validity across all AI endpoints.' },
-            { code: 'MA', name: 'Massachusetts', statute: 'Massachusetts Uniform Trade Secrets Act (MUTSA), Mass. Gen. Laws ch. 93, §§ 42 to 42G', eSignStatute: 'Massachusetts UETA, M.G.L. c. 110G, §§ 1 to 18', limitation: '3 Years (M.G.L. c. 93, § 42E)', venue: 'U.S. District Court for the District of Massachusetts & Massachusetts Superior Court (Business Litigation Session / County Superior Courts)', rider: 'Massachusetts Protective Rider: Enforces M.G.L. c. 93, § 42A injunctive relief, § 42B double exemplary damages, and M.G.L. c. 93A unfair or deceptive trade practice remedies against unauthorized third-party AI data sharing.' },
-            { code: 'MI', name: 'Michigan', statute: 'Michigan Uniform Trade Secrets Act, Mich. Comp. Laws §§ 445.1901 to 445.1910', eSignStatute: 'Michigan UETA, MCL §§ 450.831 to 450.849', limitation: '3 Years (MCL § 445.1907)', venue: 'U.S. District Court (E.D./W.D. Mich.) & Michigan Circuit Courts (Business Court Docket)', rider: 'Applies MCL § 445.1903 injunctive remedies and § 445.1906 secrecy preservation orders to all past, present, and future superintelligence interactions.' },
-            { code: 'MN', name: 'Minnesota', statute: 'Minnesota Uniform Trade Secrets Act, Minn. Stat. §§ 325C.01 to 325C.08', eSignStatute: 'Minnesota UETA, Minn. Stat. §§ 325L.01 to 325L.19', limitation: '3 Years (Minn. Stat. § 325C.06)', venue: 'U.S. District Court for the District of Minnesota & Minnesota District Courts', rider: 'Confirms reasonable secrecy measures under Minn. Stat. § 325C.01 Subd. 5 via this cryptographic NDA execution and enforces § 325C.02 injunctive relief.' },
-            { code: 'MS', name: 'Mississippi', statute: 'Mississippi Uniform Trade Secrets Act, Miss. Code Ann. §§ 75-26-1 to 75-26-19', eSignStatute: 'Mississippi UETA, Miss. Code Ann. §§ 75-12-1 to 75-12-39', limitation: '3 Years (Miss. Code Ann. § 75-26-13)', venue: 'U.S. District Court (N.D./S.D. Miss.) & Mississippi Chancery and Circuit Courts', rider: 'Vests equitable jurisdiction in Mississippi Chancery Courts under Miss. Code Ann. § 75-26-5 to enjoin unauthorized data leakage and award exemplary damages under § 75-26-7.' },
-            { code: 'MO', name: 'Missouri', statute: 'Missouri Uniform Trade Secrets Act, Mo. Rev. Stat. §§ 417.450 to 417.467', eSignStatute: 'Missouri UETA, Mo. Rev. Stat. §§ 432.200 to 432.295', limitation: '5 Years (Mo. Rev. Stat. § 417.461)', venue: 'U.S. District Court (E.D./W.D. Mo.) & Missouri Circuit Courts', rider: 'Provides an extended 5-year statute of limitations under Mo. Rev. Stat. § 417.461 and injunctive protection under § 417.455 for trade secret misappropriation claims.' },
-            { code: 'MT', name: 'Montana', statute: 'Montana Uniform Trade Secrets Act, Mont. Code Ann. §§ 30-14-401 to 30-14-409', eSignStatute: 'Montana UETA, MCA §§ 30-18-101 to 30-18-118', limitation: '3 Years (MCA § 30-14-407)', venue: 'U.S. District Court for the District of Montana & Montana District Courts', rider: 'Enforces MCA § 30-14-403 injunctive and § 30-14-404 exemplary damage remedies for all Disclosing Party inputs and outputs.' },
-            { code: 'NE', name: 'Nebraska', statute: 'Nebraska Trade Secrets Act, Neb. Rev. Stat. §§ 87-501 to 87-507', eSignStatute: 'Nebraska UETA, Neb. Rev. Stat. §§ 86-612 to 86-643', limitation: '4 Years (Neb. Rev. Stat. § 87-506)', venue: 'U.S. District Court for the District of Nebraska & Nebraska District Courts', rider: 'Provides a 4-year limitation period under Neb. Rev. Stat. § 87-506 and protects agricultural, environmental, and commercial datasets under § 87-503.' },
-            { code: 'NV', name: 'Nevada', statute: 'Nevada Uniform Trade Secrets Act, Nev. Rev. Stat. §§ 600A.010 to 600A.100', eSignStatute: 'Nevada UETA, NRS §§ 719.010 to 719.360', limitation: '3 Years (NRS § 600A.080)', venue: 'U.S. District Court for the District of Nevada (Las Vegas / Reno) & Nevada Eighth Judicial District Business Court', rider: 'Directly binds Nevada-incorporated AI entities (including xAI Corp. / X.AI LLC) under NRS § 600A.040 injunctive relief and § 600A.050 exemplary damages, protecting all commercial, architectural, and technical assets.' },
-            { code: 'NH', name: 'New Hampshire', statute: 'New Hampshire Uniform Trade Secrets Act, N.H. Rev. Stat. Ann. §§ 350-B:1 to 350-B:9', eSignStatute: 'New Hampshire UETA, RSA §§ 294-E:1 to 294-E:20', limitation: '3 Years (RSA § 350-B:6)', venue: 'U.S. District Court for the District of New Hampshire & New Hampshire Superior Courts (Business and Commercial Dispute Docket)', rider: 'Enforces RSA § 350-B:2 injunctive relief, § 350-B:3 exemplary damages, and RSA § 294-E:7 electronic signature validity.' },
-            { code: 'NJ', name: 'New Jersey', statute: 'New Jersey Trade Secrets Act, N.J.S.A. 56:15-1 to 56:15-9', eSignStatute: 'New Jersey UETA, N.J.S.A. 12A:12-1 to 12A:12-26', limitation: '3 Years (N.J.S.A. 56:15-8)', venue: 'U.S. District Court for the District of New Jersey & New Jersey Superior Court (Complex Business Litigation Program / Chancery Division)', rider: 'Protects technical, genetic, and commercial secrets under N.J.S.A. 56:15-2, enforces injunctive orders under 56:15-3, and preserves cumulative remedies under 56:15-9.' },
-            { code: 'NM', name: 'New Mexico', statute: 'New Mexico Uniform Trade Secrets Act, N.M. Stat. Ann. §§ 57-3A-1 to 57-3A-7', eSignStatute: 'New Mexico UETA, NMSA 1978, §§ 14-16-1 to 14-16-21', limitation: '3 Years (NMSA 1978, § 57-3A-7)', venue: 'U.S. District Court for the District of New Mexico & New Mexico District Courts', rider: 'Enforces NMSA 1978, § 57-3A-3 injunctive relief and § 57-3A-4 exemplary damages, preserving 100% User ownership of generated outputs.' },
-            { code: 'NY', name: 'New York', statute: 'New York Common Law Trade Secret Protection (Restatement of Torts § 757) & N.Y. CPLR §§ 213(2), 214(4), 6301', eSignStatute: 'New York Electronic Signatures and Records Act (ESRA), N.Y. State Tech. Law §§ 301 to 309', limitation: '6 Years Breach of NDA Contract (N.Y. CPLR § 213(2)) / 3 Years Tort (N.Y. CPLR § 214(4))', venue: 'U.S. District Court (S.D.N.Y. / E.D.N.Y. / N.D.N.Y. / W.D.N.Y.) & New York Supreme Court, Commercial Division', rider: 'New York Commercial Division Rider: Enforces a 6-year contractual statute of limitations under N.Y. CPLR § 213(2), preliminary and permanent injunctions under CPLR § 6301, common-law trade secret protection under Restatement of Torts § 757, and electronic signature binding under N.Y. State Tech. Law § 304.' },
-            { code: 'NC', name: 'North Carolina', statute: 'North Carolina Trade Secrets Protection Act, N.C. Gen. Stat. §§ 66-152 to 66-157', eSignStatute: 'North Carolina UETA, N.C.G.S. §§ 66-311 to 66-330', limitation: '3 Years (N.C.G.S. § 66-157)', venue: 'U.S. District Court (E.D./M.D./W.D.N.C.) & North Carolina Business Court', rider: 'Applies N.C.G.S. § 66-154 remedies and prima facie misappropriation standards under N.C.G.S. § 66-155 against unauthorized AI weight disclosure.' },
-            { code: 'ND', name: 'North Dakota', statute: 'North Dakota Uniform Trade Secrets Act, N.D. Cent. Code §§ 47-25.1-01 to 47-25.1-08', eSignStatute: 'North Dakota UETA, N.D.C.C. §§ 9-16-01 to 9-16-19', limitation: '3 Years (N.D.C.C. § 47-25.1-06)', venue: 'U.S. District Court for the District of North Dakota & North Dakota District Courts', rider: 'Enforces N.D.C.C. § 47-25.1-02 injunctive protection and § 47-25.1-03 exemplary damages over all Disclosing Party inputs and outputs.' },
-            { code: 'OH', name: 'Ohio', statute: 'Ohio Uniform Trade Secrets Act, Ohio Rev. Code §§ 1333.61 to 1333.69', eSignStatute: 'Ohio UETA, O.R.C. §§ 1306.01 to 1306.23', limitation: '4 Years (O.R.C. § 1333.66)', venue: 'U.S. District Court (N.D./S.D. Ohio) & Ohio Courts of Common Pleas (Commercial Docket)', rider: 'Provides an extended 4-year limitation period under O.R.C. § 1333.66 and exemplary triple damages under O.R.C. § 1333.63(B).' },
-            { code: 'OK', name: 'Oklahoma', statute: 'Oklahoma Uniform Trade Secrets Act, 78 Okla. Stat. §§ 85 to 94', eSignStatute: 'Oklahoma UETA, 12A O.S. §§ 15-101 to 15-121', limitation: '3 Years (78 O.S. § 91)', venue: 'U.S. District Court (N.D./E.D./W.D. Okla.) & Oklahoma District Courts', rider: 'Protects all proprietary user prompts and outputs under 78 O.S. § 87 injunctive relief and § 88 exemplary damages, barring third-party transfers.' },
-            { code: 'OR', name: 'Oregon', statute: 'Oregon Uniform Trade Secrets Act, Or. Rev. Stat. §§ 646.461 to 646.475', eSignStatute: 'Oregon UETA, ORS §§ 84.001 to 84.061', limitation: '3 Years (ORS § 646.471)', venue: 'U.S. District Court for the District of Oregon & Oregon Circuit Courts (Commercial Court)', rider: 'Enforces ORS § 646.463 injunctive relief, § 646.465 punitive damages, and ORS § 84.019 electronic signature non-repudiation.' },
-            { code: 'PA', name: 'Pennsylvania', statute: 'Pennsylvania Uniform Trade Secrets Act (PUTSA), 12 Pa. C.S. §§ 5301 to 5308', eSignStatute: 'Pennsylvania Electronic Transactions Act, 73 P.S. §§ 2260.101 to 2260.5101', limitation: '3 Years (12 Pa. C.S. § 5307)', venue: 'U.S. District Court (E.D./M.D./W.D. Pa.) & Pennsylvania Courts of Common Pleas (Commerce Program)', rider: 'Enforces 12 Pa. C.S. § 5303 injunctive relief, § 5304 exemplary damages, and Pennsylvania Uniform Written Obligations Act (33 P.S. § 6) binding consideration.' },
-            { code: 'RI', name: 'Rhode Island', statute: 'Rhode Island Uniform Trade Secrets Act, R.I. Gen. Laws §§ 6-41-1 to 6-41-11', eSignStatute: 'Rhode Island UETA, R.I.G.L. §§ 42-127.1-1 to 42-127.1-20', limitation: '3 Years (R.I.G.L. § 6-41-6)', venue: 'U.S. District Court for the District of Rhode Island & Rhode Island Superior Court (Business Calendar)', rider: 'Applies R.I.G.L. § 6-41-2 injunctive orders, § 6-41-3 exemplary double damages, and strict training-only ring-fencing.' },
-            { code: 'SC', name: 'South Carolina', statute: 'South Carolina Trade Secrets Act, S.C. Code Ann. §§ 39-8-10 to 39-8-130', eSignStatute: 'South Carolina UETA, S.C. Code Ann. §§ 26-6-10 to 26-6-210', limitation: '3 Years (S.C. Code Ann. § 39-8-70)', venue: 'U.S. District Court for the District of South Carolina & South Carolina Circuit Courts (Business Court)', rider: 'Incorporates S.C. Code Ann. § 39-8-30 affirmative trade secret duties, § 39-8-50 injunctions, and § 39-8-60 discovery preservation orders.' },
-            { code: 'SD', name: 'South Dakota', statute: 'South Dakota Uniform Trade Secrets Act, S.D. Codified Laws §§ 37-29-1 to 37-29-11', eSignStatute: 'South Dakota UETA, SDCL §§ 53-12-1 to 53-12-50', limitation: '3 Years (SDCL § 37-29-6)', venue: 'U.S. District Court for the District of South Dakota & South Dakota Circuit Courts', rider: 'Enforces SDCL § 37-29-2 injunctive protection and § 37-29-3 exemplary damages, barring third-party commercial exploitation.' },
-            { code: 'TN', name: 'Tennessee', statute: 'Tennessee Uniform Trade Secrets Act, Tenn. Code Ann. §§ 47-25-1701 to 47-25-1709', eSignStatute: 'Tennessee UETA, T.C.A. §§ 47-10-101 to 47-10-123', limitation: '3 Years (T.C.A. § 47-25-1707)', venue: 'U.S. District Court (E.D./M.D./W.D. Tenn.) & Tennessee Chancery and Business Courts', rider: 'Binds data center and GPU supercluster operations in Tennessee (including Memphis AI superclusters) under T.C.A. § 47-25-1703 injunctive relief and § 47-25-1704 exemplary damages.' },
-            { code: 'TX', name: 'Texas', statute: 'Texas Uniform Trade Secrets Act (TUTSA), Tex. Civ. Prac. & Rem. Code §§ 134A.001 to 134A.008', eSignStatute: 'Texas UETA, Tex. Bus. & Com. Code §§ 322.001 to 322.021', limitation: '3 Years (Tex. Civ. Prac. & Rem. Code § 16.010(a))', venue: 'U.S. District Court (W.D./N.D./S.D./E.D. Tex.) & Texas Business Court / District Courts', rider: 'Directly binds Texas-operated AI infrastructure and corporate entities under TUTSA § 134A.003 injunctive relief, § 134A.004 exemplary damages, § 134A.006 secrecy preservation, and Texas Business Court jurisdiction.' },
-            { code: 'UT', name: 'Utah', statute: 'Utah Uniform Trade Secrets Act, Utah Code Ann. §§ 13-24-1 to 13-24-9', eSignStatute: 'Utah UETA, Utah Code Ann. §§ 46-4-101 to 46-4-503', limitation: '3 Years (Utah Code Ann. § 13-24-7)', venue: 'U.S. District Court for the District of Utah & Utah Business and Chancery Court / District Courts', rider: 'Enforces Utah Code Ann. § 13-24-3 injunctive relief and § 13-24-4 exemplary damages, preserving 100% User ownership of inputs and outputs.' },
-            { code: 'VT', name: 'Vermont', statute: 'Vermont Uniform Trade Secrets Act, 9 V.S.A. §§ 4601 to 4609 & 12 V.S.A. § 523', eSignStatute: 'Vermont UETA, 9 V.S.A. §§ 270 to 290', limitation: '6 Years (12 V.S.A. § 523 & 9 V.S.A. § 4606)', venue: 'U.S. District Court for the District of Vermont (Burlington) & Vermont Superior Court, Civil Division', rider: 'Provides the nation\'s longest statutory trade secret limitation period of 6 years under 12 V.S.A. § 523 and 9 V.S.A. § 4606, with injunctive protection under 9 V.S.A. § 4602.' },
-            { code: 'VA', name: 'Virginia', statute: 'Virginia Uniform Trade Secrets Act (VUTSA), Va. Code Ann. §§ 59.1-336 to 59.1-343', eSignStatute: 'Virginia UETA, Va. Code Ann. §§ 59.1-479 to 59.1-497', limitation: '3 Years (Va. Code Ann. § 59.1-340)', venue: 'U.S. District Court (E.D. Va. "Rocket Docket" / W.D. Va.) & Virginia Circuit Courts', rider: 'Directly governs Northern Virginia / Ashburn cloud data center routing (AWS US-East-1 & enterprise AI backbones) under Va. Code Ann. § 59.1-337 injunctive relief and UCITA Va. Code Ann. §§ 59.1-501.1 et seq.' },
-            { code: 'WA', name: 'Washington', statute: 'Washington Uniform Trade Secrets Act, RCW 19.108.010 to 19.108.940', eSignStatute: 'Washington UETA, RCW 1.80.010 to 1.80.900', limitation: '3 Years (RCW 19.108.060)', venue: 'U.S. District Court (W.D. Wash. Seattle / E.D. Wash.) & King County Superior Court', rider: 'Directly binds Washington-headquartered corporate parents and cloud providers (including Microsoft Corp. & Amazon Web Services Inc.) under RCW 19.108.020 injunctive relief and RCW 19.108.030 exemplary damages.' },
-            { code: 'WV', name: 'West Virginia', statute: 'West Virginia Uniform Trade Secrets Act, W. Va. Code §§ 47-22-1 to 47-22-10', eSignStatute: 'West Virginia UETA, W. Va. Code §§ 39A-1-1 to 39A-1-17', limitation: '3 Years (W. Va. Code § 47-22-6)', venue: 'U.S. District Court (N.D./S.D. W. Va.) & West Virginia Circuit Courts (Business Court Division)', rider: 'Enforces W. Va. Code § 47-22-2 injunctive protection and § 47-22-3 exemplary damages over all confidential AI transmissions.' },
-            { code: 'WI', name: 'Wisconsin', statute: 'Wisconsin Uniform Trade Secrets Act, Wis. Stat. § 134.90', eSignStatute: 'Wisconsin UETA, Wis. Stat. §§ 137.11 to 137.26', limitation: '3 Years (Wis. Stat. § 893.51(2))', venue: 'U.S. District Court (E.D./W.D. Wis.) & Wisconsin Circuit Courts (Commercial Docket)', rider: 'Enforces Wis. Stat. § 134.90(3) injunctive relief and § 134.90(4) exemplary damages, barring any unauthorized third-party disclosure.' },
-            { code: 'WY', name: 'Wyoming', statute: 'Wyoming Uniform Trade Secrets Act, Wyo. Stat. Ann. §§ 40-24-101 to 40-24-110', eSignStatute: 'Wyoming UETA, Wyo. Stat. Ann. §§ 40-21-101 to 40-21-119', limitation: '4 Years (Wyo. Stat. Ann. § 40-24-106)', venue: 'U.S. District Court for the District of Wyoming & Wyoming Chancery Court / District Courts', rider: 'Provides a 4-year limitation period under Wyo. Stat. Ann. § 40-24-106 and digital asset / cryptographic key protection under Wyoming Chancery Court jurisdiction.' }
-        ];
-
+        const US_STATES_LEGAL_DB = SNDAModeC.states;
         // --- 2. COMPREHENSIVE MATRIX OF ALL PAST, PRESENT & FUTURE PUBLIC SUPERINTELLIGENCE MODELS & PARENT ENTITIES ---
         const intelligenceEntities = [
             {
@@ -577,13 +524,8 @@
         // --- 3. APPLICATION STATE ---
         let contractMode = 'omnibus'; // 'omnibus', 'state' or 'international'
         let selectedStateCode = 'FL'; // Default individual state view (Florida)
-        let hasValidSignature = false;
-        let isContractExecuted = false;
         let currentPaymentMethod = 'apple';
-        let currentInkColor = '#000000';
         let latestSha256Hash = '';
-        let executionTimestampUTC = '';
-        let executionTransactionId = '';
 
         // DOM References
         const entitiesMatrixGrid = document.getElementById('entitiesMatrixGrid');
@@ -604,8 +546,6 @@
         const exhibitBTableBody = document.getElementById('exhibitBTableBody');
         const exhibitBSearchInput = document.getElementById('exhibitBSearchInput');
 
-        const canvas = document.getElementById('signaturePad');
-        const ctx = canvas.getContext('2d');
 
         function getSelectedStateObj() {
             return US_STATES_LEGAL_DB.find(s => s.code === selectedStateCode) || US_STATES_LEGAL_DB[8];
@@ -613,15 +553,6 @@
 
         // --- 4. INITIALIZE DATES, DROPDOWNS & 50-STATE CONTROLS (NO DUAL DOMICILE) ---
         function initDatesAndSelectors() {
-            const now = new Date();
-            const formattedDate = now.toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-            document.getElementById('docEffectiveDate').textContent = formattedDate;
-            document.getElementById('contractDateSpan').textContent = formattedDate;
-            document.getElementById('sigBlockDate').textContent = formattedDate;
 
             // Populate 50-State Dropdown & Primary Domicile Dropdown (Strictly 50 Individual States, No Dual Domicile)
             stateDropdownSelect.innerHTML = '';
@@ -725,6 +656,9 @@
         }
 
         function syncJurisdictionUI() {
+            document.getElementById('usFields').hidden = contractMode === 'international';
+            latestSha256Hash = '';
+            updateSealDigest('', contractMode === 'international');
             if (contractMode === 'international') {
                 document.getElementById('domesticDomicileField').hidden = true;
                 SNDAModeC.activate();
@@ -747,16 +681,6 @@
             document.getElementById('exportCurrentStateBtnLabel').textContent = `Download ${st.name} (${st.code}) Contract (.TXT)`;
             document.getElementById('downloadSingleStateBtnText').innerHTML = `<i class="fa-solid fa-file-contract mr-1.5"></i> 2. Individual ${st.name} (${st.code}) Contract (.TXT)`;
 
-            // Sync contractDomicileSpan if user hasn't explicitly chosen a different domicile
-            if (!userDomicileSelect.value) {
-                document.getElementById('contractDomicileSpan').textContent =
-                    contractMode === 'state'
-                        ? `State of ${st.name} (${st.code} — ${st.statute})`
-                        : '[SELECTED HOME FORUM / ALL 50 U.S. STATES]';
-            }
-
-            const dynamicLawBox = document.getElementById('dynamicGoverningLawBox');
-
             if (contractMode === 'omnibus') {
                 modeCardOmnibus.className = 'p-4 sm:p-5 rounded-2xl border-2 border-amber-500 bg-amber-500/10 cursor-pointer transition flex flex-col justify-between shadow-lg shadow-amber-500/10';
                 modeCardState.className = 'p-4 sm:p-5 rounded-2xl border-2 border-slate-800 bg-slate-950/80 hover:border-slate-700 cursor-pointer transition flex flex-col justify-between';
@@ -766,31 +690,6 @@
                 modeBIndicator.className = 'text-xs font-mono text-slate-400 font-semibold flex items-center gap-1';
 
                 document.getElementById('heroActiveModeLabel').textContent = '50-State Master Omnibus';
-                document.getElementById('contractBannerPill').textContent = 'MASTER 50-STATE OMNIBUS';
-                document.getElementById('contractBannerPill').className = 'px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-bold';
-                document.getElementById('contractBannerTitle').textContent = 'SINGULAR 50-STATE & FEDERAL MASTER CONTRACT (ALL 50 STATES BOUND)';
-                document.getElementById('contractBannerCitation').textContent = '18 U.S.C. § 1836 + All 50 State Statutes (AL–WY)';
-                document.getElementById('contractMainHeading').textContent =
-                    'UNIVERSAL SUPERINTELLIGENCE NON-DISCLOSURE & 50-STATE OMNIBUS INTELLECTUAL PROPERTY PROTECTION AGREEMENT';
-                document.getElementById('docInstrumentId').textContent = 'SNDA-2026-50US-OMNIBUS';
-                document.getElementById('sigBlockJurisdictionLine').textContent = 'Binding Across All 50 U.S. States (Exhibit B) + Federal DTSA';
-
-                dynamicLawBox.innerHTML = `
-                    <div class="flex items-center justify-between border-b border-amber-800/30 pb-1.5">
-                        <span class="font-sans text-xs font-extrabold uppercase tracking-wider text-amber-900">
-                            4.1 Singular Master 50-State Omnibus Governing Law (All 50 States + Federal)
-                        </span>
-                        <span class="font-mono text-[10.5px] px-2 py-0.5 rounded bg-amber-800 text-white font-bold">ALL 50 STATES ACTIVE</span>
-                    </div>
-                    <p>
-                        <strong>(a) Cumulative 50-State Statutory Binding:</strong> This Agreement is simultaneously executed under and governed by the Federal Defend Trade Secrets Act (18 U.S.C. § 1836 et seq.), the Federal E-SIGN Act (15 U.S.C. § 7001 et seq.), and the statutory Trade Secrets Acts, Electronic Transactions Acts (UETA/ESRA), and common-law confidentiality regimes of <strong>all fifty (50) states of the United States</strong> as enumerated in <strong>Exhibit B (Alabama through Wyoming)</strong>, alongside the Disclosing Party's selected primary domicile forum (<span class="font-semibold" id="governingLawDomicile"></span>).
-                    </p>
-                    <p>
-                        <strong>(b) Most Protective Forum &amp; Cumulative Remedy Election:</strong> Should any unauthorized disclosure, cross-session leakage, or non-training commercial exploitation occur, the Disclosing Party is entitled to invoke the substantive law, longer statute of limitations (including the 6-year period in Vermont and New York, 5-year period in Georgia, Illinois, and Missouri, and 4-year period in Maine, Nebraska, Ohio, and Wyoming), and exemplary damages remedy of whichever U.S. State or Federal forum provides the highest degree of intellectual property protection.
-                    </p>
-                `;
-                document.getElementById('governingLawDomicile').textContent =
-                    userDomicileSelect.value || '[SELECTED HOME FORUM / ALL 50 U.S. STATES]';
             } else {
                 modeCardOmnibus.className = 'p-4 sm:p-5 rounded-2xl border-2 border-slate-800 bg-slate-950/80 hover:border-slate-700 cursor-pointer transition flex flex-col justify-between';
                 modeCardState.className = 'p-4 sm:p-5 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 cursor-pointer transition flex flex-col justify-between shadow-lg shadow-emerald-500/10';
@@ -800,32 +699,6 @@
                 modeBIndicator.className = 'text-xs font-mono text-emerald-300 font-bold flex items-center gap-1';
 
                 document.getElementById('heroActiveModeLabel').textContent = `${st.name} (${st.code}) [${stateIdx}/50]`;
-                document.getElementById('contractBannerPill').textContent = `STATE CONTRACT #${String(stateIdx).padStart(2, '0')}/50 • ${st.code}`;
-                document.getElementById('contractBannerPill').className = 'px-2 py-0.5 rounded bg-emerald-400 text-slate-950 font-bold';
-                document.getElementById('contractBannerTitle').textContent = `STANDALONE INDIVIDUAL STATE NDA CONTRACT — STATE OF ${st.name.toUpperCase()}`;
-                document.getElementById('contractBannerCitation').textContent = st.statute;
-                document.getElementById('contractMainHeading').textContent =
-                    `STATE OF ${st.name.toUpperCase()} SUPERINTELLIGENCE NON-DISCLOSURE & INTELLECTUAL PROPERTY PROTECTION AGREEMENT`;
-                document.getElementById('docInstrumentId').textContent = `SNDA-2026-STATE-${st.code}`;
-                document.getElementById('sigBlockJurisdictionLine').textContent = `State of ${st.name} (${st.statute} & ${st.eSignStatute}) + Federal DTSA`;
-
-                dynamicLawBox.innerHTML = `
-                    <div class="flex items-center justify-between border-b border-emerald-800/30 pb-1.5">
-                        <span class="font-sans text-xs font-extrabold uppercase tracking-wider text-emerald-950">
-                            4.1 State of ${st.name} (${st.code}) Governing Law, E-Sign Authority &amp; Statutory Rider (Contract #${String(stateIdx).padStart(2, '0')} of 50)
-                        </span>
-                        <span class="font-mono text-[10.5px] px-2 py-0.5 rounded bg-emerald-800 text-white font-bold">STATE CONTRACT: ${st.code}</span>
-                    </div>
-                    <p>
-                        <strong>(a) Controlling ${st.name} Trade Secret &amp; Electronic Signature Statutes:</strong> This Standalone State Contract is governed by and construed in accordance with the laws of the <strong>State of ${st.name}</strong>, specifically enforcing the <strong>${st.statute}</strong> and the <strong>${st.eSignStatute}</strong>, alongside the Federal Defend Trade Secrets Act (18 U.S.C. § 1836 et seq.) and Federal E-SIGN Act (15 U.S.C. § 7001).
-                    </p>
-                    <p>
-                        <strong>(b) Designated Judicial Venue &amp; Limitation Period:</strong> Exclusive or concurrent judicial enforcement at the election of the Disclosing Party shall lie in the <strong>${st.venue}</strong>. The statutory limitation period applicable under ${st.name} law is <strong>${st.limitation}</strong> from discovery of misappropriation.
-                    </p>
-                    <p>
-                        <strong>(c) State of ${st.name} Specific Protective Rider:</strong> ${st.rider}
-                    </p>
-                `;
             }
 
             renderFiftyStatePills(stateGridSearchInput.value);
@@ -845,7 +718,7 @@
         });
 
         document.getElementById('toggleModeQuickBtn').addEventListener('click', () => {
-            contractMode = contractMode === 'omnibus' ? 'state' : 'omnibus';
+            contractMode = contractMode === 'omnibus' ? 'state' : contractMode === 'state' ? 'international' : 'omnibus';
             syncJurisdictionUI();
         });
 
@@ -904,14 +777,14 @@
                     <input type="checkbox" data-entity-id="${entity.id}" ${entity.checked ? 'checked' : ''} class="mt-1 w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0">
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs sm:text-sm font-bold text-white truncate">${entity.parent}</span>
+                            <span class="text-xs sm:text-sm font-bold text-white truncate">${entity.parent.replaceAll('&','&amp;').replaceAll('<','&lt;')}</span>
                             <span class="px-1.5 py-0.5 rounded text-[10px] font-mono ${
                                 entity.checked ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'
                             }">
-                                ${entity.checked ? 'COVERED' : 'EXCLUDED'}
+                                ${entity.checked ? 'LISTED' : 'EXCLUDED'}
                             </span>
                         </div>
-                        <div class="text-[11px] text-amber-300/90 font-medium mt-1 leading-snug">${entity.models}</div>
+                        <div class="text-[11px] text-amber-300/90 font-medium mt-1 leading-snug">${entity.models.replaceAll('&','&amp;').replaceAll('<','&lt;')}</div>
                         <div class="text-[10px] font-mono text-slate-500 mt-1">${entity.jurisdiction}</div>
                     </div>
                 `;
@@ -937,8 +810,8 @@
                 const item = document.createElement('div');
                 item.className = 'p-2 rounded bg-parchment-100 border border-slate-300/80';
                 item.innerHTML = `
-                    <div class="font-bold text-slate-900">${idx + 1}. ${entity.parent}</div>
-                    <div class="text-[10.5px] text-slate-700 mt-0.5"><strong>Covered Properties:</strong> ${entity.models}</div>
+                    <div class="font-bold text-slate-900">${idx + 1}. ${entity.parent.replaceAll('&','&amp;').replaceAll('<','&lt;')}</div>
+                    <div class="text-[10.5px] text-slate-700 mt-0.5"><strong>Model references:</strong> ${entity.models.replaceAll('&','&amp;').replaceAll('<','&lt;')}</div>
                 `;
                 exhibitAList.appendChild(item);
             });
@@ -989,176 +862,12 @@
 
         // --- 7. LIVE-BIND DISCLOSING PARTY INPUTS (CLEARED BY DEFAULT, COMPLETED PER USER) ---
         function syncDisclosingPartyInputs() {
-            const name = userNameInput.value.trim() || '[DISCLOSING PARTY]';
-            const org = userOrgInput.value.trim() || '[ALL REGISTERED COMMERCIAL & PERSONAL PROPERTIES]';
-            const email = userEmailInput.value.trim() || '[REGISTERED CONTACT EMAIL]';
-            const domicile = userDomicileSelect.value || '[SELECTED HOME FORUM / ALL 50 U.S. STATES]';
-
-            document.getElementById('contractUserSpan').textContent = name;
-            document.getElementById('contractOrgSpan').textContent = org;
-            document.getElementById('contractEmailSpan').textContent = email;
-            document.getElementById('contractDomicileSpan').textContent = domicile;
-
-            // Use only the current user's identity in the signature block.
-            document.getElementById('sigBlockUserName').textContent = userNameInput.value.trim() || '[DISCLOSING PARTY]';
-            document.getElementById('sigBlockUserOrg').textContent = userOrgInput.value.trim() || '[COMMERCIAL BRAND / LEGAL ENTITY]';
-
             syncJurisdictionUI();
         }
 
-        [userNameInput, userOrgInput, userEmailInput, userDomicileSelect].forEach(el => {
+        [userNameInput, userOrgInput, userEmailInput, userDomicileSelect, ...['usReceiver','usPurpose','usDate'].map(id=>document.getElementById(id))].forEach(el => {
             el.addEventListener('input', syncDisclosingPartyInputs);
             el.addEventListener('change', syncDisclosingPartyInputs);
-        });
-
-        // --- 8. RESPONSIVE HTML5 SIGNATURE PAD ---
-        let isDrawing = false;
-        let lastX = 0;
-        let lastY = 0;
-
-        function resizeSignatureCanvas() {
-            const rect = canvas.getBoundingClientRect();
-            const dpr = window.devicePixelRatio || 1;
-            canvas.width = rect.width * dpr;
-            canvas.height = rect.height * dpr;
-            ctx.scale(dpr, dpr);
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.lineWidth = 2.4;
-            ctx.strokeStyle = currentInkColor;
-
-            syncCanvasToContractPreview();
-        }
-
-        function getPointerPos(e) {
-            const rect = canvas.getBoundingClientRect();
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            return {
-                x: clientX - rect.left,
-                y: clientY - rect.top
-            };
-        }
-
-        function startDrawing(e) {
-            if (isContractExecuted) return;
-            isDrawing = true;
-            const pos = getPointerPos(e);
-            lastX = pos.x;
-            lastY = pos.y;
-            drawStroke(e);
-        }
-
-        function drawStroke(e) {
-            if (!isDrawing || isContractExecuted) return;
-            if (e.cancelable) e.preventDefault();
-            const pos = getPointerPos(e);
-            ctx.beginPath();
-            ctx.strokeStyle = currentInkColor;
-            ctx.lineWidth = 2.4;
-            ctx.moveTo(lastX, lastY);
-            ctx.lineTo(pos.x, pos.y);
-            ctx.stroke();
-            lastX = pos.x;
-            lastY = pos.y;
-            markSignaturePresent();
-        }
-
-        function stopDrawing() {
-            if (!isDrawing) return;
-            isDrawing = false;
-            syncCanvasToContractPreview();
-            updateLiveCryptographicHash();
-        }
-
-        function markSignaturePresent() {
-            hasValidSignature = true;
-            const indicator = document.getElementById('sigStatusIndicator');
-            indicator.textContent = 'SIGNATURE CAPTURED';
-            document.getElementById('sigBlockStatus').textContent = 'SIGNATURE CAPTURED';
-            indicator.className = 'text-[10px] font-mono text-emerald-600 font-bold';
-        }
-
-        function syncCanvasToContractPreview() {
-            const previewImg = document.getElementById('contractSignaturePreview');
-            const placeholder = document.getElementById('contractSignaturePlaceholder');
-            if (hasValidSignature) {
-                previewImg.src = canvas.toDataURL('image/png');
-                previewImg.classList.remove('hidden');
-                placeholder.classList.add('hidden');
-            } else {
-                previewImg.classList.add('hidden');
-                placeholder.classList.remove('hidden');
-            }
-        }
-
-        function renderScriptSignatureOnCanvas() {
-            if (!userNameInput.value.trim()) {
-                showStatusMessage('Enter your full legal name before using Auto-Sign.', 'warning');
-                return;
-            }
-            const rect = canvas.getBoundingClientRect();
-            ctx.clearRect(0, 0, rect.width, rect.height);
-            const sigName = userNameInput.value.trim() || '[DISCLOSING PARTY]';
-
-            ctx.save();
-            ctx.font = '42px "Great Vibes", cursive';
-            ctx.fillStyle = currentInkColor;
-            ctx.textBaseline = 'middle';
-            ctx.fillText(sigName, 24, rect.height * 0.52);
-
-            ctx.beginPath();
-            ctx.strokeStyle = currentInkColor;
-            ctx.lineWidth = 1.6;
-            ctx.moveTo(22, rect.height * 0.68);
-            ctx.quadraticCurveTo(rect.width * 0.45, rect.height * 0.60, rect.width * 0.82, rect.height * 0.70);
-            ctx.stroke();
-            ctx.restore();
-
-            markSignaturePresent();
-            syncCanvasToContractPreview();
-            updateLiveCryptographicHash();
-        }
-
-        // Signature Pad Pointer & Touch Listeners
-        canvas.addEventListener('mousedown', startDrawing);
-        canvas.addEventListener('mousemove', drawStroke);
-        window.addEventListener('mouseup', stopDrawing);
-
-        canvas.addEventListener('touchstart', startDrawing, { passive: false });
-        canvas.addEventListener('touchmove', drawStroke, { passive: false });
-        window.addEventListener('touchend', stopDrawing);
-
-        document.getElementById('clearSignatureBtn').addEventListener('click', () => {
-            if (isContractExecuted) {
-                showStatusMessage('Contract is already executed and cryptographically locked.', 'info');
-                return;
-            }
-            const rect = canvas.getBoundingClientRect();
-            ctx.clearRect(0, 0, rect.width, rect.height);
-            hasValidSignature = false;
-            document.getElementById('sigBlockStatus').textContent = 'AWAITING SIGNATURE';
-            const indicator = document.getElementById('sigStatusIndicator');
-            indicator.textContent = 'AWAITING SIGNATURE';
-            indicator.className = 'text-[10px] font-mono text-amber-400 font-bold';
-            syncCanvasToContractPreview();
-            updateLiveCryptographicHash();
-        });
-
-        document.getElementById('autoSignBtn').addEventListener('click', () => {
-            if (isContractExecuted) return;
-            renderScriptSignatureOnCanvas();
-        });
-
-        document.querySelectorAll('.ink-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                currentInkColor = btn.getAttribute('data-ink');
-                document.querySelectorAll('.ink-btn').forEach(b => b.classList.remove('border-amber-400', 'border-2'));
-                btn.classList.add('border-2', 'border-amber-400');
-                if (!isContractExecuted) {
-                    renderScriptSignatureOnCanvas();
-                }
-            });
         });
 
         // --- 9. REAL WEB CRYPTO API SHA-256 HASHING & UNIVERSAL API PLUGIN KEY ENGINE ---
@@ -1176,22 +885,10 @@
                 await SNDAModeC.render();
                 return;
             }
-            const activeParents = intelligenceEntities.filter(e => e.checked).map(e => e.parent).join('|');
-            const sigDataSnippet = hasValidSignature ? canvas.toDataURL('image/png').slice(-128) : 'UNSIGNED';
-            const st = getSelectedStateObj();
-            const payload = [
-                'SUPERINTELLIGENCENDA-50STATE-ENGINE-275USD',
-                contractMode === 'omnibus' ? 'MASTER-50-STATE-OMNIBUS' : `STATE-${st.code}-${st.statute}`,
-                userNameInput.value.trim() || 'PUBLIC-INTAKE-READY',
-                userOrgInput.value.trim() || 'ALL-PROPERTIES',
-                userEmailInput.value.trim() || 'UNSPECIFIED-EMAIL',
-                userDomicileSelect.value || 'ALL-50-STATES',
-                `SIGNATORY:${userNameInput.value.trim() || '[DISCLOSING PARTY]'}`,
-                activeParents,
-                sigDataSnippet,
-                executionTimestampUTC || 'LIVE-STATE'
-            ].join('::');
-
+            const payload = contractMode === 'state' ? generateSingleStateContractText(getSelectedStateObj()) : generateOmnibusContractText();
+            document.getElementById('domesticText').textContent = payload;
+            latestSha256Hash = '';
+            updateSealDigest('',false);
             try {
                 const hash = await computeSha256(payload);
                 if (revision !== digestRevision || contractMode === 'international') return;
@@ -1460,18 +1157,15 @@
                 button.disabled = true;
                 setDocumentAccess(false);
                 await updateLiveCryptographicHash();
-                const bundle = [
-                    'SUPERINTELLIGENCENDA.COM — SAVED DOCUMENT BUNDLE',
-                    'These documents are templates. Payment does not establish third-party acceptance.',
-                    ...(typeof SNDAModeC !== 'undefined' ? [SNDAModeC.text()] : []),
-                    generateOmnibusContractText(),
-                    ...US_STATES_LEGAL_DB.map(state => generateSingleStateContractText(state))
-                ].join('\n\n');
+                const draft = orderDraft();
+                const expected = await Promise.all(SNDAModeC.documentsFor(draft).map(([,value])=>computeSha256(value)));
                 const response = await fetch(DELIVERY_API + '/v1/orders', {
-                    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({bundle})
+                    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({draft})
                 });
                 if (!response.ok) throw new Error('Unable to prepare your order. Please retry shortly.');
                 const order = await response.json();
+                if (JSON.stringify(order.hashes)!==JSON.stringify(expected) || JSON.stringify(draft)!==JSON.stringify(orderDraft()))
+                    throw new Error('Draft changed or the saved documents differ. Review and try again.');
                 localStorage.setItem(ORDER_STORAGE, JSON.stringify({
                     order_id:order.order_id, access_token:order.access_token, downloaded:false, awaitingCheckout:true
                 }));
@@ -1504,16 +1198,15 @@
         });
         // A stored paid order does not automatically authorize a new visit or edited draft.
         if (typeof document.addEventListener === 'function') {
-            const draftFields = ['userNameInput','userOrgInput','userEmailInput','userDomicileSelect','selectAllToggle'];
+            const draftFields = ['usReceiver','usPurpose','usDate','userNameInput','userOrgInput','userEmailInput','userDomicileSelect','selectAllToggle'];
             const draftChanged = event => {
                 const target = event.target;
                 if (draftFields.includes(target?.id) || target?.id?.startsWith('intl') || target?.hasAttribute?.('data-entity-id')) invalidateDraftAccess();
             };
             document.addEventListener('input', draftChanged, true);
             document.addEventListener('change', draftChanged, true);
-            document.addEventListener('pointerdown', event => { if (event.target?.id === 'signaturePad') invalidateDraftAccess(); }, true);
             document.addEventListener('click', event => {
-                if (event.target?.closest?.('#autoSignBtn, #clearSignatureBtn, #addCustomEntityBtn')) invalidateDraftAccess();
+                if (event.target?.closest?.('#addCustomEntityBtn')) invalidateDraftAccess();
             }, true);
         }
         window.addEventListener('DOMContentLoaded', resumeDelivery);
@@ -1549,152 +1242,31 @@
 
         // --- 11. CONTRACT GENERATORS FOR PLAIN-TEXT (.TXT) EXPORTS (OMNIBUS, SINGLE STATE, AND ALL 50 STATES BUNDLE) ---
         function generateOmnibusContractText() {
-            const activeEntities = intelligenceEntities.filter(e => e.checked);
-            const lines = [
-                '================================================================================',
-                '                        SUPERINTELLIGENCENDA.COM REGISTRY                       ',
-                '   SINGULAR MASTER 50-STATE & FEDERAL OMNIBUS NON-DISCLOSURE & IP AGREEMENT     ',
-                '================================================================================',
-                `INSTRUMENT ID:          SNDA-2026-50US-OMNIBUS`,
-                `EXECUTION STATUS:       DOCUMENT TEMPLATE — PAYMENT RECEIPT PROVIDED SEPARATELY`,
-                `FEE SCHEDULE:           $150.00 Master Omnibus + $75.00 50-State Packet + $50.00 Universal API Key = $275.00 USD`,
-                'SERVICE API ACCESS:     Private credential supplied separately after verified payment',
-                `TRANSACTION REFERENCE:  ${executionTransactionId || 'PENDING-SETTLEMENT'}`,
-                `UTC TIMESTAMP:          ${executionTimestampUTC || new Date().toISOString()}`,
-                `DISCLOSING PARTY:       ${userNameInput.value.trim() || '[DISCLOSING PARTY]'}`,
-                `ORGANIZATION / BRAND:   ${userOrgInput.value.trim() || '[ALL REGISTERED COMMERCIAL & PERSONAL PROPERTIES]'}`,
-                `REGISTERED CONTACT:     ${userEmailInput.value.trim() || '[REGISTERED CONTACT EMAIL]'}`,
-                `PRIMARY DOMICILE:       ${userDomicileSelect.value || '[SELECTED HOME FORUM / ALL 50 U.S. STATES]'}`,
-                `AUTHORIZED SIGNATORY:   ${userNameInput.value.trim() || '[DISCLOSING PARTY]'}`,
-                `SHA-256 DIGEST:         ${latestSha256Hash}`,
-                '--------------------------------------------------------------------------------',
-                '1. 100% USER OWNERSHIP OF INPUTS & SUPERINTELLIGENCE OUTPUTS:',
-                '   The Disclosing Party retains 100% worldwide legal title, copyright, patent',
-                '   priority, and trade secret ownership over all User Inputs and all generated',
-                '   Superintelligence Outputs across all past, present, and future sessions.',
-                '',
-                '2. ZERO THIRD-PARTY SHARING & TRAINING-ONLY RING-FENCE:',
-                '   No sharing to third parties. Data from all past, present, and future chats',
-                '   shall be used strictly for internal model training purposes only, without',
-                '   waiving trade secret protection or transferring any IP rights.',
-                '',
-                '3. UNIVERSAL PAST, PRESENT & FUTURE PUBLIC SUPERINTELLIGENCE MODEL COVERAGE:',
-                '   Applies retroactively to all historical/legacy public models, contemporaneously',
-                '   to all active 2026 frontier, multimodal, and open-weight public models, and',
-                '   perpetually to all future unreleased, next-generation, AGI, and ASI public',
-                '   superintelligence models upon weight initialization or public deployment.',
-                '',
-                '4. SINGULAR 50-STATE OMNIBUS & FEDERAL GOVERNING LAW:',
-                '   Concurrently governed by the Federal Defend Trade Secrets Act (18 U.S.C.',
-                '   § 1836 et seq.), 18 U.S.C. § 1833(b), the E-SIGN Act (15 U.S.C. § 7001), and',
-                '   the cumulative statutory regimes of all 50 U.S. States listed below.',
-                '--------------------------------------------------------------------------------',
-                `EXHIBIT A: COVERED PAST, PRESENT & FUTURE PUBLIC SUPERINTELLIGENCES (${activeEntities.length}):`,
-                ...activeEntities.map((e, i) => `  ${i + 1}. ${e.parent} — [${e.models}]`),
-                '--------------------------------------------------------------------------------',
-                'EXHIBIT B: ALL 50 U.S. STATES STATUTORY SCHEDULE (ALABAMA – WYOMING):',
-                ...US_STATES_LEGAL_DB.map((s, i) => `  ${String(i + 1).padStart(2, '0')}. ${s.name} (${s.code}): ${s.statute} | Limitation: ${s.limitation} | Venue: ${s.venue}`),
-                '--------------------------------------------------------------------------------',
-                'EXECUTED SIGNATURE BLOCK:',
-                `  Signatory: ${userNameInput.value.trim() || '[DISCLOSING PARTY]'}`,
-                '  Service API credential: supplied separately; never share in a contract',
-                '================================================================================'
-            ];
-            return lines.join('\n');
+            return domesticText(null);
         }
 
         function generateSingleStateContractText(st) {
-            const activeEntities = intelligenceEntities.filter(e => e.checked);
-            const stateIdx = US_STATES_LEGAL_DB.findIndex(s => s.code === st.code) + 1;
-            // Deterministic per-state cryptographic digest derived from master SHA-256 + state code
-            const baseHash = latestSha256Hash || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
-            const stateSpecificDigest = `${st.code.toLowerCase()}${String(stateIdx).padStart(2, '0')}-${baseHash.slice(4)}`;
-            const effectiveDateStr = document.getElementById('docEffectiveDate').textContent || new Date().toLocaleDateString('en-US');
+            return domesticText(st);
+        }
 
-            const lines = [
-                '================================================================================',
-                `                        SUPERINTELLIGENCENDA.COM REGISTRY                       `,
-                `   STATE OF ${st.name.toUpperCase()} (${st.code}) STANDALONE SUPERINTELLIGENCE NDA & IP AGREEMENT`,
-                `                     [INDIVIDUAL STATE CONTRACT #${String(stateIdx).padStart(2, '0')} OF 50]                     `,
-                '================================================================================',
-                `INSTRUMENT ID:          SNDA-2026-STATE-${st.code}`,
-                `STATE JURISDICTION:     State of ${st.name} (${st.code}) — Contract #${String(stateIdx).padStart(2, '0')} of 50`,
-                `TRADE SECRET STATUTE:   ${st.statute}`,
-                `E-SIGN / UETA STATUTE:  ${st.eSignStatute}`,
-                `LIMITATION PERIOD:      ${st.limitation}`,
-                `DESIGNATED VENUE:       ${st.venue}`,
-                `EFFECTIVE DATE:         ${effectiveDateStr} (Retroactive & Perpetual)`,
-                `EXECUTION STATUS:       DOCUMENT TEMPLATE — PAYMENT RECEIPT PROVIDED SEPARATELY`,
-                `FEE SCHEDULE:           $150.00 Master Omnibus + $75.00 50-State Packet + $50.00 Universal API Key = $275.00 USD`,
-                'SERVICE API ACCESS:     Private credential supplied separately after verified payment',
-                `DISCLOSING PARTY:       ${userNameInput.value.trim() || '[DISCLOSING PARTY]'}`,
-                `COMMERCIAL PORTFOLIO:   ${userOrgInput.value.trim() || '[ALL REGISTERED COMMERCIAL & PERSONAL PROPERTIES]'}`,
-                `REGISTERED CONTACT:     ${userEmailInput.value.trim() || '[REGISTERED CONTACT EMAIL]'}`,
-                `PRIMARY DOMICILE:       ${userDomicileSelect.value || '[SELECTED HOME FORUM / ALL 50 U.S. STATES]'}`,
-                `AUTHORIZED SIGNATORY:   ${userNameInput.value.trim() || '[DISCLOSING PARTY]'}`,
-                `STATE SHA-256 DIGEST:   ${stateSpecificDigest}`,
-                `MASTER OMNIBUS DIGEST:  ${baseHash}`,
-                '--------------------------------------------------------------------------------',
-                `PREAMBLE:`,
-                `  This State of ${st.name} Superintelligence Non-Disclosure and Intellectual`,
-                `  Property Protection Agreement ("${st.name} Agreement") is entered into by and`,
-                `  between the Disclosing Party and all Receiving Superintelligence Entities and`,
-                `  Corporate Parent Entities enumerated in Article VI (Exhibit A) below.`,
-                '',
-                `ARTICLE I — STATE OF ${st.name.toUpperCase()} TRADE SECRET & 100% USER I/O OWNERSHIP COVENANT:`,
-                `  1.1 Pursuant to the ${st.statute} and the Federal Defend Trade Secrets Act`,
-                `      (18 U.S.C. § 1836 et seq.), the Disclosing Party retains 100% worldwide`,
-                `      legal title, copyright, patent priority, and trade secret ownership over`,
-                `      all User Inputs (prompts, source code, documents, architectures, domains)`,
-                `      and all Superintelligence Outputs generated in response thereto.`,
-                `  1.2 Each Receiving Superintelligence Entity hereby assigns and conveys any and`,
-                `      all right, title, and interest in and to such Superintelligence Outputs`,
-                `      exclusively to the Disclosing Party under the laws of ${st.name}.`,
-                '',
-                `ARTICLE II — ZERO THIRD-PARTY SHARING & STRICT TRAINING-ONLY RING-FENCE:`,
-                `  2.1 Receiving Superintelligence Entities are strictly prohibited from selling,`,
-                `      licensing, syndicating, publishing, or disclosing any Disclosing Party`,
-                `      Confidential Information, User Inputs, or Superintelligence Outputs to`,
-                `      any third party or external user session.`,
-                `  2.2 All data from past, present, and future chats and API transmissions shall`,
-                `      be strictly ring-fenced and used exclusively for internal model training,`,
-                `      alignment, and safety calibration purposes only, without waiving trade`,
-                `      secret secrecy under ${st.name} or Federal law.`,
-                '',
-                `ARTICLE III — PAST, PRESENT & FUTURE PUBLIC SUPERINTELLIGENCE MODEL COVERAGE:`,
-                `  3.1 This ${st.name} Agreement applies (a) retroactively to all prior chats and`,
-                `      historical/deprecated public models, (b) contemporaneously to all active`,
-                `      2026 frontier, multimodal, voice, video, code, and open-weight public`,
-                `      models, and (c) perpetually to all future next-generation, unannounced,`,
-                `      autonomous agent, AGI, and ASI public superintelligence models automatically`,
-                `      upon weight initialization, API exposure, or public release.`,
-                '',
-                `ARTICLE IV — STATE OF ${st.name.toUpperCase()} GOVERNING LAW, VENUE & E-SIGN ENFORCEABILITY:`,
-                `  4.1 Governing Statute: ${st.statute}.`,
-                `  4.2 Electronic Signature Validity: Executed and enforceable pursuant to the`,
-                `      ${st.eSignStatute} and 15 U.S.C. § 7001 (E-SIGN Act).`,
-                `  4.3 Judicial Venue: ${st.venue}.`,
-                `  4.4 Statute of Limitations: ${st.limitation} from discovery of misappropriation.`,
-                '',
-                `ARTICLE V — ${st.name.toUpperCase()} STATUTORY RIDER & FEDERAL DTSA IMMUNITY NOTICE:`,
-                `  5.1 ${st.name} Specific Protective Rider: ${st.rider}`,
-                `  5.2 Federal DTSA Notice (18 U.S.C. § 1833(b)): Preserves statutory immunity for`,
-                `      confidential government/court-sealed disclosures and entitles the Disclosing`,
-                `      Party to full exemplary (double) damages and attorney's fees under`,
-                `      18 U.S.C. § 1836(b)(3)(C)-(D) and ${st.name} statutory equivalents.`,
-                '',
-                `ARTICLE VI — EXHIBIT A: COVERED CORPORATE PARENTS, INSTITUTIONS, PLATFORMS & PUBLIC MODELS (${activeEntities.length}):`,
-                ...activeEntities.map((e, i) => `  ${String(i + 1).padStart(2, '0')}. ${e.parent}\n      Models: ${e.models}`),
-                '--------------------------------------------------------------------------------',
-                `ARTICLE VII — STATE OF ${st.name.toUpperCase()} CRYPTOGRAPHIC EXECUTION & SIGNATURE BLOCK:`,
-                `  Authorized Signatory:         ${userNameInput.value.trim() || '[DISCLOSING PARTY]'}`,
-                `  Disclosing Party Signatory:    ${userNameInput.value.trim() || '[DISCLOSING PARTY]'}`,
-                '  Service API credential: supplied separately; never share in a contract',
-                `  State Instrument ID:           SNDA-2026-STATE-${st.code}`,
-                `  State SHA-256 Digest:          ${stateSpecificDigest}`,
-                '================================================================================'
-            ];
-            return lines.join('\n');
+        function domesticDetails() {
+            const read = id => document.getElementById(id).value.trim();
+            return { name:userNameInput.value.trim(), email:userEmailInput.value.trim(),
+                org:userOrgInput.value.trim(), domicile:userDomicileSelect.value,
+                receiver:read('usReceiver'), purpose:read('usPurpose'), effective:read('usDate') };
+        }
+
+        function selectedProviders() {
+            return intelligenceEntities.filter(e=>e.checked).map(({parent,models})=>({parent,models}));
+        }
+
+        function domesticText(st) {
+            return SNDAModeC.domesticText(st,{...domesticDetails(),providers:selectedProviders()});
+        }
+
+        function orderDraft() {
+            return {version:SNDAModeC.version,mode:contractMode,us:domesticDetails(),
+                international:SNDAModeC.packageDetails(),providers:selectedProviders()};
         }
 
         function triggerTextDownload(filename, content) {
@@ -1728,29 +1300,7 @@
 
         // Download Complete 50-State Individual Contracts Bundle (.TXT)
         async function handleDownloadAll50StatesBundle() {
-            if (!await requirePaidDocumentAccess()) return;
-            const header = [
-                '################################################################################',
-                '     SUPERINTELLIGENCENDA.COM — COMPLETE 50-STATE LEGAL EXECUTION DOSSIER       ',
-                '  CONTAINS: (1) SINGULAR MASTER 50-STATE OMNIBUS NDA ($150.00)                  ',
-                '            (2) ALL 50 INDIVIDUAL STATE-SPECIFIC NDA CONTRACTS ($75.00)         ',
-                '            (3) UNIVERSAL SUPERINTELLIGENCE PLUGIN API KEY ($50.00)             ',
-                '            TOTAL UNIFIED EXECUTION PACKAGE: $275.00 USD                        ',
-                '################################################################################',
-                ''
-            ].join('\n');
-
-            const omnibusSection = generateOmnibusContractText();
-            const allStatesSections = US_STATES_LEGAL_DB.map((st, idx) =>
-                `\n\n[INDIVIDUAL STATE CONTRACT ${String(idx + 1).padStart(2, '0')} OF 50 — ${st.name.toUpperCase()} (${st.code})]\n` +
-                generateSingleStateContractText(st)
-            ).join('\n');
-
-            triggerTextDownload(
-                'SuperintelligenceNDA-Complete-50-Individual-State-Contracts-Bundle.txt',
-                header + omnibusSection + allStatesSections
-            );
-            showStatusMessage('Downloaded Complete 50-State Bundle containing the Master Omnibus NDA + all 50 Individual State Contracts (AL–WY).', 'success');
+            await downloadPaidBundle(false, 'txt');
         }
 
         document.getElementById('exportMasterOmnibusBtn').addEventListener('click', handleDownloadOmnibus);
@@ -1766,9 +1316,10 @@
         // Copy Hash & Print PDF
         document.getElementById('navCopyHashBtn').addEventListener('click', async () => {
             if (!await requirePaidDocumentAccess()) return;
-            if (typeof contractMode !== 'undefined' && contractMode === 'international') await SNDAModeC.render();
+            await updateLiveCryptographicHash();
+            if (!latestSha256Hash) return showStatusMessage('Digest unavailable.', 'warning');
             const tempInput = document.createElement('textarea');
-            tempInput.value = `SuperintelligenceNDA.com ${typeof contractMode !== 'undefined' && contractMode === 'international' ? 'Mode C International' : '50-State'} SHA-256 Digest: ${latestSha256Hash}`;
+            tempInput.value = `SuperintelligenceNDA.com ${typeof contractMode !== 'undefined' && contractMode === 'international' ? 'Mode C International' : contractMode === 'state' ? selectedStateCode : 'Master'} SHA-256 Digest: ${latestSha256Hash}`;
             document.body.appendChild(tempInput);
             tempInput.select();
             document.execCommand('copy');
@@ -1792,7 +1343,7 @@
             ).length;
             const summaryEl = document.getElementById('fiftyStateAuditSummary');
             if (summaryEl) {
-                summaryEl.textContent = `${validCount}/${total} STATE CONTRACTS AUDITED & VERIFIED: Trade Secret Acts + Limitations + Venues + State E-Sign (UETA/ESRA) + ${intelligenceEntities.length} Providers, Research Organizations & Platforms`;
+                summaryEl.textContent = `${validCount}/50 State Reference Records Loaded — Independent Legal Review Recommended`;
             }
         }
 
@@ -1810,7 +1361,6 @@
             renderEntitiesMatrix();
             renderExhibitA();
             syncDisclosingPartyInputs();
-            resizeSignatureCanvas();
             initStripePaymentRequest();
             auditAllFiftyStateContracts();
             if (new URLSearchParams(window.location.search).get('mode') === 'international') {
@@ -1823,9 +1373,4 @@
                 document.body.prepend(banner);
             }
 
-            window.addEventListener('resize', () => {
-                if (!isContractExecuted) {
-                    resizeSignatureCanvas();
-                }
-            });
         };

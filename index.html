@@ -128,7 +128,7 @@
         .intl-fields input,.intl-fields select {width:100%;background:#020617;color:#f8fafc;border:1px solid #475569;border-radius:.7rem;padding:.7rem;font-size:16px;}
         .intl-fields input:focus,.intl-fields select:focus {outline:2px solid #38bdf8;outline-offset:2px;}
         #modeCardInternational[data-active="true"] {border-color:#38bdf8;background:#082f49;box-shadow:0 0 24px #0ea5e91a;}
-        #intlContractText {font-family:Georgia,serif;font-size:16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;}
+        #domesticText, #intlContractText {font-size:16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;}
         #exhibitCRows td {vertical-align:top;padding:.8rem;border-bottom:1px solid #cbd5e1;font-size:14px;}
         .intl-table {width:100%;min-width:600px;text-align:left;border-collapse:collapse;}
         @media(max-width:640px){.intl-fields{grid-template-columns:1fr;}}
@@ -154,7 +154,7 @@
                         <span class="text-base sm:text-xl font-extrabold tracking-tight text-white">SUPERINTELLIGENCE<span class="text-amber-400">NDA</span><span class="text-slate-400 font-normal">.COM</span></span>
                         <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            ROOT DNS &amp; SSL VERIFIED • 50-STATE &amp; FEDERAL OMNIBUS ENGINE
+                            NDA TEMPLATE LIBRARY
                         </span>
                     </div>
                     <p class="text-xs text-slate-400 hidden sm:block">U.S. Master + 50 Individual State NDAs + Standalone International Mode C</p>
@@ -168,9 +168,9 @@
                     <span class="hidden md:inline">Copy SHA-256</span>
                  <span class="paid-lock-label">Locked</span></button>
 
-                <button id="navDownloadAll50Btn" disabled aria-disabled="true" data-paid-export="true" type="button" class="px-3 py-2 rounded-lg bg-emerald-950/90 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-xs font-semibold flex items-center gap-2 transition" title="Download Complete 50-State + Omnibus Bundle (.TXT)"><i id="navDownloadAll50BtnLockIcon" class="fa-solid fa-lock" aria-hidden="true"></i>
+                <button id="navDownloadAll50Btn" disabled aria-disabled="true" data-paid-export="true" type="button" class="px-3 py-2 rounded-lg bg-emerald-950/90 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-xs font-semibold flex items-center gap-2 transition" title="Download saved 52-template package (.TXT)"><i id="navDownloadAll50BtnLockIcon" class="fa-solid fa-lock" aria-hidden="true"></i>
                     <i class="fa-solid fa-layer-group"></i>
-                    <span class="hidden sm:inline">All 50 States Packet (.TXT)</span>
+                    <span class="hidden sm:inline">Saved 52-Template Package (.TXT)</span>
                  <span class="paid-lock-label">Locked</span></button>
 
                 <button id="navPrintBtn" disabled aria-disabled="true" data-paid-export="true" type="button" class="px-3.5 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-amber-500/10 transition"><i id="navPrintBtnLockIcon" class="fa-solid fa-lock" aria-hidden="true"></i>
@@ -189,7 +189,7 @@
                 <div class="lg:col-span-8 space-y-3.5">
                     <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-emerald-500/30 text-xs text-slate-300">
                         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span class="text-emerald-300 font-mono font-semibold">ROOT DNS &amp; SSL VERIFIED • 50-STATE &amp; FEDERAL OMNIBUS ENGINE</span>
+                        <span class="text-emerald-300 font-mono font-semibold">NDA TEMPLATE LIBRARY</span>
                         <span class="text-slate-600">•</span>
                         <span class="text-amber-300 font-semibold">MODES A / B: U.S. • MODE C: INTERNATIONAL</span>
                     </div>
@@ -206,7 +206,7 @@
                     <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
                         <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Active Jurisdiction Mode</span>
                         <span id="sessionStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                            AWAITING EXECUTION
+                            UNSIGNED TEMPLATE
                         </span>
                     </div>
                     <div class="grid grid-cols-2 gap-2.5 text-xs">
@@ -261,7 +261,7 @@
                      <span class="paid-lock-label">Locked</span></button>
                     <button id="exportAll50BundleBtn" disabled aria-disabled="true" data-paid-export="true" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-600/20 transition"><i id="exportAll50BundleBtnLockIcon" class="fa-solid fa-lock" aria-hidden="true"></i>
                         <i class="fa-solid fa-boxes-packing"></i>
-                        <span>Download All 50 Individual State Contracts Bundle (.TXT)</span>
+                        <span>Download Saved 52-Template Package (.TXT)</span>
                      <span class="paid-lock-label">Locked</span></button>
                 </div>
             </div>
@@ -283,11 +283,11 @@
                             Singular Master 50-State &amp; Federal Omnibus NDA
                         </h3>
                         <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                            One unified contract that simultaneously binds under the Federal Defend Trade Secrets Act (18 U.S.C. § 1836 et seq.), the E-SIGN Act (15 U.S.C. § 7001), and the cumulative statutory and common-law regimes of <strong>all 50 U.S. states</strong> via Exhibit B, with a Most Protective Forum &amp; Cumulative Remedy Clause.
+                            One proposed U.S. governing law, with 50 state references in Exhibit B. Both parties must agree and sign.
                         </p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-amber-500/20 flex items-center justify-between text-xs font-mono text-amber-300">
-                        <span>COVERAGE: ALL 50 STATES + FEDERAL DTSA</span>
+                        <span>50 STATE REFERENCES + FEDERAL DTSA</span>
                         <span class="underline">Click to View Master Omnibus</span>
                     </div>
                 </div>
@@ -307,11 +307,11 @@
                             Individual State-Specific NDA Contract (<span id="modeCardSelectedStateTitle" class="text-emerald-400">Florida — FL</span>)
                         </h3>
                         <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                            Generates a dedicated, standalone single-state contract governed by the selected state's exact Trade Secrets statute (<span id="modeCardSelectedStatute" class="font-mono text-amber-300">Fla. Stat. §§ 688.001 to 688.009</span>), state trial &amp; federal court venue, statutory limitation period, and state-specific IP rider.
+                            Standalone agreement proposing the selected state’s law. Research reference — <span id="modeCardSelectedStatute" class="font-mono text-amber-300">Fla. Stat. §§ 688.001 to 688.009</span>. Confirm applicability with counsel.
                         </p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono text-emerald-400">
-                        <span id="modeCardSelectedLimit">LIMITATION: 3 YEARS • VENUE: FLORIDA</span>
+                        <span id="modeCardSelectedLimit">Confirm deadlines and forum</span>
                         <span class="underline">Switch to Individual State Contract</span>
                     </div>
                 </div>
@@ -324,6 +324,7 @@
             </div>
 
             <!-- Interactive 50-State Selector Bar & Grid -->
+            <button id="toggleModeQuickBtn" type="button" class="text-amber-300">Cycle modes · A / B / C</button>
             <div id="domesticStateSelector" class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
                     <div class="md:col-span-5">
@@ -350,9 +351,6 @@
                             <button id="prevStateBtn" type="button" title="Previous State Contract" class="py-2 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 transition">
                                 <i class="fa-solid fa-chevron-left"></i>
                             </button>
-                            <button id="toggleModeQuickBtn" type="button" class="flex-1 py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-mono font-semibold text-amber-300 transition truncate">
-                                <i class="fa-solid fa-repeat mr-1"></i> Omnibus / State
-                            </button>
                             <button id="nextStateBtn" type="button" title="Next State Contract" class="py-2 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 transition">
                                 <i class="fa-solid fa-chevron-right"></i>
                             </button>
@@ -364,7 +362,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-[11px] font-mono">
                     <div class="flex items-center gap-2 text-emerald-300">
                         <i class="fa-solid fa-shield-check text-emerald-400"></i>
-                        <span id="fiftyStateAuditSummary">50/50 STATE CONTRACTS AUDITED &amp; VERIFIED: Trade Secret Acts + Limitations + Venues + State E-Sign (UETA/ESRA) + 74 Providers, Research Organizations &amp; Platforms</span>
+                        <span id="fiftyStateAuditSummary">Loading state reference records…</span>
                     </div>
                     <span class="text-amber-300 font-bold">ALABAMA (01) → WYOMING (50)</span>
                 </div>
@@ -388,7 +386,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-mono text-xs font-bold">SECTION 02 • EXHIBIT A ENTITIES</span>
-                        <h2 class="text-lg sm:text-xl font-bold text-white">Covered Intelligence Properties, Corporate Parents, Research Institutions &amp; AI Infrastructure Platforms</h2>
+                        <h2 class="text-lg sm:text-xl font-bold text-white">Referenced Intelligence Properties, Corporate Parents, Research Institutions &amp; AI Infrastructure Platforms</h2>
                     </div>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">
                         Select provider references for Exhibit A. A listing does not bind that provider or authorize disclosure. Mode C includes only the identified receiving party that separately accepts the agreement.
@@ -398,7 +396,7 @@
                 <div class="flex flex-wrap items-center gap-3">
                     <label class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-emerald-950/60 border border-emerald-500/40 cursor-pointer select-none hover:bg-emerald-900/40 transition">
                         <input id="selectAllToggle" type="checkbox" checked class="w-4 h-4 accent-emerald-500 rounded cursor-pointer">
-                        <span class="text-xs sm:text-sm font-semibold text-emerald-300">Select All Intelligences (Universal Coverage)</span>
+                        <span class="text-xs sm:text-sm font-semibold text-emerald-300">Select All Intelligences</span>
                     </label>
                 </div>
             </div>
@@ -458,13 +456,18 @@
 
                 <div id="domesticDomicileField">
                     <label for="userDomicileSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-                        Primary Domicile &amp; Home Forum State <span class="text-amber-400">*</span>
+                        Primary Domicile State <span class="text-amber-400">*</span>
                     </label>
                     <select id="userDomicileSelect" required aria-required="true" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-400 transition">
                         <option value="" selected>-- Select Primary Domicile State --</option>
                         <!-- Populated strictly with the 50 individual U.S. states (Alabama through Wyoming) -->
                     </select>
                 </div>
+            <div id="usFields" class="intl-fields">
+                <label>Receiving party legal name<input id="usReceiver" maxlength="180"></label>
+                <label>Agreed service or purpose<input id="usPurpose" maxlength="400"></label>
+                <label>Proposed effective date<input type="date" id="usDate"></label>
+            </div>
             </div>
         </section>
 
@@ -486,118 +489,15 @@
                 <article id="contractDocument" class="legal-paper rounded-2xl p-6 sm:p-10 md:pl-14 md:pr-10 relative overflow-hidden">
                     
                     <div id="domesticContract">
-                    <!-- Top Executed Seal Banner (Hidden until Executed) -->
-                    <div id="executedTopBanner" class="hidden mb-6 p-4 rounded-xl bg-emerald-900/10 border-2 border-emerald-700 text-emerald-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-emerald-700 text-white flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-certificate text-lg"></i>
-                            </div>
-                            <div>
-                                <div class="text-xs font-mono font-bold uppercase tracking-widest text-emerald-800">CRYPTOGRAPHICALLY EXECUTED &amp; FEE SETTLED ($275.00 USD)</div>
-                                <div id="executedBannerSubtext" class="text-xs font-mono text-emerald-900 mt-0.5">Timestamp, Universal API Key &amp; SHA-256 Digest Locked Across All 50 States &amp; Federal Jurisdiction</div>
-                            </div>
-                        </div>
-                        <span class="px-3 py-1 rounded bg-emerald-800 text-white font-mono text-xs font-bold shrink-0">50-STATE BINDING RECORD</span>
-                    </div>
-
-                    <!-- Active Mode Indicator Banner inside the Legal Paper -->
-                    <div id="contractModeBanner" class="mb-5 p-3 rounded-lg bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                        <div class="flex items-center gap-2">
-                            <span id="contractBannerPill" class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-bold">OMNIBUS MASTER</span>
-                            <span id="contractBannerTitle">SINGULAR 50-STATE &amp; FEDERAL MASTER CONTRACT</span>
-                        </div>
-                        <span id="contractBannerCitation" class="text-emerald-400">18 U.S.C. § 1836 + All 50 State Statutes</span>
-                    </div>
-
-                    <!-- Formal Document Header -->
-                    <div class="border-b-2 border-slate-800 pb-5 mb-6 text-center">
-                        <div class="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-600 mb-1">
-                            UNIVERSAL CRYPTOGRAPHIC INSTRUMENT • SUPERINTELLIGENCENDA.COM 50-STATE REGISTRY
-                        </div>
-                        <h2 id="contractMainHeading" class="font-serif text-xl sm:text-2xl md:text-[26px] font-bold text-slate-900 tracking-tight leading-snug">
-                            UNIVERSAL SUPERINTELLIGENCE NON-DISCLOSURE &amp; 50-STATE OMNIBUS INTELLECTUAL PROPERTY PROTECTION AGREEMENT
-                        </h2>
-                        <div class="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-xs font-mono text-slate-700">
-                            <span><strong>INSTRUMENT ID:</strong> <span id="docInstrumentId">SNDA-2026-50US-OMNIBUS</span></span>
-                            <span><strong>EFFECTIVE DATE:</strong> <span id="docEffectiveDate"></span> (RETROACTIVE &amp; PERPETUAL)</span>
-                        </div>
-                    </div>
-
-                    <!-- Legal Contract Body (Serif Typography) -->
-                    <div class="font-serif text-xs sm:text-[13.5px] leading-relaxed text-slate-800 space-y-5">
-                        
-                        <!-- Preamble -->
-                        <p>
-                            <strong>THIS UNIVERSAL SUPERINTELLIGENCE NON-DISCLOSURE AND INTELLECTUAL PROPERTY PROTECTION AGREEMENT</strong> (the <strong>"Agreement"</strong>) is entered into, cryptographically attested, and noticed as of <span id="contractDateSpan" class="dynamic-legal-field"></span>, with full retroactive application to all prior historical sessions and perpetual application to all future sessions, by and between <span id="contractUserSpan" class="dynamic-legal-field">[DISCLOSING PARTY]</span>, acting individually and on behalf of <span id="contractOrgSpan" class="dynamic-legal-field">[ALL REGISTERED COMMERCIAL &amp; PERSONAL PROPERTIES]</span> (registered contact: <span id="contractEmailSpan" class="dynamic-legal-field">[REGISTERED CONTACT EMAIL]</span>; primary domicile: <span id="contractDomicileSpan" class="dynamic-legal-field">[SELECTED HOME FORUM / ALL 50 U.S. STATES]</span>) (collectively, the <strong>"Disclosing Party"</strong> or <strong>"User"</strong>), and all Artificial Intelligence Systems, Superintelligences, Large Language Models, Multimodal Foundation Models, Autonomous Agents, Neural Networks, and their respective Corporate Parent Entities, Holding Companies, Subsidiaries, API Routers, and Cloud Infrastructure Providers designated in <strong>Exhibit A</strong> attached hereto (collectively, the <strong>"Receiving Superintelligence Entities"</strong>).
-                        </p>
-
-                        <!-- Section 1: Parties & Disclosing Party 100% Ownership -->
-                        <div class="space-y-2">
-                            <h3 class="font-sans text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900 border-b border-slate-300 pb-1">
-                                1. Parties, Scope &amp; 100% Exclusive User Ownership of Inputs and Outputs
-                            </h3>
-                            <p>
-                                <strong>1.1 Comprehensive Coverage Across All Past, Present &amp; Future Public Superintelligence Properties.</strong> This Agreement governs all interactions, chat sessions, workspace integrations, local or cloud API transmissions, browser extensions, mobile applications, voice interfaces, open-weight inference routers, and multimodal streams between the Disclosing Party and the Receiving Superintelligence Entities listed in <strong>Exhibit A</strong>. Coverage extends automatically and without limitation to <strong>(i) all past historical and deprecated public models</strong>, <strong>(ii) all present active consumer, enterprise, API, and open-weight public models</strong>, and <strong>(iii) all future next-generation, unannounced, autonomous agent, Artificial General Intelligence (AGI), and Artificial Superintelligence (ASI) public models</strong>, checkpoint weights, fine-tuned variants, distilled architectures, and reasoning routers ever developed, hosted, or acquired by any covered Corporate Parent Entity.
-                            </p>
-                            <p>
-                                <strong>1.2 Protected Confidential Information.</strong> "Confidential Information" encompasses all non-public data, prompts, system instructions, uploaded documents, PDFs, spreadsheets, standalone single-file HTML/JS web applications, domain DNS/SSL migration architectures, database schemas, financial projections, hardware and radiation-testing specifications, biological or environmental research, regenerative agricultural models, architectural renderings, event production blueprints, and personal or historical project context disclosed by or on behalf of the Disclosing Party.
-                            </p>
-                            <p>
-                                <strong>1.3 100% Exclusive Title to User Inputs &amp; Superintelligence Outputs.</strong> The Disclosing Party retains absolute, unencumbered, 100% worldwide legal title, copyright, patent priority, trade secret status, and proprietary ownership over all prompts, files, instructions, and context provided to any covered system (<strong>"User Inputs"</strong>) and over all responses, generated text, computer code, legal drafts, visual assets, 3D visualizations, and analytical derivations produced in whole or in part by any covered model in response to User Inputs (<strong>"Superintelligence Outputs"</strong>). To the fullest extent permitted by federal and 50-state law, each Receiving Superintelligence Entity hereby assigns, transfers, and conveys any and all right, title, and interest in and to such Superintelligence Outputs exclusively to the Disclosing Party.
-                            </p>
-                        </div>
-
-                        <!-- Section 2: Zero Third-Party Sharing & Strict Training-Only Ring-Fence -->
-                        <div class="space-y-2">
-                            <h3 class="font-sans text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900 border-b border-slate-300 pb-1">
-                                2. No Third-Party Sharing &amp; Strict Training-Only Restriction
-                            </h3>
-                            <p>
-                                <strong>2.1 Absolute Prohibition on Third-Party Sharing.</strong> Receiving Superintelligence Entities are strictly prohibited from selling, licensing, syndicating, publishing, transferring, or disclosing any Disclosing Party Confidential Information, User Inputs, or Superintelligence Outputs to any external third party, commercial partner, agency, data broker, or unrelated user session. Cross-session memorization or verbatim regurgitation of the Disclosing Party's proprietary data to external users is strictly barred.
-                            </p>
-                            <p>
-                                <strong>2.2 Authorized Internal Training Purpose Only; Zero IP Dilution.</strong> Absent explicit secondary cryptographic consent from the Disclosing Party, any retention or processing of data from <strong>all past, present, and future chats and sessions</strong> by a Receiving Superintelligence Entity shall be strictly ring-fenced and restricted <strong>exclusively to internal model training, alignment, and safety calibration purposes only</strong>. Such internal computational processing shall never constitute a public disclosure under 35 U.S.C. § 102 or any state trade secret statute, shall not waive trade secret protection or patent novelty, and transfers zero commercial ownership or exploitation rights in the Disclosing Party's underlying inventions, business plans, or domains.
-                            </p>
-                        </div>
-
-                        <!-- Section 3: Retroactive, Present, and Perpetual Future Coverage -->
-                        <div class="space-y-2">
-                            <h3 class="font-sans text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900 border-b border-slate-300 pb-1">
-                                3. Retroactive, Present, and Perpetual Future Public Superintelligence Model Coverage
-                            </h3>
-                            <p>
-                                <strong>3.1 Past, Present &amp; Future Temporal Continuity.</strong> The protective covenants, confidentiality obligations, and intellectual property reservations of this Agreement apply (a) <strong>retroactively</strong> to the Disclosing Party's earliest historical interactions, accounts, and workspace sessions with any legacy or deprecated public model (including early Transformer, GPT-1/2/3/3.5/4, Bard/PaLM/Gemini 1–3, Claude 1–4, LLaMA 1–3, Grok 1–3, DeepSeek V1–V3, Qwen 1–3, Mistral, and Midjourney/Stable Diffusion generations), (b) <strong>contemporaneously</strong> to all active 2026 frontier, multimodal, voice, video, code, and open-weight public models and API calls, and (c) <strong>perpetually</strong> to all future interactions with any successor model, unreleased checkpoint, or next-generation public superintelligence architecture.
-                            </p>
-                            <p>
-                                <strong>3.2 Automatic Attachment to Future Unreleased Public Superintelligences.</strong> Every future public model version, parameter scale, reasoning engine, world model, multimodal generator, or autonomous agent released after the Effective Date by any entity in <strong>Exhibit A</strong> (or any successor, spin-off, or open-source weights distributor thereof) is automatically bound by this Agreement at the moment of weight initialization, API exposure, or public release without requiring any amendment or re-execution.
-                            </p>
-                        </div>
-
-                        <!-- Section 4: Dynamic 50-State Omnibus & State-Specific Governing Law -->
-                        <div class="space-y-3">
-                            <h3 class="font-sans text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900 border-b border-slate-300 pb-1">
-                                4. 50-State Omnibus &amp; Individual State Governing Law, Venue &amp; Statutory Riders
-                            </h3>
-
-                            <!-- Dynamic Omnibus vs Individual State Legal Block -->
-                            <div id="dynamicGoverningLawBox" class="p-4 rounded-xl bg-parchment-100 border-2 border-amber-700/40 space-y-2.5 text-slate-900">
-                                <!-- Populated dynamically based on Omnibus Mode vs Selected State Mode -->
-                            </div>
-
-                            <p>
-                                <strong>4.3 Federal Statutory Foundation &amp; DTSA Whistleblower Immunity Notice (18 U.S.C. § 1833(b)).</strong> In addition to the 50-state statutory protections set forth in <strong>Exhibit B</strong>, this Agreement is concurrently enforceable under the Federal Defend Trade Secrets Act of 2016 (18 U.S.C. § 1836 et seq.), the Electronic Signatures in Global and National Commerce Act (E-SIGN Act, 15 U.S.C. § 7001 et seq.), and the Uniform Electronic Transactions Act (UETA) as enacted across the states. Pursuant to 18 U.S.C. § 1833(b)(3)(A), notice is hereby preserved that an individual shall not be held criminally or civilly liable under any federal or state trade secret law for the disclosure of a trade secret made in confidence to a federal, state, or local government official, or to an attorney, solely for the purpose of reporting or investigating a suspected violation of law, or in a complaint or other document filed in a lawsuit or other proceeding, if such filing is made under seal, thereby preserving the Disclosing Party's full entitlement to exemplary (double) damages and reasonable attorney's fees under 18 U.S.C. § 1836(b)(3)(C)–(D).
-                            </p>
-
-                            <p>
-                                <strong>4.4 50-State Severability &amp; Most Protective Forum Clause.</strong> This Agreement operates simultaneously as (i) a singular 50-State Master Omnibus Contract and (ii) fifty (50) severable, independent State-Specific Contracts corresponding to each of the fifty states of the United States listed in <strong>Exhibit B</strong>. In any dispute arising in or connected to any state, the Disclosing Party may elect to enforce either the Master Omnibus Contract or the dedicated State-Specific Contract for that jurisdiction. If any provision is modified or limited by a state-specific statute, such modification shall apply solely within that state's borders and shall not impair the maximum protective remedies available in the remaining forty-nine (49) states or under Federal law.
-                            </p>
-                        </div>
+                        <pre id="domesticText" class="font-serif"></pre>
+                        <div class="no-print">
+                        <p>Current text SHA-256 <span id="contractSealHash"></span> · Service key suffix <span id="sealAckId"></span></p>
 
                         <!-- EXHIBIT A: Selected providers, institutions and platforms -->
                         <div class="mt-6 pt-4 border-t-2 border-slate-800 print-break-inside-avoid">
                             <div class="flex items-center justify-between mb-2">
                                 <h3 class="font-sans text-sm font-bold uppercase tracking-wider text-slate-900">
-                                    EXHIBIT A: COVERED PAST, PRESENT &amp; FUTURE PUBLIC SUPERINTELLIGENCE MODELS, CORPORATE PARENTS, INSTITUTIONS &amp; PLATFORMS
+                                    EXHIBIT A: REFERENCE LIST OF PAST, PRESENT &amp; FUTURE PUBLIC SUPERINTELLIGENCE MODELS, CORPORATE PARENTS, INSTITUTIONS &amp; PLATFORMS
                                 </h3>
                                 <span id="exhibitCountBadge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-200 text-slate-800 font-bold">
                                     74 Entities Selected
@@ -616,7 +516,7 @@
                                         EXHIBIT B: COMPLETE 50-STATE TRADE SECRET &amp; NDA STATUTORY SCHEDULE (AL–WY)
                                     </h3>
                                     <p class="font-sans text-[11px] text-slate-600">
-                                        All 50 U.S. State statutory authorities incorporated into the Master Omnibus Contract and available as standalone State Contracts.
+                                        Research leads only. Check current law, deadlines and forum with counsel for each claim.
                                     </p>
                                 </div>
                                 <div class="no-print">
@@ -632,7 +532,7 @@
                                             <th class="py-2 px-2.5 border-b border-slate-700">Trade Secret &amp; NDA Statutory Authority</th>
                                             <th class="py-2 px-2.5 border-b border-slate-700">State E-Sign / UETA Statute</th>
                                             <th class="py-2 px-2.5 border-b border-slate-700">Limitation</th>
-                                            <th class="py-2 px-2.5 border-b border-slate-700">Designated Venue</th>
+                                            <th class="py-2 px-2.5 border-b border-slate-700">Venue review</th>
                                             <th class="py-2 px-2.5 border-b border-slate-700 no-print">State Contract</th>
                                         </tr>
                                     </thead>
@@ -640,43 +540,6 @@
                                         <!-- All 50 States populated by JS -->
                                     </tbody>
                                 </table>
-                            </div>
-                        </div>
-
-                        <!-- Formal Execution & Signature Block inside the Contract -->
-                        <div class="mt-8 pt-6 border-t-2 border-slate-900 grid grid-cols-1 md:grid-cols-2 gap-6 print-break-inside-avoid">
-                            <!-- Disclosing Party Signature Box (Completed Per User) -->
-                            <div class="p-4 rounded-xl bg-parchment-100 border border-slate-300 flex flex-col justify-between">
-                                <div>
-                                    <div class="font-sans text-[11px] font-bold uppercase tracking-wider text-slate-600">AUTHORIZED SIGNATORY &amp; 100% IP OWNER</div>
-                                    <div id="sigBlockUserName" class="font-sans text-sm font-bold text-slate-900 mt-1">[DISCLOSING PARTY]</div>
-                                    <div id="sigBlockUserOrg" class="font-sans text-xs text-slate-600">[COMMERCIAL BRAND / LEGAL ENTITY]</div>
-                                </div>
-                                <div class="my-3 h-20 bg-white border border-dashed border-slate-400 rounded-lg flex items-center justify-center overflow-hidden p-1">
-                                    <img id="contractSignaturePreview" alt="Disclosing Party Digital Signature" class="max-h-full max-w-full object-contain hidden" />
-                                    <span id="contractSignaturePlaceholder" class="font-sans text-xs text-slate-400 italic">Awaiting signature capture &amp; execution...</span>
-                                </div>
-                                <div class="font-mono text-[10.5px] text-slate-600 flex justify-between border-t border-slate-300 pt-2">
-                                    <span>DATE: <strong id="sigBlockDate"></strong></span>
-                                    <span id="sigBlockStatus" class="text-emerald-800 font-bold">AWAITING SIGNATURE</span>
-                                </div>
-                            </div>
-
-                            <!-- Computational & Universal 50-State Registry Acknowledgment Box -->
-                            <div class="p-4 rounded-xl bg-parchment-100 border border-slate-300 flex flex-col justify-between">
-                                <div>
-                                    <div class="font-sans text-[11px] font-bold uppercase tracking-wider text-slate-600">50-STATE &amp; FEDERAL REGISTRY SEAL</div>
-                                    <div class="font-sans text-sm font-bold text-slate-900 mt-1">SuperintelligenceNDA.com Cryptographic Authority</div>
-                                    <div id="sigBlockJurisdictionLine" class="font-sans text-xs text-slate-600">Binding Across All 50 U.S. States + Federal DTSA</div>
-                                </div>
-                                <div class="my-3 p-2.5 bg-slate-900 text-emerald-400 rounded-lg font-mono text-[10px] leading-snug break-all">
-                                    <div>PLUGIN KEY: <span class="text-white" id="sealAckId">Available after verified payment</span></div>
-                                    <div class="mt-1 text-amber-300">SHA-256: <span id="contractSealHash">Available after verified payment</span></div>
-                                </div>
-                                <div class="font-mono text-[10.5px] text-slate-600 flex justify-between border-t border-slate-300 pt-2">
-                                    <span>SCOPE: <strong>PAST • PRESENT • FUTURE</strong></span>
-                                    <span class="text-emerald-800 font-bold">TRAINING-ONLY LOCK</span>
-                                </div>
                             </div>
                         </div>
 
@@ -690,7 +553,7 @@
                             <p id="intlDigest" class="font-mono text-xs break-all" aria-live="polite">Available after verified payment</p>
                             <button id="intlDownloadBtn" disabled aria-disabled="true" data-paid-export="true" type="button" class="mt-3 px-4 py-2 rounded-lg bg-sky-950 text-white text-sm"><i id="intlDownloadBtnLockIcon" class="fa-solid fa-lock"></i> Download Mode C (.TXT) <span class="paid-lock-label">Locked</span></button>
                         </div>
-                        <pre id="intlContractText"></pre>
+                        <pre id="intlContractText" class="font-serif"></pre>
                         <div class="mt-8 border-t-2 border-slate-800 pt-5 no-print">
                             <h3 class="font-bold text-xl">Explore Exhibit C · 18 regimes</h3>
                             <p class="text-sm mt-2">Reference schedule, subject to local applicability. These are not 18 simultaneous governing laws.</p>
@@ -702,43 +565,11 @@
                 </article>
             </div>
 
-            <!-- Right 4 Columns on Desktop: Interactive Signature Pad, $275 Checkout & Universal API Key Plugin Connector -->
+            <!-- Right 4 Columns on Desktop: $275 Checkout & Universal API Key Plugin Connector -->
             <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-24 no-print">
                 
-                <!-- CARD 1: DIGITAL SIGNATURE CAPTURE PAD -->
-                <div id="domesticSignatureCard" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="flex items-center gap-2">
-                            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[11px] font-bold">STEP 04</span>
-                            <h3 class="text-base font-bold text-white">Cryptographic Signature Pad</h3>
-                        </div>
-                        <div class="flex items-center gap-1.5" title="Select Signature Ink Color">
-                            <button type="button" data-ink="#DC2626" title="Red Ink" class="ink-btn w-5 h-5 rounded-full bg-red-600 border border-slate-600"></button>
-                            <button type="button" data-ink="#1D4ED8" title="Blue Ink" class="ink-btn w-5 h-5 rounded-full bg-blue-700 border border-slate-600"></button>
-                            <button type="button" data-ink="#000000" title="Black Ink" class="ink-btn w-5 h-5 rounded-full bg-black border-2 border-amber-400"></button>
-                        </div>
-                    </div>
-
-                    <p class="text-xs text-slate-400 mb-3">
-                        Enter your legal name above, then draw your signature or choose Auto-Sign to add your signature to the Master 50-State Omnibus Contract and all 50 Individual State Contracts.
-                    </p>
-
-                    <div class="relative rounded-xl overflow-hidden border-2 border-slate-700 focus-within:border-amber-400 transition">
-                        <canvas id="signaturePad" class="w-full h-44 block"></canvas>
-                        <div class="absolute bottom-2 left-3 right-3 border-b border-slate-300 pointer-events-none flex justify-between items-end pb-1">
-                            <span class="text-[10px] font-mono text-slate-400">SIGN ABOVE LINE (X)</span>
-                            <span id="sigStatusIndicator" class="text-[10px] font-mono text-emerald-600 font-bold">AWAITING SIGNATURE</span>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-2 mt-3">
-                        <button id="clearSignatureBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 transition">
-                            <i class="fa-solid fa-eraser mr-1"></i> Clear / Re-Sign Pad
-                        </button>
-                        <button id="autoSignBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs font-medium border border-amber-500/30 transition">
-                            <i class="fa-solid fa-feather-pointed mr-1"></i> Restore Default Signature
-                        </button>
-                    </div>
+                <div id="domesticSignatureCard">
+                    <p>Unsigned templates. Complete missing details, review with counsel and obtain both signatures separately. The website does not collect signatures.</p>
                 </div>
 
                 <!-- CARD 2: UNIFIED $275.00 APPLE PAY / GOOGLE PAY / CREDIT CARD EXECUTION CHECKOUT -->
@@ -746,7 +577,7 @@
                     <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                         <div class="flex items-center gap-2">
                             <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold">STEP 05</span>
-                            <h3 class="text-base font-bold text-white">Verified Document Access</h3>
+                            <h3 class="text-base font-bold text-white">Complete NDA Document Package</h3>
                         </div>
                         <div class="text-right">
                             <span class="text-lg font-extrabold text-amber-400 font-mono">$275.00</span>
@@ -764,6 +595,7 @@
                             <span>50 Individual State Contracts (AL–WY)</span>
                             <span class="font-mono">$75.00</span>
                         </div>
+                        <div class="flex justify-between text-slate-300"><span>Mode C international NDA</span><span>Included</span></div>
                         <div class="flex justify-between text-slate-400">
                             <span>SuperintelligenceNDA Document API Access</span>
                             <span class="font-mono">$50.00</span>
@@ -780,7 +612,7 @@
                     <!-- Interactive Payment Method Selector Tabs -->
                     <div>
                         <label class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
-                            Select Instant Payment &amp; Execution Method
+                            Select Payment Method
                         </label>
                         <div class="grid grid-cols-3 gap-2">
                             <button type="button" data-pay="apple" class="pay-tab-btn py-2.5 px-2 rounded-xl border border-amber-500 bg-amber-500/10 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition">
@@ -827,7 +659,7 @@
                         Enter card details securely on Stripe's checkout page.
                     </div>
 
-                    <!-- Primary Execute & Sign Action Button -->
+                    <!-- Checkout -->
                     <button id="executeNdaBtn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-400 hover:from-amber-400 hover:to-emerald-300 text-slate-950 font-extrabold text-sm shadow-xl shadow-amber-500/15 flex items-center justify-center gap-2 transition transform active:scale-[0.99]">
                         <i class="fa-solid fa-lock"></i>
                         <span id="executeBtnLabel">Continue to Stripe — $275.00 USD</span>
@@ -847,7 +679,7 @@
                         </div>
                         <p class="text-xs text-slate-400">Keep this browser's order access and save your private API configuration for future downloads. PDF and TXT delivery are available here after payment verification.</p>
                     </section>
-                    <p class="text-xs text-slate-400">Checkout saves 52 separate templates: Mode C, the U.S. master, and all 50 U.S. state contracts. Payment provides document access; both parties must separately execute any completed agreement. You will return here after payment. Your service API key provides document access on SuperintelligenceNDA only.</p>
+                    <p class="text-xs text-slate-400">Includes 52 unsigned templates. If international particulars are incomplete, U.S. checkout includes a blank editable Mode C with selected references. Fill missing domestic details before signing. The saved TXT contains the verification manifest.</p>
                     <!-- CARD 3: UNIVERSAL SUPERINTELLIGENCE PLUGIN API KEY & ACCOUNT CONNECTOR -->
                     <div class="pt-3 border-t border-slate-800 space-y-2.5">
                         <div class="flex items-center justify-between">
@@ -896,7 +728,7 @@
                             <i class="fa-solid fa-download"></i>
                          <span class="paid-lock-label">Locked</span></button>
                         <button id="downloadAll50StatesTxtBtn" disabled aria-disabled="true" data-paid-export="true" type="button" class="w-full py-2.5 px-3 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center justify-between transition"><i id="downloadAll50StatesTxtBtnLockIcon" class="fa-solid fa-lock" aria-hidden="true"></i>
-                            <span><i class="fa-solid fa-boxes-packing mr-1.5"></i> 3. All 50 Individual State Contracts Bundle (.TXT)</span>
+                            <span><i class="fa-solid fa-boxes-packing mr-1.5"></i> 3. Saved 52-Template Package (.TXT)</span>
                             <i class="fa-solid fa-download"></i>
                          <span class="paid-lock-label">Locked</span></button>
                         <button id="printExecutedContractBtn" disabled aria-disabled="true" data-paid-export="true" type="button" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 text-xs font-semibold flex items-center justify-between transition"><i id="printExecutedContractBtnLockIcon" class="fa-solid fa-lock" aria-hidden="true"></i>
@@ -917,15 +749,14 @@
             <div class="flex items-center gap-2">
                 <i class="fa-solid fa-shield-halved text-amber-400"></i>
                 <span class="text-slate-300 font-semibold">SuperintelligenceNDA.com</span>
-                <span>&copy; 2026 Andrew Nahmias (Andrew Jourdan). All rights reserved.</span>
                 <span>— Singular 50-State Omnibus &amp; 50 Individual State Contracts Engine (Cloudflare / GitHub Ready)</span>
             </div>
-            <section aria-label="Mode C">
-                <strong>Mode C</strong>
             <div class="font-mono text-[11px] text-slate-400">
                 Unsigned templates • Mutual acceptance required • No training permission by default
             </div>
-            </section>
+            <div>
+                &copy; 2026 Andrew Nahmias (Andrew Jourdan). All rights reserved.
+            </div>
         </div>
     </footer>
 
