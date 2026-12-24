@@ -87,6 +87,25 @@ for (const law of ['Switzerland','England and Wales']) {
         assert.equal(api.articles({law,seat}).length,18);
     }
 }
+for (const law of ['Ontario, Canada','Québec, Canada','Singapore']) {
+    for (const seat of ['Toronto, Ontario, Canada','Singapore']) {
+        lawField.value=law;
+        seatField.value=seat;
+        assert.equal(api.validation(),'');
+        await api.render();
+        const draft=api.text();
+        assert.equal(shownHash,createHash('sha256').update(draft).digest('hex'));
+        assert.equal(draft.includes('Ontario Electronic Commerce Act'),law==='Ontario, Canada');
+        assert.equal(draft.includes('French-first rule'),law==='Québec, Canada');
+        assert.equal(document.getElementById('intlDraftStatus').textContent.includes('French version'),law==='Québec, Canada');
+        assert.equal(draft.includes('Model Law Article 7'),seat==='Toronto, Ontario, Canada');
+        assert.match(draft,/real risk of significant harm/);
+        assert.match(draft,/risk of serious injury/);
+        assert.match(draft,/keep incident records shall retain only the required information/);
+        assert.match(draft,/processing outside Québec, complete a privacy impact assessment/);
+        assert.match(draft,/Moral rights cannot be assigned/);
+    }
+}
 lawField.value=details.intlGoverningLaw;
 seatField.value=details.intlSeat;
 assert.equal(api.text(),alpha);
