@@ -1039,6 +1039,75 @@
         }
         setDocumentAccess(false);
 
+        const purchaseTermsVersion = 'device-2026-12-25-v1';
+        // One non-exportable key per browser profile. Never put the private key in a download.
+        async function profileKey(create) {
+            const db = await new Promise((resolve,reject)=>{
+                const req=indexedDB.open('snda.license',1);
+                req.onupgradeneeded=()=>req.result.createObjectStore('keys');
+                req.onsuccess=()=>resolve(req.result);
+                req.onerror=()=>reject(req.error);
+            });
+            try {
+                const get=()=>new Promise((resolve,reject)=>{
+                    const req=db.transaction('keys').objectStore('keys').get('signing');
+                    req.onsuccess=()=>resolve(req.result);
+                    req.onerror=()=>reject(req.error);
+                });
+                let pair=await get();
+                if(!pair && create){
+                    const fresh=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);
+                    await new Promise((resolve,reject)=>{
+                        const tx=db.transaction('keys','readwrite');
+                        tx.oncomplete=()=>resolve();
+                        tx.onabort=()=>tx.error?.name==='ConstraintError'?resolve():reject(tx.error);
+                        tx.objectStore('keys').add(fresh,'signing');
+                    });
+                    pair=await get();
+                }
+                if(!pair)throw new Error('Use your registered browser or contact support for a transfer.');
+                return pair;
+            } finally { db.close(); }
+        }
+        async function proofFor(path,binding,create=false) {
+            const pair=await profileKey(create);
+            const encode=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes)));
+            const publicKey=encode(await crypto.subtle.exportKey('raw',pair.publicKey));
+            const ts=String(Math.floor(Date.now()/1000)), nonce=crypto.randomUUID();
+            const input=['snda-v1',path,ts,nonce,await computeSha256(binding)].join('\n');
+            const signature=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},pair.privateKey,new TextEncoder().encode(input));
+            return {publicKey,proof:[ts,nonce,encode(signature)].join('.')};
+        }
+        async function registrationFor(draft) {
+            const signed=await proofFor('/v1/orders',JSON.stringify([purchaseTermsVersion,draft]),true);
+            return {...signed,terms:purchaseTermsVersion,accepted:true};
+        }
+        async function redeemTransfer() {
+            const input=document.getElementById('transferCode');
+            const code=input.value.trim();
+            if(!/^[0-9a-f]{64}$/.test(code))return deliveryStatus('Enter your one-time transfer code.');
+            const btn=document.getElementById('redeemTransfer');
+            if(btn.disabled)return;
+            btn.disabled=true;
+            try {
+                localStorage.setItem('snda.storage.check','1');
+                localStorage.removeItem('snda.storage.check');
+                const signed=await proofFor('/v1/transfer',code,true);
+                const response=await fetch(DELIVERY_API+'/v1/transfer',{
+                    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,...signed})
+                });
+                if(!response.ok)throw new Error('Transfer failed. Check the code or contact support.');
+                const order=await response.json();
+                if(!order.device||!order.access_token||!order.order_id)throw new Error('Transfer unavailable.');
+                setDocumentAccess(false);
+                localStorage.setItem(ORDER_STORAGE,JSON.stringify({...order,awaitingCheckout:false,downloaded:true}));
+                input.value='';
+                await checkOrder(true);
+            } catch(error){deliveryStatus(error.message);}
+            finally {btn.disabled=false;}
+        }
+        document.getElementById('redeemTransfer').addEventListener('click',redeemTransfer);
+
         function savedOrder() {
             try { return JSON.parse(localStorage.getItem(ORDER_STORAGE) || 'null'); }
             catch { return null; }
@@ -1051,7 +1120,8 @@
             const order = savedOrder();
             if (!order) throw new Error('No saved order. Start checkout from this browser.');
             const response = await fetch(DELIVERY_API + '/v1/orders/' + order.order_id + path, {
-                headers: {Authorization: 'Bearer ' + order.access_token}, cache: 'no-store'
+                headers: {Authorization: 'Bearer ' + order.access_token,
+                    ...(order.device?{'X-SNDA-Proof':(await proofFor('/v1/orders/'+order.order_id+path,order.access_token)).proof}:{})}, cache: 'no-store'
             });
             if (!response.ok) {
                 const error = await response.json();
@@ -1166,8 +1236,10 @@
                 const draft = orderDraft();
                 const expected = await Promise.all(SNDAModeC.documentsFor(draft).map(([,value])=>computeSha256(value)));
                 if (!consent.checked) throw new Error('Please accept the purchase terms before continuing.');
+                const registration = await registrationFor(draft);
+                if (!consent.checked) throw new Error('Please accept the purchase terms before continuing.');
                 const response = await fetch(DELIVERY_API + '/v1/orders', {
-                    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({draft})
+                    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({draft,...registration})
                 });
                 if (!response.ok) throw new Error('Unable to prepare your order. Please retry shortly.');
                 const order = await response.json();
@@ -1175,7 +1247,7 @@
                     throw new Error('Draft changed or the saved documents differ. Review and try again.');
                 if (!consent.checked) throw new Error('Checkout canceled. Review the purchase terms and try again.');
                 localStorage.setItem(ORDER_STORAGE, JSON.stringify({
-                    order_id:order.order_id, access_token:order.access_token, downloaded:false, awaitingCheckout:true
+                    order_id:order.order_id, device:order.device===true, access_token:order.access_token, downloaded:false, awaitingCheckout:true
                 }));
                 consent.checked = false;
                 window.location.assign(order.checkout_url);
@@ -1197,7 +1269,7 @@
                 scope:['documents:read'],
                 headers:{Authorization:'Bearer '+verifiedServiceKey},
                 endpoints:{account:'/me',document_bundle:'/documents/bundle'},
-                note:'For SuperintelligenceNDA only. Keep this credential private.'
+                note:savedOrder()?.device?'Registered browser proof required. Your key alone cannot access documents.':'For SuperintelligenceNDA only. Keep this credential private.'
             };
         }
         document.getElementById('saveServiceConfigBtn').addEventListener('click', async () => {

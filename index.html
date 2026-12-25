@@ -661,7 +661,7 @@
 
                     <section id="purchase-terms" aria-labelledby="purchaseTermsHeading" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-300 leading-relaxed space-y-3">
                         <h3 id="purchaseTermsHeading" class="font-semibold text-amber-400">Purchase terms and conditions</h3>
-                        <p><strong>$275 USD once per package.</strong> One paid license covers one purchaser and one designated device at a time. There is no automatic renewal.</p>
+                        <p><strong>$275 USD once per package.</strong> One paid license covers one purchaser and one designated device at a time. New orders register this browser profile using a local signing key. Changing browsers, clearing site data or replacing the device can require a transfer. Keep your downloads. The API key alone cannot restore access. There is no automatic renewal.</p>
                         <p>Use the service and private API key only on your designated device. Keep access credentials private. Do not share, resell or transfer your license to another person.</p>
                         <p><strong>Replacing a device?</strong> Stop using the old device for service access. Remove saved credentials if you can. Call purchase support at <a href="tel:+14136732928">+1 (413) 673-2928</a> with your receipt reference to request a transfer. We must verify your purchase before authorizing a replacement. Never share your API key, password or card details.</p>
                         <p>You may keep backups of downloaded documents and share them with your advisers and counterparties for review and signing. These terms apply only to new purchases and preserve existing rights and any rights protected by law.</p>
@@ -671,6 +671,13 @@
                         </label>
                     </section>
 
+                    <details id="device-transfer">
+                        <summary>Activate a verified device transfer</summary>
+                        <p>Use the replacement browser. A successful transfer signs out the previous browser and replaces its API key. This also changes the active order in this browser. Save any existing downloads first.</p>
+                        <label for="transferCode">One-time code from purchase support</label>
+                        <input id="transferCode" type="password" autocomplete="off" maxlength="64">
+                        <button type="button" id="redeemTransfer">Transfer this license</button>
+                    </details>
                     <!-- Checkout -->
                     <button id="executeNdaBtn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-400 hover:from-amber-400 hover:to-emerald-300 text-slate-950 font-extrabold text-sm shadow-xl shadow-amber-500/15 flex items-center justify-center gap-2 transition transform active:scale-[0.99]">
                         <i class="fa-solid fa-lock"></i>
