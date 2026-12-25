@@ -22,7 +22,10 @@ const browser=vm.createContext({document,crypto:webcrypto,TextEncoder,URLSearchP
     setTimeout(){},clearTimeout(){},localStorage:{setItem(){},removeItem(){},getItem(){return null;}},
     async fetch(url,options){
         assert.ok(url.endsWith('/v1/orders'));
-        const {draft}=JSON.parse(options.body);
+        const {draft,accepted,proof,terms}=JSON.parse(options.body);
+        assert.equal(accepted,true);
+        assert.equal(terms,'device-2026-12-25-v1');
+        assert.equal(proof.split('.').length,3);
         const {hashes}=await assemblePackage(draft);
         if(corrupt)hashes[0]='mismatch';
         return Response.json({hashes,order_id:'example',access_token:'test',checkout_url:'https://example.test'});
@@ -31,6 +34,9 @@ const browser=vm.createContext({document,crypto:webcrypto,TextEncoder,URLSearchP
 browser.window=browser;
 vm.runInContext(read('mode-c.js'),browser);
 vm.runInContext(read('app.js'),browser);
+browser.btoa=btoa;
+const profile=await webcrypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);
+browser.profileKey=async()=>profile;
 browser.onload();
 get('userNameInput').value='Demo';
 get('userEmailInput').value='demo@example.org';
