@@ -20,4 +20,4 @@ See [TRADEMARKS.md](TRADEMARKS.md) for branding and [THIRD_PARTY_NOTICES.md](THI
 
 ## Rights requests
 
-Use the maintainer's verified contact information on [GitHub](https://github.com/andrewjourdan) for permission requests or copyright concerns. Identify the specific material and requested use. Follow [SECURITY.md](SECURITY.md) for vulnerabilities and sensitive disclosures.
+Use the maintainer's verified contact information on [GitHub](https://github.com/andrewjourdannahmias) for permission requests or copyright concerns. Identify the specific material and requested use. Follow [SECURITY.md](SECURITY.md) for vulnerabilities and sensitive disclosures.
