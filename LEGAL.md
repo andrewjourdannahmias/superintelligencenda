@@ -2,7 +2,7 @@
 
 Last reviewed: November 19, 2026.
 
-Project: [SuperintelligenceNDA](https://www.superintelligencenda.com/). Maintainer: Andrew Nahmias, professionally known as Andrew Jourdan.
+Project: [SuperintelligenceNDA](https://www.superintelligencenda.com/). Maintainer: Andrew Jourdan Nahmias.
 
 ## Repository rights
 
