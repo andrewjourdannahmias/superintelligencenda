@@ -2,7 +2,7 @@
 
 ## About This Project
 
-This repository contains the SuperintelligenceNDA website, document generators, Stripe payment verification, and Cloudflare document-delivery API maintained by Andrew Nahmias (Andrew Jourdan).
+This repository contains the SuperintelligenceNDA website, document generators, Stripe payment verification, and Cloudflare document-delivery API maintained by Andrew Jourdan Nahmias.
 
 Security reports concerning this repository, its website, or its deployment configuration are welcome.
 
