@@ -1,6 +1,6 @@
 # Intellectual property and copyright
 
-Copyright (c) 2026 Andrew Nahmias, professionally known as Andrew Jourdan. All rights reserved in original project materials to the extent of rights held.
+Copyright (c) 2026 Andrew Jourdan Nahmias. All rights reserved in original project materials to the extent of rights held.
 
 ## Scope
 
