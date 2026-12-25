@@ -1,6 +1,6 @@
 # Intellectual property and copyright
 
-Copyright (c) 2026 Andrew Nahmias, professionally known as Andrew Jourdan. All rights reserved in original project materials to the extent of rights held.
+Copyright (c) 2026 Andrew Jourdan Nahmias. All rights reserved in original project materials to the extent of rights held.
 
 ## Scope
 
@@ -20,4 +20,4 @@ See [TRADEMARKS.md](TRADEMARKS.md) for branding and [THIRD_PARTY_NOTICES.md](THI
 
 ## Rights requests
 
-Use the maintainer's verified contact information on [GitHub](https://github.com/andrewjourdan) for permission requests or copyright concerns. Identify the specific material and requested use. Follow [SECURITY.md](SECURITY.md) for vulnerabilities and sensitive disclosures.
+Use the maintainer's verified contact information on [GitHub](https://github.com/andrewjourdannahmias) for permission requests or copyright concerns. Identify the specific material and requested use. Follow [SECURITY.md](SECURITY.md) for vulnerabilities and sensitive disclosures.

@@ -2,7 +2,7 @@
 
 Last reviewed: November 19, 2026.
 
-Project: [SuperintelligenceNDA](https://www.superintelligencenda.com/). Maintainer: Andrew Nahmias, professionally known as Andrew Jourdan.
+Project: [SuperintelligenceNDA](https://www.superintelligencenda.com/). Maintainer: Andrew Jourdan Nahmias.
 
 ## Repository rights
 
@@ -26,7 +26,7 @@ The repository and website preview contain publicly accessible document text. Ex
 
 ## Permissions and reports
 
-For reuse, licensing, or rights questions, contact the maintainer through a verified contact method published on the [GitHub profile](https://github.com/andrewjourdan). For security reports, follow [SECURITY.md](SECURITY.md). A rights report should identify the work, relevant repository URL, basis of the claim, and a usable contact method; do not include sensitive personal information publicly.
+For reuse, licensing, or rights questions, contact the maintainer through a verified contact method published on the [GitHub profile](https://github.com/andrewjourdannahmias). For security reports, follow [SECURITY.md](SECURITY.md). A rights report should identify the work, relevant repository URL, basis of the claim, and a usable contact method; do not include sensitive personal information publicly.
 
 ## References
 
