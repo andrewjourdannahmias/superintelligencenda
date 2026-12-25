@@ -6,4 +6,4 @@ AI-provider names, model names, service names, logos, and other third-party mark
 
 Oracle-hosted or other platform-hosted partner models remain attributed to their original developers and rights holders. A hosting relationship is not a transfer of model ownership.
 
-For branding permissions, contact the maintainer through the [GitHub profile](https://github.com/andrewjourdan). See [LEGAL.md](LEGAL.md) and [LICENSE](LICENSE).
+For branding permissions, contact the maintainer through the [GitHub profile](https://github.com/andrewjourdannahmias). See [LEGAL.md](LEGAL.md) and [LICENSE](LICENSE).
