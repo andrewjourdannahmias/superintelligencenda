@@ -1,6 +1,6 @@
 # Trademarks and attribution
 
-The SuperintelligenceNDA name and original project branding identify this project. Rights are reserved to the extent held by Andrew Nahmias (Andrew Jourdan). This notice does not assert registered trademark status or grant a general branding license. Applicable lawful descriptive and nominative uses remain unaffected.
+The SuperintelligenceNDA name and original project branding identify this project. Rights are reserved to the extent held by Andrew Jourdan Nahmias. This notice does not assert registered trademark status or grant a general branding license. Applicable lawful descriptive and nominative uses remain unaffected.
 
 AI-provider names, model names, service names, logos, and other third-party marks belong to their respective owners. The provider matrix is descriptive; inclusion does not imply ownership, affiliation, sponsorship, endorsement, or agreement to an NDA.
 
