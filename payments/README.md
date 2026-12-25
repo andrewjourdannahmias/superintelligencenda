@@ -4,7 +4,7 @@ Production API: https://api.superintelligencenda.com
 Website: https://www.superintelligencenda.com
 
 ## Purchase flow
-1. The browser sends a versioned draft to POST /v1/orders. The Worker imports ../mode-c.js and generates C, A and B (AL–WY). It returns 52 ordered hashes alongside the checkout credentials. A client mismatch stops the redirect. Existing orders remain readable. The previous {bundle} order-creation payload is incompatible. Deploy both components together in staging before production.
+1. The browser sends signed consent, a profile public key and a versioned draft to POST /v1/orders. The Worker imports ../mode-c.js and generates C, A and B (AL–WY). It returns 52 ordered hashes alongside the checkout credentials. A client mismatch stops the redirect. Existing orders remain readable. The previous {bundle} order-creation payload is incompatible. Deploy both components together in staging before production.
 2. The API stores an order and returns an unpredictable access token. The browser saves it locally before opening the live Stripe Payment Link with client_reference_id.
 3. A signed live Stripe webhook verifies payment for the configured bundle link. Unpaid, wrong-link, forged and stale events do not unlock documents.
 4. Stripe redirects to the website. The browser polls the order and automatically downloads the saved bundle as a PDF after payment verification. Separate Download PDF and Download TXT buttons remain available. The page also exposes manual download and private API-configuration controls.
@@ -13,7 +13,7 @@ Website: https://www.superintelligencenda.com
 Delivery is an in-browser PDF or TXT download, not email. Keep the private API configuration for future access. Checkout should begin on the website so the order is linked to the customer's document snapshot. A direct standalone Payment Link purchase lacks this snapshot and requires manual assistance.
 
 ## Customer API
-Use Authorization: Bearer YOUR_PRIVATE_SERVICE_KEY:
+Use Authorization: Bearer YOUR_PRIVATE_SERVICE_KEY. New orders also require a fresh browser signature as described below.
 - GET /v1/me — inspect verified document-access scope.
 - GET /v1/documents/bundle — download the saved bundle with a payment receipt.
 
@@ -70,3 +70,18 @@ Run node payments/package.test.mjs to compare the browser and server outputs inc
 ## Registry seal
 
 The preview shows a locked message until the order credentials endpoint verifies paid access. The seal then shows only the last four characters of the order key. The private key remains in the non-printing service panel and API configuration. The active preview digest is calculated locally for document generation and displayed after verification. It is not an access token or proof of payment. Editing the draft or losing verified access relocks the displays.
+
+## Device licensing rollout
+
+The website and Worker are a matched release. First test in a separate staging database with synthetic orders and an isolated Stripe test setup. Apply device-migration.sql to existing D1 databases; schema.sql already includes these tables for fresh installs. Verify the migration, preserve all bindings and secrets, and deploy both components together with checkout paused until both sides match. Refresh the HTML and app.js together. Never restore a bearer-only Worker over registered orders. If problems occur pause new checkout and keep the signature checks on existing device orders. No customer data or live keys belong in tests.
+
+The device is one registered browser profile per purchase. A non-exportable P-256 Web Crypto key is stored in IndexedDB. This does not establish physical hardware identity or prevent copying a downloaded document. Legacy v4 orders retain their previous rights. New version-8 orders require a device and signed consent for the specific draft and terms version. Bump the version whenever the purchase text changes and retain the released text in Git. Store acceptance time, registered key, order ID and terms version, independent of payment status. Stripe's verified paid session links the order to its purchaser. No signup or identity check occurs before payment.
+
+For new API orders call proofFor(path, apiKey) in the registered site's app context via a trusted first-party integration. Use only the pathname (e.g. /v1/me or /v1/documents/bundle). Supply the returned proof as X-SNDA-Proof with the bearer key. The website signs its order requests automatically. Do not paste untrusted scripts into the browser. Standalone bearer-only tools cannot use these new licenses. Proofs bind path, credential digest, timestamp and a single-use nonce. Clock tolerance is three minutes. Ensure preflight permits X-SNDA-Proof on the delivery API. Existing access and refund checks still apply.
+
+## Support-assisted replacement
+
+1. Locate the original paid checkout in Stripe. Match the original order ID to client_reference_id. Verify payment, no refund or dispute, and confirmation through the original purchase email. A receipt number or incoming phone call alone is insufficient. Never request API credentials, payment details or passwords. Stop if the identity or order is uncertain.
+2. Use node payments/approve-transfer.mjs in a private console. Only a trusted operator with D1 write access can approve. A new approval supersedes the previous one. Share the single-use code only through the original verified customer channel. Do not paste it into issue trackers or logs.
+3. The purchaser opens Purchase terms and support on the replacement profile and selects Activate a verified device transfer. Redeeming the code within 15 minutes rotates the order token and API credential and replaces the registered public key in one database transaction. The previous credential stays active until redemption. The document bundle is unchanged.
+4. Confirm the order and revision in license_transfers. Decline any transfer for a revoked order. To cancel an outstanding approval clear approval_hash and expires_at for that specific order. For a lost response issue a new approval after re-verification. Legacy orders remain under their original procedure.
