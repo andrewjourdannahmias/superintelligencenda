@@ -26,7 +26,7 @@ jobs:
           cp favicon.ico favicon.svg favicon-*.png apple-touch-icon.png _site/
           cp -r --parents assets/fonts assets/vendor/fontawesome-6.5.1 _site/
           cp --parents CNAME index.html app.js mode-c.js robots.txt sitemap.xml assets/site.css assets/vendor/jspdf-4.2.1.umd.min.js payments/document-pdf.mjs _site/
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: _site
