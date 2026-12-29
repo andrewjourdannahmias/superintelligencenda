@@ -1,6 +1,6 @@
 // Registry data only. Preserve the upstream application and origin failover.
 const data = {
-  "revision": "2026-12-29.1",
+  "revision": "2026-12-29.2",
   "add": {
     "openai": "GPT-6.2 Cyber (Daybreak Red early access)",
     "nvidia": "NVIDIA-Nemotron-Labs-Dory2.0-4B (BF16, GGUF, NVFP4)"
@@ -77,13 +77,22 @@ function refresh(js) {
 export default {
   async fetch(req,env) {
     const url = new URL(req.url);
-    if(url.pathname!=='/app.js'||!['GET','HEAD'].includes(req.method)) return env.ORIGIN.fetch(req);
+    const page = url.pathname==='/' || url.pathname==='/index.html';
+    if((!page && url.pathname!=='/app.js')||!['GET','HEAD'].includes(req.method)) return env.ORIGIN.fetch(req);
     const headers = new Headers(req.headers);
     for (const key of ['if-none-match','if-modified-since','range','if-range']) headers.delete(key);
     headers.set('accept-encoding','identity');
     const upstream = await env.ORIGIN.fetch(new Request(req,{method:'GET',headers}));
     if(upstream.status!==200) return req.method==='HEAD'?new Response(null,upstream):upstream;
     const h = new Headers(upstream.headers);
+    if(page){
+      if(!/^text\/html\b/i.test(h.get('content-type')||'')) return req.method==='HEAD'?new Response(null,upstream):upstream;
+      const html=await upstream.text();
+      const revised=html.replace(/(<script\b[^>]*\bsrc=["']\/?app\.js)(["'])/i,(_,prefix,quote)=>prefix+'?registry='+encodeURIComponent(data.revision)+quote);
+      for(const k of ['content-length','content-encoding','etag','last-modified','accept-ranges','content-md5','digest']) h.delete(k);
+      h.set('cache-control','no-store');
+      return new Response(req.method==='HEAD'?null:revised,{headers:h});
+    }
     const js = await upstream.text();
     let result;
     try { result = refresh(js); } catch {}
