@@ -84,7 +84,7 @@ const checkoutContext = vm.createContext({
     localStorage:{setItem(){},removeItem(){}},
     intelligenceEntities:[{checked:true}], US_STATES_LEGAL_DB:[],
     updateLiveCryptographicHash:async()=>{},
-    orderDraft:()=>({}), SNDAModeC:{documentsFor:()=>[]},
+    registrationFor:async()=>({accepted:true}), orderDraft:()=>({}), SNDAModeC:{documentsFor:()=>[]},
     setDocumentAccess(){},
     DELIVERY_API:'https://example.test', ORDER_STORAGE:'test-order',
     fetch:async()=>{requestCount++;return {ok:true,json:async()=>({hashes:[],order_id:'test',access_token:'test',checkout_url:'https://example.test/checkout'})};},

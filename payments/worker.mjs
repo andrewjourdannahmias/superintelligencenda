@@ -84,11 +84,64 @@ function json(data,status=200) {
   }});
 }
 function bearer(request) {return request.headers.get('authorization')?.match(/^Bearer (.+)$/i)?.[1] || '';}
-async function license(env,id) {return 'snda_live_'+id.replaceAll('-','')+'.'+await hmac(env.TOKEN_SECRET,'license:'+id);}
+async function license(env,id,revision=0) {return 'snda_live_'+id.replaceAll('-','')+'.'+await hmac(env.TOKEN_SECRET,'license:'+id+(revision?':'+revision:''));}
 async function orderForToken(env,id,token) {
   if(!/^[a-f0-9-]{36}$/.test(id) || !token) return null;
   return env.DB.prepare('SELECT * FROM orders WHERE id=? AND token_hash=?').bind(id,await hash(token)).first();
 }
+
+// New orders use version-8 IDs. A missing device record must never make a new order legacy.
+const TERMS = 'device-2026-12-25-v1';
+const seconds = () => Math.floor(Date.now()/1000);
+const legacy = id => id[14]==='4';
+function decode64(s) {
+  return Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+}
+async function validProof(env,key,path,binding,proof) {
+  if(typeof key!=='string'||key.length!==88||typeof proof!=='string'||proof.length>160)return false;
+  const [ts,nonce,sig,extra]=proof.split('.');
+  if(extra!==undefined||!/^\d{10}$/.test(ts)||Math.abs(seconds()-Number(ts))>180||
+     !/^[0-9a-f-]{36}$/.test(nonce)||sig?.length!==88)return false;
+  try {
+    const k=await crypto.subtle.importKey('raw',decode64(key),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    const payload=['snda-v1',path,ts,nonce,await hash(binding)].join('\n');
+    if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,decode64(sig),encoder.encode(payload)))return false;
+  } catch { return false; }
+  return (await env.DB.prepare('INSERT OR IGNORE INTO device_proofs VALUES(?,?)')
+    .bind(nonce,seconds()+420).run()).meta.changes===1;
+}
+async function checkDevice(request,env,order) {
+  if(legacy(order.id))return true;
+  const d=await env.DB.prepare('SELECT public_key FROM licensed_devices WHERE order_id=?').bind(order.id).first();
+  return !!d && validProof(env,d.public_key,new URL(request.url).pathname,bearer(request),
+    request.headers.get('X-SNDA-Proof'));
+}
+async function transferDevice(request,env) {
+  if(request.headers.get('origin')!==ORIGIN||!request.headers.get('content-type')?.includes('application/json'))
+    return json({error:'invalid_transfer'},403);
+  let body;
+  try {body=JSON.parse(await boundedBody(request,2048));} catch {return json({error:'invalid_transfer'},400);}
+  const {code,publicKey,proof}=body||{};
+  const denied=()=>json({error:'invalid_or_expired_transfer'},403);
+  if(typeof code!=='string'||!/^[a-f0-9]{64}$/.test(code))return denied();
+  const digest=await hash(code);
+  const d=await env.DB.prepare("SELECT d.order_id,d.revision,d.public_key FROM licensed_devices d JOIN orders o ON o.id=d.order_id WHERE d.approval_hash=? AND d.expires_at>? AND o.status='paid'")
+    .bind(digest,seconds()).first();
+  if(!d||d.public_key===publicKey||!await validProof(env,publicKey,'/v1/transfer',code,proof))return denied();
+  const id=d.order_id,token=crypto.randomUUID()+crypto.randomUUID(),rev=d.revision+1;
+  const th=await hash(token),kh=await hash(await license(env,id,rev));
+  // Both updates run in one D1 transaction. The fresh token hash ties the second to this redemption.
+  const now=seconds();
+  const result=await env.DB.batch([
+    env.DB.prepare("UPDATE orders SET token_hash=?,license_hash=? WHERE id=? AND status='paid' AND EXISTS (SELECT 1 FROM licensed_devices WHERE order_id=? AND approval_hash=? AND expires_at>? AND revision=?)")
+      .bind(th,kh,id,id,digest,now,d.revision),
+    env.DB.prepare("UPDATE licensed_devices SET public_key=?,revision=?,transferred_at=?,approval_hash=NULL,expires_at=NULL WHERE order_id=? AND approval_hash=? AND EXISTS (SELECT 1 FROM orders WHERE id=? AND token_hash=?)")
+      .bind(publicKey,rev,now,id,digest,id,th)
+  ]);
+  if(!result.every(r=>r.meta.changes===1))return denied();
+  return json({order_id:id,access_token:token,device:true});
+}
+
 async function createOrder(request,env) {
   if(request.headers.get('origin')!==ORIGIN) return json({error:'origin_not_allowed'},403);
   if(!request.headers.get('content-type')?.includes('application/json')) return json({error:'json_required'},415);
@@ -97,15 +150,23 @@ async function createOrder(request,env) {
   const rate=await env.DB.prepare('INSERT INTO rate_limits (bucket,key,count) VALUES (?,?,1) ON CONFLICT(bucket,key) DO UPDATE SET count=count+1 RETURNING count').bind(bucket,ip).first();
   if(rate.count>10) return json({error:'too_many_orders_try_later'},429);
   let body;try{body=JSON.parse(await boundedBody(request));}catch{return json({error:'invalid_or_oversized_order'},400);}
+  if(body?.terms!==TERMS||body.accepted!==true)return json({error:'current_terms_required'},400);
+  if(!await validProof(env,body.publicKey,'/v1/orders',JSON.stringify([TERMS,body.draft]),body.proof))
+    return json({error:'registration_required'},403);
   let snapshot;
   try { snapshot=await assemblePackage(body.draft); }
   catch { return json({error:'invalid_document_draft'},400); }
-  const id=crypto.randomUUID(), token=crypto.randomUUID()+crypto.randomUUID();
+  const id=crypto.randomUUID().replace(/^(.{14})4/,(_,prefix)=>prefix+'8'), token=crypto.randomUUID()+crypto.randomUUID();
   const key=await license(env,id);
-  await env.DB.prepare('INSERT INTO orders (id,token_hash,license_hash,bundle,created_at,status) VALUES (?,?,?,?,?,?)')
-    .bind(id,await hash(token),await hash(key),snapshot.bundle,Math.floor(Date.now()/1000),'pending').run();
+  const accepted=seconds();
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO orders (id,token_hash,license_hash,bundle,created_at,status) VALUES (?,?,?,?,?,?)')
+    .bind(id,await hash(token),await hash(key),snapshot.bundle,accepted,'pending'),
+    env.DB.prepare('INSERT INTO licensed_devices(order_id,public_key,terms_version,accepted_at) VALUES (?,?,?,?)')
+      .bind(id,body.publicKey,TERMS,accepted)
+  ]);
   const checkout=new URL(PAYMENT_LINK);checkout.searchParams.set('client_reference_id',id);
-  return json({order_id:id,access_token:token,checkout_url:checkout.href,hashes:snapshot.hashes},201);
+  return json({order_id:id,device:true,access_token:token,checkout_url:checkout.href,hashes:snapshot.hashes},201);
 }
 async function webhook(request,env) {
   let raw;try{raw=await boundedBody(request,1500000);}catch{return json({error:'payload_too_large'},413);}
@@ -171,24 +232,30 @@ export default {
     try{
       const url=new URL(request.url),path=url.pathname;
       if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{
-        'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Headers':'Authorization,Content-Type',
+        'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Headers':'Authorization,Content-Type,X-SNDA-Proof',
         'Access-Control-Allow-Methods':'GET,POST,OPTIONS','Vary':'Origin','Access-Control-Max-Age':'600'}});
       if(path==='/health' && request.method==='GET')return json({service:'SuperintelligenceNDA delivery',status:'ok'});
       if(path==='/webhooks/stripe' && request.method==='POST')return await webhook(request,env);
+      if(path==='/v1/transfer' && request.method==='POST')return await transferDevice(request,env);
       if(path==='/v1/orders' && request.method==='POST')return await createOrder(request,env);
       const match=path.match(/^\/v1\/orders\/([a-f0-9-]{36})(?:\/(bundle|credentials))?$/);
       if(match && request.method==='GET'){
         const [ ,id,action]=match;
         const order=await orderForToken(env,id,bearer(request));
         if(!order)return json({error:'invalid_order_access'},401);
+        if(!await checkDevice(request,env,order))return json({error:'registered_device_required'},403);
         if(!action)return json({order_id:id,status:order.status});
         const access=await authenticatedOrder(request,env,id);if(access.error)return access.error;
         if(action==='bundle')return await bundleResponse(order);
-        return json({api_key:await license(env,id),api_base:'https://api.superintelligencenda.com/v1',
+        const revision=legacy(id)?0:(await env.DB.prepare('SELECT revision FROM licensed_devices WHERE order_id=?').bind(id).first()).revision;
+        const apiKey=await license(env,id,revision);
+        if(await hash(apiKey)!==order.license_hash)return json({error:'credentials_changed'},403);
+        return json({api_key:apiKey,api_base:'https://api.superintelligencenda.com/v1',
           scope:['documents:read'],note:'This credential works only with SuperintelligenceNDA endpoints.'});
       }
       if(['/v1/me','/v1/documents/bundle'].includes(path) && request.method==='GET'){
         const order=await apiOrder(request,env);if(!order)return json({error:'invalid_or_revoked_api_key'},401);
+        if(!await checkDevice(request,env,order))return json({error:'registered_device_required'},403);
         if(path==='/v1/documents/bundle')return bundleResponse(order);
         return json({order_id:order.id,scope:['documents:read'],service:'SuperintelligenceNDA',payment_verified:true});
       }
@@ -201,6 +268,8 @@ export default {
   async scheduled(event,env){
     const now=Math.floor(Date.now()/1000);
     await env.DB.batch([
+      env.DB.prepare('DELETE FROM device_proofs WHERE expires_at<?').bind(now),
+      env.DB.prepare('UPDATE licensed_devices SET approval_hash=NULL,expires_at=NULL WHERE expires_at<?').bind(now),
       env.DB.prepare("DELETE FROM orders WHERE status IN ('pending','failed') AND created_at<?").bind(now-30*86400),
       env.DB.prepare('DELETE FROM rate_limits WHERE bucket<?').bind(Math.floor(Date.now()/3600000)-48)
     ]);
