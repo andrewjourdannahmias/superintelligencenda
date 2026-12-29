@@ -140,6 +140,30 @@
         #exhibitCRows td {vertical-align:top;padding:.8rem;border-bottom:1px solid #cbd5e1;font-size:14px;}
         .intl-table {width:100%;min-width:600px;text-align:left;border-collapse:collapse;}
         @media(max-width:640px){.intl-fields{grid-template-columns:1fr;}}
+        /* Keep export controls and form fields within narrow screens. */
+        @media screen and (max-width: 1199px) {
+            body > header.sticky { position: static; }
+            body > header > div.h-20 { height: auto; padding-block: 1rem; flex-direction: column; }
+            body > header > div.h-20 > div { max-width: 100%; min-width: 0; }
+            body > header > div.h-20 > div:last-child { flex-wrap: wrap; justify-content: center; }
+            body > header button { max-width: 100%; flex-wrap: wrap; justify-content: center; min-height: 44px; }
+        }
+        @media screen and (max-width: 639px) {
+            body > header > div.h-20 > div:first-child { gap: .5rem; }
+            body > header .text-base { font-size: clamp(.75rem, 3.85vw, 1rem); }
+            body > header button span.hidden { display: inline; }
+            body > header > div.h-20 > div:last-child { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; }
+            #navDownloadAll50Btn { grid-column: 1 / -1; grid-row: 2; }
+            .intl-fields { grid-template-columns: minmax(0,1fr); }
+        }
+        @media screen and (min-width: 768px) and (max-width: 1023px) {
+            #addCustomEntityBtn { width: 100%; }
+            div:has(> #addCustomEntityBtn) { flex-wrap: wrap; }
+        }
+        @media screen {
+            #customParentInput, #customModelsInput { min-width: 0; }
+            .intl-fields label, .intl-fields input, .intl-fields select, #domesticStateSelector .grid > div, #stateDropdownSelect { min-width: 0; max-width: 100%; }
+        }
     </style>
     <!-- Tailwind CSS 3.4.17, compiled into a static file (rebuild with: npm run build:css). Loaded last, where the old CDN injected its styles. -->
     <link rel="stylesheet" href="assets/site.css">
