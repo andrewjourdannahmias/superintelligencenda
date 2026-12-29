@@ -19,7 +19,7 @@
                 "id": "openai",
                 "parent": "OpenAI, Inc. / OpenAI OpCo, LLC",
                 "jurisdiction": "Delaware / California, USA",
-                "models": "PAST: GPT-1, GPT-2, GPT-3, GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4o / 4o-mini, GPT-4.5, GPT-5 / 5.5 / 5.6 (Sol/Terra/Luna), o1 / o3 / o4-mini, Codex, DALL-E 1–3, Whisper • PRESENT: GPT-Ada (invitation-only preview through OpenAI Voyager), GPT-Live-1.2, GPT-6.3 Astra, GPT-6.2 Astra, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Sora, Operator & Deep Research Agents • FUTURE: GPT-7+, o-Series Next-Gen Reasoning, and all future OpenAI public superintelligences",
+                "models": "PAST: GPT-1, GPT-2, GPT-3, GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4o / 4o-mini, GPT-4.5, GPT-5 / 5.5 / 5.6 (Sol/Terra/Luna), o1 / o3 / o4-mini, Codex, DALL-E 1–3, Whisper • PRESENT: GPT-Ada (invitation-only preview through OpenAI Voyager), GPT-Live-1.2, GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Cyber (early access through Daybreak Red), GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Luna, Sora, Operator & Deep Research Agents • FUTURE: GPT-7+, o-Series Next-Gen Reasoning, and all future OpenAI public superintelligences",
                 "checked": true
             },
             {
@@ -341,7 +341,7 @@
                 "id": "cloudflare",
                 "parent": "Cloudflare, Inc.",
                 "jurisdiction": "Global",
-                "models": "Provider jurisdiction: Global • PAST: earlier Cloudflare AI and machine learning services • PRESENT: Workers AI (hosting DeepSeek V4.1 Flash 1214, with 1017 scheduled to route to 1214 on 2026-12-28), AI Gateway, Vectorize, AI Search, Agents SDK, and AI applications and storage using Workers and R2. Third-party models remain attributed to their developers. • FUTURE: successor Cloudflare AI models, inference platforms, agent services and related infrastructure",
+                "models": "Provider jurisdiction: Global • PAST: earlier Cloudflare AI and machine learning services • PRESENT: Workers AI (hosting DeepSeek V4.1 Flash 1214, with a 1017-to-1214 alias announced for 2026-12-28), AI Gateway, Vectorize, AI Search, Agents SDK, and AI applications and storage using Workers and R2. Third-party models remain attributed to their developers. • FUTURE: successor Cloudflare AI models, inference platforms, agent services and related infrastructure",
                 "checked": true
             },
             {
